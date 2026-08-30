@@ -1,0 +1,21 @@
+# Environment variables (Secrets)
+.env
+*.env
+backend/.env
+
+# Python virtual environment
+.venv/
+venv/
+ENV/
+env/
+
+# Python cache & artifacts
+__pycache__/
+*.py[cod]
+*$py.class
+*.so
+.pytest_cache/
+
+# OS specific
+.DS_Store
+Thumbs.db

@@ -1700,14 +1700,29 @@ APPS.settings={t:"Settings",i:"gear",w:860,h:560,min:[520,400],render(body){
 /* ================================================================
    AI engine — local knowledge base & backend integration
 ================================================================ */
-const AI_BACKEND_URL="http://localhost:8000";
+const AI_BACKEND_URL = (typeof window !== "undefined" && (window.location.hostname === "localhost" || window.location.hostname === "127.0.0.1"))
+  ? (window.location.port === "8000" ? "" : "http://localhost:8000")
+  : "";
+
 async function askBackend(q){
-  if(!AI_BACKEND_URL)return null;
-  try{ const ctl=new AbortController(); const t=setTimeout(()=>ctl.abort(),2500);
-    const r=await fetch(AI_BACKEND_URL+"/chat",{method:"POST",headers:{"Content-Type":"application/json"},
-      body:JSON.stringify({question:q,message:q}),signal:ctl.signal});
-    clearTimeout(t); if(!r.ok)return null; const d=await r.json(); return d.answer||d.reply||null;
-  }catch(e){return null} }
+  try{
+    const ctl = new AbortController();
+    const t = setTimeout(() => ctl.abort(), 12000);
+    const url = (AI_BACKEND_URL ? AI_BACKEND_URL : "") + "/chat";
+    const r = await fetch(url, {
+      method: "POST",
+      headers: { "Content-Type": "application/json" },
+      body: JSON.stringify({ question: q, message: q }),
+      signal: ctl.signal
+    });
+    clearTimeout(t);
+    if (!r.ok) return null;
+    const d = await r.json();
+    return d.answer || d.reply || null;
+  } catch(e) {
+    return null;
+  }
+}
 
 const KB=[
   {k:["paddleocr","ocr","pdf extraction","multimodal","results pipeline","scanned pdf"],a:`In the <b>MUET Results Portal</b>, the ingestion pipeline handles messy scanned exam gazettes where tables and columns vary widely:<br><br>1. <b>PaddleOCR &amp; Multimodal Parsing:</b> PaddleOCR detects tabular boundaries, coordinates, and text lines from scanned PDF pages, while Gemini multimodal vision assists in resolving ambiguous handwritten or blurred marks.<br>2. <b>Zod Schema Validation:</b> Every extracted record (roll number, subject code, credit hours, grade, GPA) is validated against strict Zod type schemas with boundary checks to discard duplicates or OCR misreads.<br>3. <b>Git-Backed CSV Data Layer:</b> Validated records compile into version-controlled CSV files served via Vercel Functions — achieving instant queries, dense ranking with tie-breaking, and zero database latency or hosting costs.<br><br>• 🌐 <b>Live:</b> <a href="https://muetresults.vercel.app" target="_blank" style="color:#4cc2ff;font-weight:600">muetresults.vercel.app</a><br>• 💻 <b>GitHub:</b> <a href="https://github.com/mokashkumar1/muet-results-portal-opensource" target="_blank" style="color:#4cc2ff">github.com/mokashkumar1/muet-results-portal-opensource</a>`},

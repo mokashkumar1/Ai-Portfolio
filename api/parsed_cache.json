@@ -1,0 +1,318 @@
+{
+  "resume": {
+    "name": "MOKASH KUMAR",
+    "contact": {
+      "email": "mokshkumar38@gmail.com",
+      "location": "Hyderabad, Sindh, Pakistan",
+      "portfolio": null,
+      "github": null,
+      "linkedin": null,
+      "instagram": null
+    },
+    "summary": "Computer Systems Engineering student building practical web applications with React, JavaScript, Supabase, and PostgreSQL while developing applied AI/ML skills. Developed deployed projects for attendance management, academic-result lookup, and fare prediction, with a focus on testable business logic and maintainable documentation. Working toward a career in AI engineering and seeking software engineering or AI/ML internships.",
+    "skills": {
+      "frontend": [
+        "React",
+        "Next.js",
+        "JavaScript",
+        "TypeScript",
+        "HTML",
+        "CSS",
+        "Tailwind CSS"
+      ],
+      "backend_databases": [
+        "Node.js",
+        "Supabase",
+        "PostgreSQL",
+        "REST APIs",
+        "SQL",
+        "CSV pipelines"
+      ],
+      "ai_ml": [
+        "Python",
+        "Pandas",
+        "scikit-learn",
+        "regression",
+        "C++",
+        "Java"
+      ],
+      "languages_tools": [
+        "C++",
+        "Java",
+        "Python",
+        "SQL"
+      ]
+    },
+    "projects": [
+      {
+        "name": "SmartCR",
+        "role": null,
+        "live_url": null,
+        "github_url": null,
+        "stack": [
+          "React",
+          "JavaScript",
+          "Zustand",
+          "Supabase",
+          "PostgreSQL",
+          "Vite"
+        ],
+        "problem": "Attendance management with student imports, absence-first session recording, subject history, low-attendance calculation, and multi-format exports.",
+        "what_i_built": "Built an attendance workflow with student imports, absence-first session recording, subject history, low-attendance calculation, and multi-format exports.",
+        "engineering_decisions": "Implemented Supabase row-level ownership policies and focused tests for attendance calculations, threshold behavior, parsing, and duplicate handling.",
+        "status": null
+      },
+      {
+        "name": "MUET Results Portal",
+        "role": null,
+        "live_url": null,
+        "github_url": null,
+        "stack": [
+          "JavaScript",
+          "Node.js",
+          "Vercel Functions",
+          "CSV",
+          "Zod"
+        ],
+        "problem": "GPA lookup, semester history, dense batch ranking, static page generation, and an authenticated coordinator workflow.",
+        "what_i_built": "Built GPA lookup, semester history, dense batch ranking, static page generation, and an authenticated coordinator workflow using synthetic public demo data.",
+        "engineering_decisions": "Separated ranking and CSV compilation into testable modules with checks for grade boundaries, invalid GPA values, duplicates, validation, and authentication helpers.",
+        "status": null
+      },
+      {
+        "name": "Rickshaw Fare Predictor",
+        "role": null,
+        "live_url": null,
+        "github_url": null,
+        "stack": [
+          "Python",
+          "Pandas",
+          "scikit-learn"
+        ],
+        "problem": "Predict transport fare based on historical data.",
+        "what_i_built": "Prepared a transport-fare dataset, trained a regression model, and connected the prediction flow to a deployed web interface.",
+        "engineering_decisions": null,
+        "status": null
+      }
+    ],
+    "experience": [
+      {
+        "title": "Head Director of Videography",
+        "organization": "Hult Prize MUET SZAB",
+        "start_date": "January 2025",
+        "end_date": "March 2025",
+        "description": "Planned media production and coordinated recording and post-production work across the event team."
+      },
+      {
+        "title": "Video & Audio Editor",
+        "organization": "MUET FM 92.6",
+        "start_date": "August 2024",
+        "end_date": "January 2025",
+        "description": "Edited promotional video and audio content for university radio and social channels."
+      },
+      {
+        "title": "Conference Volunteer",
+        "organization": "1st International Conference on IICT",
+        "start_date": "January 2026",
+        "end_date": null,
+        "description": "Supported event operations and a hands-on CI/CD workshop for conference participants."
+      }
+    ],
+    "education": [
+      {
+        "degree": "Bachelor of Engineering in Computer Systems Engineering",
+        "institution": "Mehran University of Engineering and Technology (MUET)",
+        "start_date": "August 2024",
+        "end_date": "Present",
+        "status": null,
+        "coursework": null
+      }
+    ],
+    "certifications": [
+      "Supervised Machine Learning: Regression and Classification | DeepLearning.AI, Stanford University",
+      "Google Data Analytics Professional Certificate | Google"
+    ],
+    "recognition": null
+  },
+  "profile": {
+    "name": "Mokash Kumar",
+    "headline": "Computer Systems Engineering Student | Web & Applied AI Developer",
+    "contact": {
+      "email": "mokshkumar38@gmail.com",
+      "location": "Hyderabad, Sindh, Pakistan",
+      "portfolio": "https://mokashkumar.vercel.app",
+      "github": "https://github.com/mokashkumar1",
+      "linkedin": "https://linkedin.com/in/mokashkumar",
+      "instagram": "https://instagram.com/mokshkumarr"
+    },
+    "summary": "Computer Systems Engineering student at Mehran University of Engineering & Technology (MUET), Jamshoro, focused on full-stack web development and applied AI. I build and deploy complete, production-ready products \u2014 secure multi-tenant databases with Row-Level Security, AI-assisted data pipelines, and clean, responsive interfaces \u2014 instead of stopping at prototypes. Currently strengthening machine learning fundamentals with the long-term goal of becoming an AI Engineer.",
+    "skills": {
+      "frontend": [
+        "React",
+        "JavaScript (ES6+)",
+        "HTML5",
+        "CSS3",
+        "Tailwind CSS",
+        "Zustand",
+        "Responsive UI/UX"
+      ],
+      "backend_databases": [
+        "Node.js",
+        "Vercel Serverless Functions",
+        "REST APIs",
+        "Supabase",
+        "PostgreSQL",
+        "Row-Level Security (RLS)",
+        "SQL",
+        "Zod",
+        "CSV data pipelines"
+      ],
+      "ai_ml": [
+        "Python",
+        "Pandas",
+        "scikit-learn",
+        "Regression Modeling",
+        "Gemini API (multimodal document parsing)",
+        "Data Preprocessing"
+      ],
+      "languages_tools": [
+        "C++",
+        "Java",
+        "Git",
+        "GitHub",
+        "GitHub Actions (CI/CD)",
+        "Vercel",
+        "Postman",
+        "Linux basics"
+      ]
+    },
+    "currently_learning": [
+      "Next.js (App Router)",
+      "machine learning fundamentals"
+    ],
+    "projects": [
+      {
+        "name": "SmartCR \u2014 Automated Attendance Platform",
+        "role": "Designer, Developer & Maintainer",
+        "live_url": "https://smartcr.vercel.app",
+        "github_url": "https://github.com/mokashkumar1/SmartCR",
+        "stack": [
+          "React",
+          "JavaScript (ES6+)",
+          "Zustand",
+          "Supabase",
+          "PostgreSQL",
+          "Vite",
+          "Tailwind CSS"
+        ],
+        "problem": "Attendance at MUET is tracked on paper by class representatives. Computing every student's percentage by hand and catching who has dropped below the mandatory 75% threshold is slow, repetitive, and error\u2011prone.",
+        "what_i_built": "Absence\u2011first recording, flexible roster import (CSV or raw\u2011text), live threshold tracking with instant flagging, subject history with multi\u2011format export, and a multi\u2011tenant Supabase PostgreSQL architecture protected by strict Row\u2011Level Security policies.",
+        "engineering_decisions": [
+          "Multi\u2011tenant by design with isolated workspaces enforced via Row\u2011Level Security policies.",
+          "Security hardening through session\u2011student relational validation and secured function search paths.",
+          "Predictable state management using Zustand for a lightweight reactive global store."
+        ],
+        "status": "Deployed and in active use by students."
+      },
+      {
+        "name": "MUET Results Portal \u2014 Open\u2011Source Academic Ranking Engine",
+        "role": "Creator & Maintainer (independent, open\u2011source)",
+        "live_url": "https://muetresults.vercel.app",
+        "github_url": "https://github.com/mokashkumar1/muet-results-portal-opensource",
+        "stack": [
+          "JavaScript",
+          "Node.js",
+          "Vercel Serverless Functions",
+          "Gemini API",
+          "Zod",
+          "Git\u2011backed CSV"
+        ],
+        "problem": "University results are published as static PDFs and scanned images \u2014 unsearchable and unrankable. Students cannot instantly find their GPA, semester history, or batch position without manually digging through documents.",
+        "what_i_built": "Instant GPA lookup, semester history, dense batch ranking with deterministic tie\u2011breaking, an open\u2011source platform aggregating exam gazettes, and an authenticated coordinator workspace protected by httpOnly JWT sessions.",
+        "engineering_decisions": [
+          "Zero\u2011runtime\u2011database architecture: results compiled at build time into a Git\u2011backed CSV layer, served statically.",
+          "AI\u2011assisted ingestion using Gemini API to parse scanned tables, with Zod validation for data integrity.",
+          "Serverless backend on Vercel with CI/CD via GitHub Actions."
+        ],
+        "status": "Deployed"
+      },
+      {
+        "name": "Rickshaw Fare Predictor \u2014 Applied ML Web App",
+        "role": "Developer",
+        "live_url": "https://rickshaw-fare-predictor.vercel.app",
+        "github_url": null,
+        "stack": [
+          "Python",
+          "Pandas",
+          "scikit-learn",
+          "Web API"
+        ],
+        "problem": "Local rickshaw routes have no meters, so fares are quoted arbitrarily and riders often overpay.",
+        "what_i_built": "A linear regression model trained on empirical route data, with full data cleaning, outlier filtering, feature engineering, and a lightweight interactive web interface deployed on Vercel.",
+        "engineering_decisions": null,
+        "status": "Deployed"
+      }
+    ],
+    "experience": [
+      {
+        "title": "Technical Conference Volunteer \u2014 IICT '26, MUET Jamshoro",
+        "organization": "IICT '26, MUET Jamshoro",
+        "start_date": "Jan 2026",
+        "end_date": null,
+        "description": "Coordinated speaker sessions, workshops, and logistics at an international conference; supported the hands\u2011on workshop \"A CI/CD Pipeline from Code to Cloud in 2 Hours\" for delegates and students."
+      },
+      {
+        "title": "Head Director of Videography \u2014 Hult Prize MUET SZAB",
+        "organization": "Hult Prize MUET SZAB",
+        "start_date": "Jan 2025",
+        "end_date": "Mar 2025",
+        "description": "Directed full\u2011cycle multimedia production, managing on\u2011ground recording logistics and synchronized post\u2011production across student teams."
+      },
+      {
+        "title": "Volunteer \u2014 PEFAA Soft Skills Program, Professional Education Foundation",
+        "organization": "PEFAA Soft Skills Program, Professional Education Foundation",
+        "start_date": "Mar 2025",
+        "end_date": null,
+        "description": "Supported event management, participant registration, and workshops on interview skills and professional development."
+      },
+      {
+        "title": "Video & Audio Editor \u2014 MUET FM 92.6",
+        "organization": "MUET FM 92.6",
+        "start_date": "Aug 2024",
+        "end_date": "Jan 2025",
+        "description": "Edited broadcast\u2011standard audio recordings and promotional reels for university radio and social media campaigns."
+      }
+    ],
+    "education": [
+      {
+        "degree": "B.E. Computer Systems Engineering",
+        "institution": "Mehran University of Engineering & Technology (MUET), Jamshoro",
+        "start_date": "Aug 2024",
+        "end_date": "Present",
+        "status": "Expected 2028",
+        "coursework": [
+          "Data Structures & Algorithms",
+          "Object\u2011Oriented Programming",
+          "Operating Systems",
+          "Database Systems",
+          "Applied Machine Learning"
+        ]
+      }
+    ],
+    "certifications": [
+      {
+        "name": "Supervised Machine Learning: Regression and Classification \u2014 DeepLearning.AI & Stanford University",
+        "verification_link": "https://www.coursera.org/account/accomplishments/verify/ESMB5L4U1V0N"
+      },
+      {
+        "name": "Google Data Analytics Professional Certificate \u2014 Google",
+        "verification_link": "https://www.coursera.org/account/accomplishments/specialization/2NMTP5IH3UHK"
+      }
+    ],
+    "recognition": [],
+    "career_preferences": [],
+    "thirty_second_pitch": null,
+    "faq": [],
+    "links": null
+  }
+}

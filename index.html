@@ -1216,7 +1216,7 @@ APPS.copilot={
       const m=addAI();
       let reply;
       try{ const remote=await askBackend(q);
-        reply=remote?{a:esc(remote).replace(/\n/g,"<br>")}:localAnswer(q) }
+        reply=remote?{a:formatMarkdown(remote)}:localAnswer(q) }
       catch(e){ reply=localAnswer(q) }
       if(reply.open)setTimeout(()=>WM.open(reply.open),500);
       setTimeout(()=>stream(m,reply.a),380+Math.min(600,reply.a.length/4))}
@@ -1704,31 +1704,55 @@ const AI_BACKEND_URL = (typeof window !== "undefined" && (window.location.hostna
   ? (window.location.port === "8000" ? "" : "http://localhost:8000")
   : "";
 
+function formatMarkdown(text) {
+  if (!text) return "";
+  return text
+    .replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;")
+    .replace(/\*\*(.+?)\*\*/g, "<b>$1</b>")
+    .replace(/\*(.+?)\*/g, "<i>$1</i>")
+    .replace(/`([^`]+)`/g, "<code>$1</code>")
+    .replace(/\[([^\]]+)\]\((https?:\/\/[^\s)]+)\)/g, '<a href="$2" target="_blank" style="color:#4cc2ff;font-weight:600">$1</a>')
+    .replace(/\n\s*[-*•]\s*(.+)/g, "<br>• $1")
+    .replace(/\n---+\n/g, '<hr style="border:0;border-top:1px solid rgba(255,255,255,0.12);margin:8px 0">')
+    .replace(/\n/g, "<br>");
+}
+
 async function askBackend(q){
-  try{
-    const ctl = new AbortController();
-    const t = setTimeout(() => ctl.abort(), 12000);
-    const url = (AI_BACKEND_URL ? AI_BACKEND_URL : "") + "/chat";
-    const r = await fetch(url, {
-      method: "POST",
-      headers: { "Content-Type": "application/json" },
-      body: JSON.stringify({ question: q, message: q }),
-      signal: ctl.signal
-    });
-    clearTimeout(t);
-    if (!r.ok) return null;
-    const d = await r.json();
-    return d.answer || d.reply || null;
-  } catch(e) {
-    return null;
+  const endpoints = [
+    (AI_BACKEND_URL ? AI_BACKEND_URL : "") + "/chat",
+    (AI_BACKEND_URL ? AI_BACKEND_URL : "") + "/api/chat"
+  ];
+  for (const url of endpoints) {
+    try {
+      const ctl = new AbortController();
+      const t = setTimeout(() => ctl.abort(), 14000);
+      const r = await fetch(url, {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({ question: q, message: q }),
+        signal: ctl.signal
+      });
+      clearTimeout(t);
+      if (r.ok) {
+        const d = await r.json();
+        if (d && (d.answer || d.reply)) {
+          return d.answer || d.reply;
+        }
+      }
+    } catch(e) {
+      // try fallback endpoint
+    }
   }
+  return null;
 }
 
 const KB=[
+  {k:["best project","top project","flagship project","favorite project","recommend a project","standout project","main project"],a:`<b>Mokash's flagship build is SmartCR</b> — a production-grade, multi-tenant classroom attendance platform.<br><br>• <b>Why it stands out:</b> Enforces strict database tenant isolation via <b>PostgreSQL Row-Level Security (RLS)</b> policies tied to <code>auth.uid()</code>. Features an absence-first workflow cutting logging time by ~80% and automated 75% attendance threshold alerts.<br>• 🌐 <b>Live Demo:</b> <a href="https://smartcr.vercel.app" target="_blank" style="color:#4cc2ff;font-weight:600">smartcr.vercel.app</a> &nbsp;|&nbsp; 💻 <b>GitHub:</b> <a href="https://github.com/mokashkumar1" target="_blank" style="color:#4cc2ff">github.com/mokashkumar1</a><br><br>For multimodal AI and data pipelines, his open-source <b>MUET Results Portal</b> (PaddleOCR + Gemini multimodal parsing + zero-cost Git-backed CSV layer) is his most technically intricate pipeline.<br>• 🌐 <b>Live Demo:</b> <a href="https://muetresults.vercel.app" target="_blank" style="color:#4cc2ff;font-weight:600">muetresults.vercel.app</a>`},
   {k:["paddleocr","ocr","pdf extraction","multimodal","results pipeline","scanned pdf"],a:`In the <b>MUET Results Portal</b>, the ingestion pipeline handles messy scanned exam gazettes where tables and columns vary widely:<br><br>1. <b>PaddleOCR &amp; Multimodal Parsing:</b> PaddleOCR detects tabular boundaries, coordinates, and text lines from scanned PDF pages, while Gemini multimodal vision assists in resolving ambiguous handwritten or blurred marks.<br>2. <b>Zod Schema Validation:</b> Every extracted record (roll number, subject code, credit hours, grade, GPA) is validated against strict Zod type schemas with boundary checks to discard duplicates or OCR misreads.<br>3. <b>Git-Backed CSV Data Layer:</b> Validated records compile into version-controlled CSV files served via Vercel Functions — achieving instant queries, dense ranking with tie-breaking, and zero database latency or hosting costs.<br><br>• 🌐 <b>Live:</b> <a href="https://muetresults.vercel.app" target="_blank" style="color:#4cc2ff;font-weight:600">muetresults.vercel.app</a><br>• 💻 <b>GitHub:</b> <a href="https://github.com/mokashkumar1/muet-results-portal-opensource" target="_blank" style="color:#4cc2ff">github.com/mokashkumar1/muet-results-portal-opensource</a>`},
   {k:["smartcr","attendance platform","multi-tenant","smart cr","attendance app","rls","row level security"],a:`<b>SmartCR</b> is Mokash's flagship production build — a <b>multi-tenant classroom attendance &amp; management platform</b>.<br><br>• <b>Architecture:</b> React frontend, Zustand state, Supabase (PostgreSQL, Auth, Storage) backend.<br>• <b>Database Multi-tenancy:</b> Isolation is enforced directly by <b>PostgreSQL Row-Level Security (RLS)</b> policies tied to <code>auth.uid()</code> — preventing cross-tenant data leaks at the database engine level.<br>• <b>Workflows:</b> Absence-first session recording, CSV/text student imports, real-time 75% low-attendance threshold warnings, and role-based views.<br><br>• 🌐 <b>Live Demo:</b> <a href="https://smartcr.vercel.app" target="_blank" style="color:#4cc2ff;font-weight:600">smartcr.vercel.app</a><br>• 💻 <b>GitHub:</b> <a href="https://github.com/mokashkumar1" target="_blank" style="color:#4cc2ff">github.com/mokashkumar1</a>`},
   {k:["results portal","muet results","ranking engine","result portal","merit list"],a:`The <b>MUET Results Portal</b> is Mokash's open-source academic ranking platform that turns static, scanned PDF exam gazettes into a clean, searchable ranking experience.<br><br>• <b>PaddleOCR + Gemini multimodal parsing</b> reads scanned result PDFs; a Zod validation layer cleans and verifies every record.<br>• Results publish through a <b>Git-backed CSV pipeline</b> — zero runtime database costs or latency.<br>• Students get instant GPA lookup, semester history, deterministic dense ranking and merit lists.<br><br>• 🌐 <b>Live Demo:</b> <a href="https://muetresults.vercel.app" target="_blank" style="color:#4cc2ff;font-weight:600">muetresults.vercel.app</a><br>• 💻 <b>GitHub:</b> <a href="https://github.com/mokashkumar1/muet-results-portal-opensource" target="_blank" style="color:#4cc2ff">github.com/mokashkumar1/muet-results-portal-opensource</a>`},
   {k:["rickshaw","fare predictor","regression app","fare","scikit","scikit-learn"],a:`The <b>Rickshaw Fare Predictor</b> applies machine learning to a real local transport problem: estimating auto-rickshaw fares.<br><br>• A <b>linear / ridge regression model</b> (scikit-learn) trained on empirical distance and duration data.<br>• <b>Pandas</b> handles data cleaning, outlier filtering, and feature scaling, served behind an interactive web interface on Vercel.<br>• Produces explainable, metric-driven fare estimates instead of black-box guesses.<br><br>• 🌐 <b>Live Demo:</b> <a href="https://rickshaw-fare-predictor.vercel.app" target="_blank" style="color:#4cc2ff;font-weight:600">rickshaw-fare-predictor.vercel.app</a><br>• 💻 <b>GitHub:</b> <a href="https://github.com/mokashkumar1" target="_blank" style="color:#4cc2ff">github.com/mokashkumar1</a>`},
+  {k:["why hire","hire mokash","hire him","why should we hire","value"],a:`<b>Why Hire Mokash:</b><br><br>1. <b>Production Mindset:</b> Rather than just building prototypes, he ships end-to-end applications with secure multi-tenancy (PostgreSQL RLS), automated testing, and clean architecture.<br>2. <b>Practical AI Integration:</b> Applies AI where it creates leverage — multimodal OCR parsing pipelines (PaddleOCR + Gemini) and scikit-learn regression models.<br>3. <b>Fast Learner & Strong Foundation:</b> Computer Systems Engineering at MUET with professional certifications from DeepLearning.AI / Stanford and Google.<br><br>Say <b>"open contact"</b> to reach him directly!`},
   {k:["project","projects","portfolio","built","showcase","work sample"],a:`Mokash has three flagship deployed projects:<br><br>1. <b>SmartCR</b> (Multi-tenant Attendance Platform)<br>&nbsp;&nbsp;• 🌐 <a href="https://smartcr.vercel.app" target="_blank" style="color:#4cc2ff;font-weight:600">Live Demo</a> &nbsp;|&nbsp; 💻 <a href="https://github.com/mokashkumar1" target="_blank" style="color:#4cc2ff">GitHub</a><br><br>2. <b>MUET Results Portal</b> (OCR &amp; Academic Ranking Engine)<br>&nbsp;&nbsp;• 🌐 <a href="https://muetresults.vercel.app" target="_blank" style="color:#4cc2ff;font-weight:600">Live Demo</a> &nbsp;|&nbsp; 💻 <a href="https://github.com/mokashkumar1/muet-results-portal-opensource" target="_blank" style="color:#4cc2ff">GitHub</a><br><br>3. <b>Rickshaw Fare Predictor</b> (Applied ML Web App)<br>&nbsp;&nbsp;• 🌐 <a href="https://rickshaw-fare-predictor.vercel.app" target="_blank" style="color:#4cc2ff;font-weight:600">Live Demo</a> &nbsp;|&nbsp; 💻 <a href="https://github.com/mokashkumar1" target="_blank" style="color:#4cc2ff">GitHub</a><br><br>Say <b>"open projects"</b> to explore them in File Explorer!`},
   {k:["skill","skills","stack","tech stack","technologies","good at"],a:`Mokash's toolkit, in four layers:<br><br>• <b>Frontend:</b> React, JavaScript (ES6+), Zustand, Tailwind CSS, HTML5/CSS3<br>• <b>Backend &amp; data:</b> Node.js, Express, FastAPI, Supabase (Auth · RLS · Storage), PostgreSQL, REST APIs, CSV pipelines<br>• <b>AI / ML:</b> Python, Pandas, scikit-learn, PaddleOCR &amp; Gemini multimodal parsing, regression &amp; feature engineering<br>• <b>Tools:</b> Git &amp; GitHub, Vite, Vercel, Zod, Vitest<br><br>Say <b>"open skills"</b> for the interactive skills matrix.`},
   {k:["frontend","react","javascript","zustand","tailwind","css","ui"],a:`On the frontend, Mokash works mainly in <b>React</b> with <b>Zustand</b> for state — keeping stores lightweight, reactive, and modular. Styling is with <b>Tailwind CSS</b> and modern responsive UI/UX design. He builds with <b>Vite</b> and deploys on <b>Vercel</b>.`},

@@ -4,7 +4,7 @@ from pathlib import Path
 from dotenv import load_dotenv
 from fastapi import FastAPI
 from fastapi.middleware.cors import CORSMiddleware
-from fastapi.responses import StreamingResponse
+from fastapi.responses import StreamingResponse, HTMLResponse, FileResponse, JSONResponse
 from groq import Groq
 from pydantic import BaseModel, Field
 from typing import List, Optional, Union, Dict, Any
@@ -295,10 +295,61 @@ def get_parsed_data(client: Groq, force_reload: bool = False) -> tuple[Optional[
 
     return CACHED_RESUME, CACHED_PROFILE
 
-# 5. Routes (Matching both / and /api/)
-@app.get("/")
+def get_index_html_content() -> str:
+    possible_paths = [
+        BASE_DIR / "index.html",
+        PROJECT_ROOT / "index.html",
+        PROJECT_ROOT / "frontend" / "index.html",
+        BASE_DIR.parent / "index.html"
+    ]
+    for p in possible_paths:
+        if p.exists():
+            try:
+                with open(p, "r", encoding="utf-8") as f:
+                    return f.read()
+            except Exception as e:
+                print(f"Error reading {p}: {e}")
+    return "<h1>AI Portfolio</h1><p>Index file not found.</p>"
+
+# 5. Routes
+
+# Serve Frontend Desktop OS
+@app.get("/", response_class=HTMLResponse)
+@app.get("/index.html", response_class=HTMLResponse)
+def serve_home():
+    content = get_index_html_content()
+    return HTMLResponse(content=content, status_code=200)
+
+@app.get("/resume.docx")
+@app.get("/Resume.docx")
+def serve_resume():
+    possible_paths = [
+        BASE_DIR / "resume.docx",
+        PROJECT_ROOT / "resume.docx",
+        PROJECT_ROOT / "assets" / "Resume.docx",
+        BASE_DIR / "assets" / "Resume.docx",
+        PROJECT_ROOT / "frontend" / "resume.docx"
+    ]
+    for p in possible_paths:
+        if p.exists():
+            return FileResponse(p, media_type="application/vnd.openxmlformats-officedocument.wordprocessingml.document", filename="Mokash_Kumar_Resume.docx")
+    return JSONResponse(status_code=404, content={"error": "Resume file not found"})
+
+@app.get("/assets/{file_path:path}")
+def serve_asset(file_path: str):
+    possible_paths = [
+        BASE_DIR / "assets" / file_path,
+        PROJECT_ROOT / "assets" / file_path,
+        PROJECT_ROOT / "frontend" / "assets" / file_path
+    ]
+    for p in possible_paths:
+        if p.exists():
+            return FileResponse(p)
+    return JSONResponse(status_code=404, content={"error": f"Asset {file_path} not found"})
+
 @app.get("/api")
-def home():
+@app.get("/api/info")
+def api_info():
     try:
         client = get_groq_client()
         resume, profile = get_parsed_data(client)

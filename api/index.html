@@ -1,0 +1,2037 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Mokash Kumar — AI Portfolio & Desktop OS</title>
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Crect x='2' y='2' width='9' height='9' rx='1.5' fill='%234cc2ff'/%3E%3Crect x='13' y='2' width='9' height='9' rx='1.5' fill='%234cc2ff'/%3E%3Crect x='2' y='13' width='9' height='9' rx='1.5' fill='%234cc2ff'/%3E%3Crect x='13' y='13' width='9' height='9' rx='1.5' fill='%234cc2ff'/%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Open+Sans:wght@300;400;500;600;700&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+/* ============================= TOKENS ============================= */
+:root{
+  --tb:48px;
+  --accent:#4cc2ff; --accent-txt:#4cc2ff;
+  --accent-fill:#0067c0; --accent-fill-h:#1e78cc;
+  --glass:rgba(32,32,32,.78); --glass-2:rgba(30,30,30,.86);
+  --win-bg:rgba(32,32,32,.86); --win-border:rgba(255,255,255,.08);
+  --text:#fff; --text-2:rgba(255,255,255,.62); --text-3:rgba(255,255,255,.38);
+  --hover:rgba(255,255,255,.06); --active:rgba(255,255,255,.1);
+  --card:rgba(255,255,255,.045); --card-2:rgba(255,255,255,.08);
+  --stroke:rgba(255,255,255,.08); --stroke-2:rgba(255,255,255,.14);
+  --shadow:0 28px 64px rgba(0,0,0,.55), 0 2px 10px rgba(0,0,0,.35);
+  --fly-blur:blur(40px) saturate(1.6);
+  --win-blur:blur(28px) saturate(1.4);
+  --r:8px;
+  --fld:#2b2b2b; --fld-stroke:rgba(255,255,255,.12);
+}
+[data-theme=light]{
+  --accent-txt:#005fb8; --accent-fill:#005fb8; --accent-fill-h:#1a6fc0;
+  --glass:rgba(243,243,243,.82); --glass-2:rgba(249,249,249,.9);
+  --win-bg:rgba(249,249,249,.88); --win-border:rgba(0,0,0,.08);
+  --text:#1a1a1a; --text-2:rgba(0,0,0,.56); --text-3:rgba(0,0,0,.4);
+  --hover:rgba(0,0,0,.045); --active:rgba(0,0,0,.08);
+  --card:rgba(255,255,255,.7); --card-2:rgba(0,0,0,.05);
+  --stroke:rgba(0,0,0,.08); --stroke-2:rgba(0,0,0,.14);
+  --shadow:0 28px 64px rgba(0,0,0,.28), 0 2px 10px rgba(0,0,0,.14);
+  --fld:#fff; --fld-stroke:rgba(0,0,0,.14);
+}
+*{margin:0;padding:0;box-sizing:border-box}
+html,body{height:100%;overflow:hidden}
+body{
+  font-family:"Segoe UI Variable Text","Segoe UI","Open Sans",-apple-system,sans-serif;
+  font-size:14px;color:var(--text);background:#000;
+  -webkit-font-smoothing:antialiased;user-select:none;
+}
+input,textarea,.selectable,.sel-text{user-select:text}
+button{font:inherit;color:inherit;background:none;border:0;cursor:pointer}
+button:focus-visible,input:focus-visible{outline:2px solid var(--accent-txt);outline-offset:1px}
+[hidden]{display:none!important}
+::-webkit-scrollbar{width:10px;height:10px}
+::-webkit-scrollbar-thumb{background:var(--text-3);border-radius:6px;border:3px solid transparent;background-clip:content-box}
+::-webkit-scrollbar-track{background:transparent}
+::selection{background:rgba(76,194,255,.35)}
+.ic{display:inline-block;vertical-align:-3px;flex:none}
+
+/* ============================= DESKTOP LAYOUT ============================= */
+#desktop{position:fixed;inset:0;overflow:hidden}
+#wall{position:absolute;inset:0}
+#wall svg{width:100%;height:100%;display:block}
+#dim{position:fixed;inset:0;background:#000;opacity:0;pointer-events:none;z-index:950;transition:opacity .3s}
+
+/* Left Minimal Navigation Rail */
+#nav-rail{
+  position:absolute;
+  left:18px;
+  top:22px;
+  bottom:calc(var(--tb) + 22px);
+  width:58px;
+  background:rgba(18,22,32,0.72);
+  backdrop-filter:blur(32px) saturate(1.5);
+  -webkit-backdrop-filter:blur(32px) saturate(1.5);
+  border:1px solid rgba(255,255,255,0.09);
+  border-radius:18px;
+  display:flex;
+  flex-direction:column;
+  align-items:center;
+  padding:14px 0;
+  z-index:10;
+  box-shadow:0 18px 40px rgba(0,0,0,0.4);
+}
+.rail-btn{
+  width:42px;
+  height:42px;
+  border-radius:12px;
+  display:grid;
+  place-items:center;
+  color:rgba(255,255,255,0.65);
+  position:relative;
+  margin-bottom:8px;
+  transition:all 0.18s cubic-bezier(.2,.8,.2,1);
+}
+.rail-btn:hover{
+  background:rgba(255,255,255,0.1);
+  color:#fff;
+  transform:scale(1.06);
+}
+.rail-btn.active{
+  background:rgba(76,194,255,0.18);
+  color:#4cc2ff;
+}
+.rail-btn::after{
+  content:attr(data-tip);
+  position:absolute;
+  left:54px;
+  background:rgba(18,22,30,0.92);
+  backdrop-filter:blur(16px);
+  border:1px solid rgba(255,255,255,0.12);
+  color:#fff;
+  font-size:11.5px;
+  font-weight:500;
+  white-space:nowrap;
+  padding:5px 10px;
+  border-radius:6px;
+  box-shadow:0 6px 18px rgba(0,0,0,0.4);
+  opacity:0;
+  pointer-events:none;
+  transform:translateX(-6px);
+  transition:opacity 0.15s ease, transform 0.15s ease;
+  z-index:100;
+}
+.rail-btn:hover::after{
+  opacity:1;
+  transform:translateX(0);
+}
+.rail-sep{
+  width:26px;
+  height:1px;
+  background:rgba(255,255,255,0.1);
+  margin:6px 0 12px;
+}
+.rail-bottom{
+  margin-top:auto;
+  display:flex;
+  flex-direction:column;
+  align-items:center;
+}
+
+/* Center Hero Presentation & Quick Stats */
+#hero-presentation{
+  position:absolute;
+  left:106px;
+  top:50%;
+  transform:translateY(-53%);
+  max-width:560px;
+  z-index:3;
+  pointer-events:none;
+}
+#hero-presentation *{pointer-events:auto}
+.hero-sub{
+  font-size:16px;
+  font-weight:500;
+  color:rgba(255,255,255,0.72);
+  letter-spacing:0.02em;
+  margin-bottom:2px;
+}
+.hero-name{
+  font-size:56px;
+  font-weight:750;
+  color:#fff;
+  line-height:1.1;
+  letter-spacing:-0.03em;
+  margin-bottom:8px;
+  background:linear-gradient(135deg, #ffffff 40%, #7cd6ff 100%);
+  -webkit-background-clip:text;
+  -webkit-text-fill-color:transparent;
+  filter:drop-shadow(0 4px 20px rgba(0,103,192,0.3));
+}
+.hero-title{
+  font-size:21px;
+  font-weight:600;
+  color:rgba(255,255,255,0.92);
+  margin-bottom:12px;
+  letter-spacing:-0.01em;
+}
+.hero-desc{
+  font-size:14px;
+  line-height:1.65;
+  color:rgba(255,255,255,0.68);
+  margin-bottom:24px;
+  max-width:480px;
+}
+.hero-actions{
+  display:flex;
+  align-items:center;
+  gap:14px;
+  margin-bottom:34px;
+}
+.hero-btn{
+  display:inline-flex;
+  align-items:center;
+  gap:8px;
+  padding:11px 24px;
+  border-radius:22px;
+  font-size:13.5px;
+  font-weight:650;
+  cursor:pointer;
+  transition:all 0.2s cubic-bezier(.2,.8,.2,1);
+  text-decoration:none;
+}
+.hero-btn.primary{
+  background:#0067c0;
+  color:#fff;
+  border:1px solid rgba(76,194,255,0.4);
+  box-shadow:0 6px 20px rgba(0,103,192,0.4);
+}
+.hero-btn.primary:hover{
+  background:#0078d4;
+  border-color:#7cd6ff;
+  transform:translateY(-2px);
+  box-shadow:0 10px 28px rgba(0,103,192,0.55);
+}
+.hero-btn.secondary{
+  background:rgba(255,255,255,0.06);
+  backdrop-filter:blur(16px);
+  -webkit-backdrop-filter:blur(16px);
+  border:1px solid rgba(255,255,255,0.14);
+  color:rgba(255,255,255,0.9);
+}
+.hero-btn.secondary:hover{
+  background:rgba(255,255,255,0.12);
+  border-color:rgba(255,255,255,0.25);
+  color:#fff;
+  transform:translateY(-2px);
+}
+
+
+
+/* Hide hero on small screens */
+@media (max-width: 1100px){
+  #hero-presentation{display:none}
+}
+
+/* Mobile OS Experience */
+@media (max-width: 768px){
+  #desktop{padding-bottom:56px}
+  #nav-rail{display:none}
+  #hero-presentation{display:none}
+  
+  .window{
+    left:0!important;
+    right:0!important;
+    top:0!important;
+    bottom:0!important;
+    width:100%!important;
+    height:calc(100% - 56px)!important;
+    border-radius:0!important;
+    border:0!important;
+  }
+  .window.opening{animation:mobileIn .25s cubic-bezier(.2,.8,.2,1)}
+  @keyframes mobileIn{from{transform:translateY(100%)}to{transform:translateY(0)}}
+  .tbar{height:46px;padding:0 12px;background:rgba(20,24,33,0.92)}
+  .caps .cap[data-a="min"],.caps .cap[data-a="max"]{display:none}
+  .caps .cap.cls{width:46px;font-size:16px}
+  
+  #taskbar{
+    height:56px;
+    display:flex;
+    justify-content:space-around;
+    padding:0 8px;
+    background:rgba(16,20,28,0.95);
+    border-top:1px solid rgba(255,255,255,0.12);
+  }
+  #tb-center{flex:1;justify-content:space-around;gap:0}
+  .tb-side{display:none}
+  .tb-sep{display:none}
+  .tbtn{width:48px;height:48px;border-radius:10px}
+}
+
+#marquee{position:absolute;border:1px solid var(--accent);background:rgba(76,194,255,.15);display:none;z-index:5}
+#snap-preview{position:absolute;background:rgba(76,194,255,.16);border:1px solid rgba(76,194,255,.55);border-radius:var(--r);z-index:399;pointer-events:none;opacity:0;transition:all .14s ease}
+
+/* ============================= WINDOWS ============================= */
+#windows{position:absolute;inset:0;pointer-events:none}
+.window{position:absolute;pointer-events:auto;display:flex;flex-direction:column;min-width:320px;min-height:220px;
+  background:var(--win-bg);backdrop-filter:var(--win-blur);-webkit-backdrop-filter:var(--win-blur);
+  border:1px solid var(--win-border);border-radius:12px;box-shadow:var(--shadow);overflow:hidden}
+.window.max{border-radius:0}
+.window:not(.focused){box-shadow:0 10px 28px rgba(0,0,0,.3)}
+.window:not(.focused) .t-title{color:var(--text-2)}
+.window.anim{transition:left .18s cubic-bezier(.2,.8,.2,1),top .18s cubic-bezier(.2,.8,.2,1),width .18s cubic-bezier(.2,.8,.2,1),height .18s cubic-bezier(.2,.8,.2,1)}
+.window.opening{animation:winIn .22s cubic-bezier(.1,.9,.2,1)}
+.window.closing{animation:winOut .16s ease forwards}
+.window.minifying{transition:transform .26s cubic-bezier(.5,0,.8,.4),opacity .26s;pointer-events:none}
+@keyframes winIn{from{opacity:0;transform:scale(.94) translateY(10px)}}
+@keyframes winOut{to{opacity:0;transform:scale(.95) translateY(6px)}}
+.tbar{height:40px;display:flex;align-items:center;gap:8px;padding-left:14px;flex:none;border-bottom:1px solid rgba(255,255,255,0.05)}
+.t-ic{display:grid;place-items:center}
+.t-title{font-size:12.5px;font-weight:600;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;flex:1}
+.caps{display:flex;height:100%;margin-left:auto}
+.cap{width:44px;height:100%;display:grid;place-items:center;color:var(--text)}
+.cap:hover{background:var(--hover)}
+.cap:active{background:var(--active);opacity:.7}
+.cap.cls:hover{background:#c42b1c;color:#fff}
+.wbody{flex:1;min-height:0;display:flex;flex-direction:column;position:relative}
+.rz{position:absolute;z-index:6}
+.rz.n{top:-3px;left:10px;right:10px;height:7px;cursor:ns-resize}
+.rz.s{bottom:-3px;left:10px;right:10px;height:7px;cursor:ns-resize}
+.rz.e{right:-3px;top:10px;bottom:10px;width:7px;cursor:ew-resize}
+.rz.w{left:-3px;top:10px;bottom:10px;width:7px;cursor:ew-resize}
+.rz.ne{top:-4px;right:-4px;width:12px;height:12px;cursor:nesw-resize}
+.rz.nw{top:-4px;left:-4px;width:12px;height:12px;cursor:nwse-resize}
+.rz.se{bottom:-4px;right:-4px;width:12px;height:12px;cursor:nwse-resize}
+.rz.sw{bottom:-4px;left:-4px;width:12px;height:12px;cursor:nesw-resize}
+#snap-pp{position:fixed;z-index:620;background:var(--glass-2);backdrop-filter:var(--fly-blur);border:1px solid var(--stroke-2);border-radius:8px;padding:10px;box-shadow:var(--shadow);display:flex;gap:8px}
+.slay{width:64px;height:42px;display:flex;gap:3px;padding:3px;border-radius:5px;background:var(--hover)}
+.slay i{flex:1;background:var(--text-3);border-radius:3px;transition:.12s}
+.slay:hover i{background:var(--accent)}
+
+/* ============================= TASKBAR ============================= */
+#taskbar{position:fixed;left:0;right:0;bottom:0;height:var(--tb);z-index:500;display:flex;align-items:center;
+  background:var(--glass);backdrop-filter:var(--fly-blur);-webkit-backdrop-filter:var(--fly-blur);
+  border-top:1px solid var(--stroke);padding:0 4px}
+.tb-side{flex:1;display:flex;align-items:center;min-width:0}
+#tb-right{justify-content:flex-end}
+#tb-center{flex:none;display:flex;align-items:center;gap:2px}
+.tbtn{width:40px;height:40px;border-radius:6px;display:grid;place-items:center;position:relative;color:var(--text)}
+.tbtn:hover{background:var(--hover)} .tbtn:active{background:var(--active);color:var(--text-2)}
+.tbtn .dot{position:absolute;bottom:2px;left:50%;transform:translateX(-50%);width:0;height:3px;border-radius:3px;background:var(--text-2);transition:width .2s,background .2s}
+.tbtn.running .dot{width:6px}
+.tbtn.active .dot{width:16px;background:var(--accent)}
+#tb-weather{height:40px;padding:0 10px;border-radius:6px;display:flex;align-items:center;gap:8px;font-size:12px}
+#tb-weather:hover{background:var(--hover)}
+#tb-weather .wt{color:var(--text-2)}
+.tray{height:40px;padding:0 8px;border-radius:6px;display:flex;align-items:center;gap:10px;color:var(--text)}
+.tray:hover{background:var(--hover)}
+#clock{height:40px;padding:0 10px;border-radius:6px;text-align:center;display:flex;flex-direction:column;justify-content:center;font-size:12px;line-height:1.3}
+#clock:hover{background:var(--hover)}
+#clock small{font-size:11px;color:var(--text-2)}
+#show-desk{width:8px;height:100%;border-left:1px solid transparent}
+#show-desk:hover{border-left-color:var(--stroke-2)}
+.tb-sep{width:1px;height:24px;background:var(--stroke-2);margin:0 6px}
+
+/* ============================= FLYOUTS ============================= */
+.fly{position:fixed;z-index:600;background:var(--glass-2);backdrop-filter:var(--fly-blur);-webkit-backdrop-filter:var(--fly-blur);
+  border:1px solid var(--stroke-2);border-radius:8px;box-shadow:var(--shadow);
+  opacity:0;transform:translateY(14px);transition:opacity .18s ease,transform .18s cubic-bezier(.2,.9,.3,1)}
+.fly.open{opacity:1;transform:translateY(0)}
+#start{left:50%;bottom:calc(var(--tb) + 8px);transform:translate(-50%,14px);width:580px;max-width:calc(100vw - 16px);padding:20px 24px 0;max-height:calc(100vh - var(--tb) - 24px);display:flex;flex-direction:column}
+#start.open{transform:translate(-50%,0)}
+.s-search{display:flex;align-items:center;gap:10px;background:var(--fld);border:1px solid var(--fld-stroke);border-bottom-color:var(--accent-txt);border-radius:20px;padding:8px 16px;flex:none}
+.s-search input{flex:1;background:none;border:0;color:var(--text);font:inherit;outline:none}
+.s-sec{display:flex;align-items:center;justify-content:space-between;margin:16px 4px 8px;font-size:13px;font-weight:600;flex:none}
+.s-sec button{font-size:12px;font-weight:600;color:var(--text-2);padding:4px 10px;border-radius:4px}
+.s-sec button:hover{background:var(--hover);color:var(--text)}
+#s-grid{display:grid;grid-template-columns:repeat(6,1fr);gap:2px;overflow:auto;flex:1;min-height:0;padding-bottom:4px}
+.s-tile{padding:12px 4px 10px;border-radius:6px;display:flex;flex-direction:column;align-items:center;gap:8px;text-align:center}
+.s-tile:hover{background:var(--hover)}
+.s-tile span{font-size:11.5px;line-height:1.25;max-height:2.5em;overflow:hidden}
+#s-list{display:none;flex-direction:column;overflow:auto;flex:1;min-height:0;padding-bottom:4px}
+#s-list .s-tile{flex-direction:row;justify-content:flex-start;gap:14px;padding:8px 10px;text-align:left}
+#s-list .s-tile span{font-size:13px}
+#start.allapps #s-grid{display:none}
+#start.allapps #s-list{display:flex}
+#s-rec{display:flex;flex-direction:column;gap:2px;padding-bottom:6px;overflow:auto;max-height:150px}
+.s-rec-i{display:flex;align-items:center;gap:12px;padding:7px 8px;border-radius:6px;text-align:left}
+.s-rec-i:hover{background:var(--hover)}
+.s-rec-i b{display:block;font-size:12.5px;font-weight:600}
+.s-rec-i small{font-size:11px;color:var(--text-2)}
+.s-foot{display:flex;align-items:center;justify-content:space-between;margin:8px -24px 0;padding:10px 24px;border-top:1px solid var(--stroke);flex:none;background:var(--hover)}
+.s-foot .tbtn{width:auto;padding:0 14px;gap:10px;display:flex;justify-content:flex-start;font-size:12.5px;font-weight:600}
+.s-av{width:28px;height:28px;border-radius:50%;background:linear-gradient(135deg,#2b6cd4,#0a3f8f);display:grid;place-items:center;font-size:11px;font-weight:700;color:#fff}
+#qs{right:8px;bottom:calc(var(--tb) + 8px);width:360px;padding:18px}
+.qs-grid{display:grid;grid-template-columns:1fr 1fr 1fr;gap:8px}
+.qtile{background:var(--card);border:1px solid var(--stroke);border-radius:6px;padding:10px 6px;display:flex;flex-direction:column;align-items:center;gap:6px;font-size:11px;text-align:center}
+.qtile em{font-style:normal;font-size:10px;color:var(--text-2);max-width:100%;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.qtile.on{background:var(--accent-fill);border-color:transparent;color:#fff}
+.qtile.on em{color:rgba(255,255,255,.8)}
+.qslider{display:flex;align-items:center;gap:12px;margin-top:16px;color:var(--text-2)}
+input[type=range]{flex:1;-webkit-appearance:none;appearance:none;height:4px;border-radius:2px;background:var(--stroke-2);outline-offset:4px}
+input[type=range]::-webkit-slider-thumb{-webkit-appearance:none;width:18px;height:18px;border-radius:50%;background:var(--accent);border:4px solid var(--glass-2);box-shadow:0 0 0 1px var(--stroke-2)}
+input[type=range]::-moz-range-thumb{width:10px;height:10px;border-radius:50%;background:var(--accent);border:4px solid var(--glass-2)}
+.qs-foot{display:flex;align-items:center;justify-content:space-between;margin-top:16px;padding-top:10px;border-top:1px solid var(--stroke);font-size:12px;color:var(--text-2)}
+#cal{right:8px;bottom:calc(var(--tb) + 8px);width:340px;padding:16px}
+.cal-head{display:flex;align-items:center;justify-content:space-between;margin-bottom:12px}
+.cal-head b{font-size:14px;font-weight:600}
+.cal-nav{display:flex;gap:4px}
+.cal-grid{display:grid;grid-template-columns:repeat(7,1fr);gap:2px;text-align:center;font-size:12px}
+.cal-grid .dow{color:var(--text-2);font-size:11px;padding:6px 0;font-weight:600}
+.cal-grid .d{padding:7px 0;border-radius:50%;aspect-ratio:1;display:grid;place-items:center}
+.cal-grid .d:hover{background:var(--hover)}
+.cal-grid .d.out{color:var(--text-3)}
+.cal-grid .d.today{background:var(--accent-fill);color:#fff;font-weight:700}
+#trayfly{right:8px;bottom:calc(var(--tb) + 8px);width:280px;padding:10px}
+.tr-i{display:flex;align-items:center;gap:12px;width:100%;padding:9px 10px;border-radius:6px;font-size:13px}
+.tr-i:hover{background:var(--hover)}
+.tr-i small{margin-left:auto;color:var(--text-2)}
+#widgets{left:8px;bottom:calc(var(--tb) + 8px);width:360px;padding:14px;display:flex;flex-direction:column;gap:10px}
+.wcard{background:var(--card);border:1px solid var(--stroke);border-radius:8px;padding:14px;text-align:left;width:100%}
+.wcard:hover{background:var(--card-2)}
+.wcard h4{font-size:12px;font-weight:600;color:var(--text-2);margin-bottom:8px;text-transform:uppercase;letter-spacing:.04em}
+.w-temp{font-size:34px;font-weight:300;line-height:1}
+.w-sub{color:var(--text-2);font-size:12px;margin-top:4px}
+#ctx{position:fixed;z-index:700;min-width:220px;background:var(--glass-2);backdrop-filter:var(--fly-blur);border:1px solid var(--stroke-2);border-radius:8px;box-shadow:var(--shadow);padding:5px}
+.ctx-i{display:flex;align-items:center;gap:12px;width:100%;padding:8px 12px;border-radius:5px;font-size:13px;text-align:left;color:var(--text)}
+.ctx-i:hover{background:var(--hover)}
+.ctx-i small{margin-left:auto;color:var(--text-3);font-size:11px}
+.ctx-div{height:1px;background:var(--stroke);margin:5px 8px}
+
+/* ============================= TOASTS ============================= */
+#toasts{position:fixed;right:12px;bottom:calc(var(--tb) + 12px);z-index:800;display:flex;flex-direction:column;gap:10px;width:360px;max-width:calc(100vw - 24px)}
+.toast{background:var(--glass-2);backdrop-filter:var(--fly-blur);border:1px solid var(--stroke-2);border-radius:8px;box-shadow:var(--shadow);padding:14px 16px;display:flex;gap:12px;align-items:flex-start;animation:tin .3s cubic-bezier(.2,.9,.3,1)}
+.toast.out{animation:tout .25s ease forwards}
+@keyframes tin{from{opacity:0;transform:translateX(40px)}}
+@keyframes tout{to{opacity:0;transform:translateX(40px)}}
+.toast b{display:block;font-size:13px;margin-bottom:2px}
+.toast p{font-size:12px;color:var(--text-2);line-height:1.45}
+.toast .ic{color:var(--accent-txt);margin-top:2px}
+
+/* ============================= APP: COPILOT ============================= */
+.app-chat{flex:1;display:flex;flex-direction:column;min-height:0;background:rgba(18,22,30,0.65)}
+.chat-scroll{flex:1;overflow-y:auto;padding:18px 16px 8px;display:flex;flex-direction:column;gap:14px}
+.msg{display:flex;gap:10px;max-width:94%}
+.msg .m-av{width:28px;height:28px;border-radius:50%;background:rgba(255,255,255,0.08);display:grid;place-items:center;flex:none;margin-top:2px;position:relative}
+.msg.user{align-self:flex-end;flex-direction:row-reverse}
+.msg .m-b{padding:12px 16px;border-radius:14px;font-size:13.5px;line-height:1.6;min-width:0;overflow-wrap:break-word}
+.msg.ai .m-b{background:rgba(255,255,255,0.06);border:1px solid rgba(255,255,255,0.08);border-bottom-left-radius:4px;color:rgba(255,255,255,0.92)}
+.msg.user .m-b{background:#0067c0;color:#fff;border-bottom-right-radius:4px;box-shadow:0 4px 14px rgba(0,103,192,0.3)}
+.msg .m-b b{font-weight:650;color:#4cc2ff}
+.caret{display:inline-block;width:7px;height:14px;background:currentColor;vertical-align:-2px;margin-left:2px;animation:blink 1s steps(1) infinite}
+@keyframes blink{50%{opacity:0}}
+.tdots{display:flex;gap:5px;padding:6px 4px}
+.tdots i{width:6px;height:6px;border-radius:50%;background:#4cc2ff;animation:tb 1.2s ease infinite}
+.tdots i:nth-child(2){animation-delay:.15s}.tdots i:nth-child(3){animation-delay:.3s}
+@keyframes tb{0%,60%,100%{transform:translateY(0);opacity:.4}30%{transform:translateY(-5px);opacity:1}}
+.chips{display:none}
+.sug-list{
+  padding: 4px 16px 12px;
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+.sug-head{
+  font-size: 12px;
+  font-weight: 650;
+  color: rgba(255,255,255,0.6);
+  margin-bottom: 4px;
+}
+.sug-item{
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  width: 100%;
+  padding: 10px 14px;
+  background: rgba(255,255,255,0.04);
+  border: 1px solid rgba(255,255,255,0.08);
+  border-radius: 12px;
+  color: rgba(255,255,255,0.9);
+  font-size: 12.5px;
+  text-align: left;
+  transition: all 0.18s cubic-bezier(.2,.8,.2,1);
+  cursor: pointer;
+}
+.sug-item:hover{
+  background: rgba(255,255,255,0.09);
+  border-color: rgba(76,194,255,0.4);
+  transform: translateX(3px);
+  color: #fff;
+}
+.sug-ic{
+  color: rgba(255,255,255,0.6);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+.sug-txt{
+  flex: 1;
+  font-weight: 500;
+}
+.sug-arr{
+  color: rgba(255,255,255,0.35);
+}
+.cform{display:flex;align-items:center;gap:8px;padding:10px 14px 14px;flex:none}
+.cform-wrap{flex:1;display:flex;align-items:center;background:rgba(255,255,255,0.06);border:1px solid rgba(255,255,255,0.14);border-radius:24px;padding:4px 6px 4px 16px;transition:border-color 0.2s}
+.cform-wrap:focus-within{border-color:#4cc2ff;box-shadow:0 0 0 2px rgba(76,194,255,0.2)}
+.cform input{flex:1;background:none;border:0;color:#fff;font:inherit;font-size:13px;outline:none}
+.cform input::placeholder{color:rgba(255,255,255,0.4)}
+.csend{width:36px;height:36px;border-radius:50%;background:#0067c0;color:#fff;display:grid;place-items:center;flex:none;transition:all 0.18s}
+.csend:hover{background:#0078d4;transform:scale(1.05);box-shadow:0 4px 14px rgba(0,103,192,0.4)}
+.csend:disabled{opacity:.4;cursor:default;transform:none}
+.m-av .ring{position:absolute;inset:-3px;border-radius:50%;background:conic-gradient(from 0deg,#7cd6ff,#4aa8ff,#8a7dff,#7cd6ff);animation:ringspin 4s linear infinite;z-index:-1;opacity:.9}
+@keyframes ringspin{to{transform:rotate(360deg)}}
+
+/* ============================= APP: EXPLORER ============================= */
+.app-ex{flex:1;display:flex;flex-direction:column;min-height:0}
+.ex-top{display:flex;align-items:center;gap:6px;padding:8px 12px;border-bottom:1px solid var(--stroke);flex:none}
+.cbtn{width:30px;height:30px;border-radius:5px;display:grid;place-items:center;color:var(--text-2)}
+.cbtn:hover{background:var(--hover);color:var(--text)}
+.cbtn:disabled{opacity:.35;cursor:default}
+.crumbs{flex:1;display:flex;align-items:center;gap:2px;background:var(--fld);border:1px solid var(--fld-stroke);border-radius:5px;padding:5px 10px;font-size:12.5px;overflow:hidden}
+.crumbs button{padding:2px 6px;border-radius:3px;color:var(--text-2)}
+.crumbs button:hover{background:var(--hover);color:var(--text)}
+.crumbs .cs{color:var(--text-3)}
+.ex-main{flex:1;display:flex;min-height:0}
+.ex-side{width:190px;flex:none;border-right:1px solid var(--stroke);padding:10px 6px;overflow-y:auto}
+.ex-side h5{font-size:11px;color:var(--text-2);padding:6px 10px;text-transform:uppercase;letter-spacing:.05em}
+.ex-n{display:flex;align-items:center;gap:10px;width:100%;padding:7px 10px;border-radius:5px;font-size:13px;text-align:left;color:var(--text)}
+.ex-n:hover{background:var(--hover)}
+.ex-n.on{background:var(--active)}
+.ex-view{flex:1;overflow-y:auto;padding:16px;align-content:start}
+.ex-grid{display:flex;flex-wrap:wrap;gap:6px}
+.ex-item{width:110px;padding:12px 6px;border-radius:6px;display:flex;flex-direction:column;align-items:center;gap:8px;text-align:center;border:1px solid transparent;transition:all 0.15s}
+.ex-item:hover{background:var(--hover);border-color:var(--stroke)}
+.ex-item span{font-size:12px;line-height:1.3;max-height:2.6em;overflow:hidden}
+.pj-view{max-width:640px}
+.pj-view h2{font-size:20px;font-weight:650;margin-bottom:4px}
+.pj-view .pj-tag{color:var(--text-2);font-size:13px;margin-bottom:16px}
+.pj-view p{font-size:13.5px;line-height:1.6;color:var(--text);margin-bottom:10px}
+.pj-view ul{margin:0 0 14px 18px;font-size:13.5px;line-height:1.7;color:var(--text)}
+.tagrow{display:flex;flex-wrap:wrap;gap:6px;margin-bottom:18px}
+.tag{background:var(--card-2);border:1px solid var(--stroke);border-radius:12px;padding:4px 10px;font-size:11.5px;color:var(--text-2)}
+.btn{display:inline-flex;align-items:center;gap:8px;background:var(--accent-fill);color:#fff;padding:8px 16px;border-radius:5px;font-size:13px;font-weight:600;transition:.15s}
+.btn:hover{background:var(--accent-fill-h)}
+.btn.ghost{background:var(--card-2);color:var(--text);border:1px solid var(--stroke-2)}
+.btn.ghost:hover{background:var(--active)}
+
+/* ============================= APP: SKILLS / EXPERIENCE / ABOUT / RECYCLE ============================= */
+.app-pad{flex:1;overflow-y:auto;padding:24px 28px}
+.sk-cat{margin-bottom:26px}
+.sk-cat h3{font-size:13px;font-weight:700;text-transform:uppercase;letter-spacing:.06em;color:var(--accent-txt);margin-bottom:12px}
+.sk-row{display:grid;grid-template-columns:180px 1fr 42px;align-items:center;gap:14px;padding:6px 0;font-size:13.5px}
+.sk-bar{height:5px;border-radius:3px;background:var(--card-2);overflow:hidden}
+.sk-bar i{display:block;height:100%;width:0;border-radius:3px;background:var(--accent);transition:width .9s cubic-bezier(.2,.8,.2,1)}
+.sk-pct{text-align:right;color:var(--text-2);font-size:12px}
+.sk-note{margin-top:4px;font-size:12.5px;color:var(--text-2);border-top:1px solid var(--stroke);padding-top:14px}
+.tl{position:relative;padding-left:26px}
+.tl::before{content:"";position:absolute;left:7px;top:8px;bottom:8px;width:2px;background:var(--stroke-2)}
+.tl-item{position:relative;padding-bottom:26px}
+.tl-item::before{content:"";position:absolute;left:-25px;top:6px;width:12px;height:12px;border-radius:50%;background:var(--accent-fill);box-shadow:0 0 0 3px var(--win-bg)}
+.tl-item .tl-when{font-size:11.5px;color:var(--accent-txt);font-weight:600;text-transform:uppercase;letter-spacing:.05em}
+.tl-item h3{font-size:15.5px;font-weight:650;margin:3px 0 1px}
+.tl-item h4{font-size:12.5px;color:var(--text-2);font-weight:500;margin-bottom:8px}
+.tl-item ul{margin-left:18px;font-size:13px;line-height:1.7;color:var(--text)}
+.about-hero{display:flex;gap:22px;align-items:flex-start;margin-bottom:22px}
+.about-av{width:84px;height:84px;border-radius:50%;background:linear-gradient(135deg,#2b6cd4,#0a3f8f);display:grid;place-items:center;font-size:28px;font-weight:700;color:#fff;flex:none;box-shadow:0 4px 16px rgba(0,103,192,0.4)}
+.about-hero h1{font-size:26px;font-weight:700;letter-spacing:-.02em}
+.about-hero .role{color:var(--accent-txt);font-weight:600;font-size:13.5px;margin:2px 0 8px}
+.about-hero p{font-size:13.5px;line-height:1.65;color:var(--text)}
+.about-cols{display:grid;grid-template-columns:1.4fr 1fr;gap:26px}
+.about-cols h3{font-size:13px;font-weight:700;text-transform:uppercase;letter-spacing:.06em;color:var(--text-2);margin-bottom:12px}
+.about-li{display:flex;gap:10px;align-items:flex-start;padding:7px 0;font-size:13.5px;line-height:1.5}
+.about-li .ic{margin-top:2px;color:var(--accent-txt)}
+.qf{display:flex;justify-content:space-between;gap:12px;padding:8px 0;border-bottom:1px solid var(--stroke);font-size:13px}
+.qf span{color:var(--text-2)}
+.recycle-wrap{flex:1;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:12px;color:var(--text-2)}
+.recycle-wrap b{color:var(--text);font-size:15px}
+
+/* ============================= APP: RESUME ============================= */
+.app-res{flex:1;display:flex;flex-direction:column;min-height:0}
+.res-top{display:flex;align-items:center;gap:6px;padding:6px 12px;border-bottom:1px solid var(--stroke);flex:none;font-size:12.5px}
+.res-top .zoom{margin-left:auto;display:flex;align-items:center;gap:2px;color:var(--text-2)}
+.res-scroll{flex:1;overflow-y:auto;background:var(--card);padding:20px 0}
+.res-page{width:min(680px,92%);margin:0 auto;background:#fff;color:#242424;padding:44px 52px;box-shadow:0 4px 24px rgba(0,0,0,.25);font-size:calc(13px * var(--rz,1));line-height:1.55;border-radius:2px}
+.res-page h1{font-size:1.85em;letter-spacing:-.01em;font-weight:700}
+.res-page .r-sub{color:#555;margin:4px 0 6px}
+.res-page .r-ct{color:#555;font-size:.85em}
+.res-page h2{font-size:1.05em;text-transform:uppercase;letter-spacing:.08em;color:#0a5aa8;border-bottom:1.5px solid #d8e4f0;padding-bottom:4px;margin:1.4em 0 .6em}
+.res-page h3{font-size:1em;margin:.8em 0 .2em}
+.res-page .r-when{float:right;color:#777;font-size:.85em;font-weight:400}
+.res-page ul{margin:.3em 0 .6em 1.3em}
+.res-page li{margin-bottom:.25em}
+.res-page .r-tags{color:#444;font-size:.9em}
+
+/* ============================= APP: TERMINAL ============================= */
+.app-term{flex:1;overflow-y:auto;padding:10px 14px;font-family:"IBM Plex Mono","Cascadia Mono",Consolas,monospace;font-size:13px;line-height:1.55;background:rgba(12,12,14,.55);color:#d4d4d4;cursor:text}
+.app-term .p{color:#e8e8e8}
+.app-term .p b{color:#4ec9b0;font-weight:500}
+.app-term .err{color:#f48771}
+.app-term .acc{color:#4cc2ff}
+.app-term .dim2{color:#8a8a8a}
+.app-term .ok{color:#89d185}
+.tline{display:flex;white-space:pre-wrap;word-break:break-word}
+.tin{flex:1;background:none;border:0;outline:none;color:#e8e8e8;font:inherit;padding:0;margin-left:8px;caret-color:#4ec9b0}
+.nf{display:flex;gap:26px;margin:6px 0}
+.nf pre{color:#4cc2ff;line-height:1.3;font-size:12px}
+.nf .nfi b{color:#4ec9b0;font-weight:500}
+
+/* ============================= APP: VSCODE ============================= */
+.app-code{flex:1;display:flex;flex-direction:column;min-height:0;background:#1e1e1e;color:#d4d4d4;font-family:"IBM Plex Mono",monospace;font-size:12.5px}
+[data-theme=light] .app-code{background:#1e1e1e;color:#d4d4d4}
+.code-main{flex:1;display:flex;min-height:0}
+.code-act{width:46px;flex:none;background:#333333;display:flex;flex-direction:column;align-items:center;padding-top:8px;gap:4px}
+.code-act button{width:46px;height:44px;display:grid;place-items:center;color:#858585;border-left:2px solid transparent}
+.code-act button:hover{color:#e8e8e8}
+.code-act button.on{color:#fff;border-left-color:#fff}
+.code-side{width:200px;flex:none;background:#252526;padding:10px 0;overflow-y:auto}
+.code-side h5{color:#bbb;font-size:11px;font-weight:400;padding:0 16px 8px;letter-spacing:.04em}
+.code-f{display:flex;align-items:center;gap:8px;width:100%;padding:5px 16px;color:#ccc;text-align:left;font-family:inherit;font-size:12.5px}
+.code-f:hover{background:#2a2d2e}
+.code-f.on{background:#37373d;color:#fff}
+.code-ed{flex:1;display:flex;flex-direction:column;min-width:0}
+.code-tabs{display:flex;background:#252526;flex:none}
+.code-tab{display:flex;align-items:center;gap:8px;padding:8px 14px;font-size:12.5px;color:#969696;border-right:1px solid #1e1e1e}
+.code-tab.on{background:#1e1e1e;color:#fff;box-shadow:inset 0 1px 0 #0a7ca8}
+.code-body{flex:1;display:flex;min-height:0;overflow:hidden}
+.code-gut{padding:12px 8px 12px 16px;color:#5a5a5a;text-align:right;user-select:none;line-height:1.6;flex:none}
+.code-src{padding:12px 16px;line-height:1.6;white-space:pre;overflow:auto;flex:1}
+.code-mini{width:60px;flex:none;background:#252526;padding:12px 10px;display:flex;flex-direction:column;gap:3px}
+.code-mini i{height:2px;background:#4b4b4b;border-radius:1px}
+.code-stat{flex:none;display:flex;align-items:center;gap:18px;background:#0a7ca8;color:#fff;font-size:11.5px;padding:4px 14px;font-family:"Open Sans",sans-serif}
+.kw{color:#569cd6}.str{color:#ce9178}.fn{color:#dcdcaa}.pr{color:#9cdcfe}.nm{color:#b5cea8}.cm{color:#6a9955}.ty{color:#4ec9b0}
+
+/* ============================= APP: SETTINGS / CONTACT / NOTEPAD ============================= */
+.app-set{flex:1;display:flex;min-height:0}
+.set-nav{width:200px;flex:none;border-right:1px solid var(--stroke);padding:14px 8px}
+.set-n{display:flex;align-items:center;gap:12px;width:100%;padding:9px 12px;border-radius:5px;font-size:13px;text-align:left;position:relative}
+.set-n:hover{background:var(--hover)}
+.set-n.on{background:var(--active)}
+.set-n.on::before{content:"";position:absolute;left:0;top:25%;bottom:25%;width:3px;border-radius:2px;background:var(--accent)}
+.set-body{flex:1;overflow-y:auto;padding:24px 28px}
+.set-body h2{font-size:19px;font-weight:650;margin-bottom:18px}
+.set-row{display:flex;align-items:center;gap:14px;padding:12px 0;border-bottom:1px solid var(--stroke);font-size:13.5px}
+.set-row span{color:var(--text-2);font-size:12.5px}
+.wp-grid{display:flex;gap:12px;flex-wrap:wrap;margin-top:8px}
+.wp-th{width:104px;border-radius:6px;overflow:hidden;border:2px solid transparent;padding:0;position:relative}
+.wp-th.on{border-color:var(--accent)}
+.wp-th>div{height:60px;pointer-events:none}
+.wp-th svg{width:100%;height:100%;display:block}
+.wp-th span{display:block;font-size:11px;color:var(--text-2);padding:5px 2px;text-align:left}
+.th-card{width:92px;flex:none;padding:12px;border-radius:6px;border:2px solid var(--stroke-2);text-align:center;font-size:12px}
+.th-card.on{border-color:var(--accent)}
+.th-card .pv{height:52px;border-radius:4px;margin-bottom:8px;border:1px solid var(--stroke)}
+.spec{width:100%;border-collapse:collapse;font-size:13px}
+.spec td{padding:9px 0;border-bottom:1px solid var(--stroke)}
+.spec td:first-child{color:var(--text-2);width:40%}
+.app-mail{flex:1;display:flex;min-height:0}
+.mail-side{width:220px;flex:none;border-right:1px solid var(--stroke);padding:12px 8px;overflow-y:auto}
+.mail-comp{flex:1;overflow-y:auto;padding:20px 24px;display:flex;flex-direction:column;gap:10px}
+.mail-comp h2{font-size:17px;font-weight:650}
+.mc-l{font-size:12px;color:var(--text-2);margin-bottom:-4px}
+.mail-comp input,.mail-comp textarea{background:var(--fld);border:1px solid var(--fld-stroke);border-radius:5px;padding:9px 12px;color:var(--text);font:inherit;outline:none;resize:vertical}
+.mail-comp input:focus,.mail-comp textarea:focus{border-bottom-color:var(--accent-txt)}
+.mail-comp textarea{min-height:110px}
+.mail-err{color:#f48771;font-size:12px}
+.soc-i{display:flex;align-items:center;gap:12px;width:100%;padding:10px 12px;border-radius:6px;text-align:left}
+.soc-i:hover{background:var(--hover)}
+.soc-i b{display:block;font-size:13px}
+.soc-i small{color:var(--text-2);font-size:11.5px}
+.app-note{flex:1;padding:0}
+.app-note textarea{width:100%;height:100%;border:0;outline:none;resize:none;background:transparent;color:var(--text);padding:14px 16px;font-family:"IBM Plex Mono",monospace;font-size:13px;line-height:1.7}
+
+/* ============================= BOOT / LOCK / SHUTDOWN ============================= */
+#boot,#shutdown,#lock{position:fixed;inset:0;z-index:1000;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:34px;background:#000;transition:opacity .55s}
+#boot.bye,#shutdown.bye{opacity:0;pointer-events:none}
+#lock{background:rgba(2,6,14,.62);backdrop-filter:blur(26px);z-index:960}
+.lk-clock{font-size:92px;font-weight:300;letter-spacing:-.02em;color:#fff;line-height:1}
+.lk-date{font-size:20px;color:rgba(255,255,255,.85);font-weight:400;margin-top:10px}
+.lk-hint{position:absolute;bottom:80px;color:rgba(255,255,255,.65);font-size:13px;animation:hint 3s ease infinite}
+@keyframes hint{50%{opacity:.4}}
+.spin{position:relative;width:40px;height:40px}
+.spin i{position:absolute;inset:0}
+.spin i::after{content:"";position:absolute;top:0;left:50%;width:4px;height:4px;margin-left:-2px;border-radius:50%;background:#fff;animation:dotp 1.4s ease infinite;animation-delay:calc(var(--i)*.16s)}
+@keyframes dotp{0%,100%{opacity:.15}45%{opacity:1}}
+#boot .bname{color:rgba(255,255,255,.55);font-size:13px;letter-spacing:.14em;text-transform:uppercase;font-weight:600}
+.pwr-hint{color:rgba(255,255,255,.4);font-size:13px}
+.pwr-ic{color:rgba(255,255,255,.25)}
+
+/* ============================= RESPONSIVE ============================= */
+@media (max-width:760px){
+  #tb-weather .wt{display:none}
+  #tb-weather{padding:0 8px}
+  #start{left:8px;right:8px;transform:translateY(14px);width:auto}
+  #start.open{transform:translateY(0)}
+  #s-grid{grid-template-columns:repeat(4,1fr)}
+  #qs,#cal{left:8px;right:8px;width:auto}
+  .ex-side{width:150px}
+  .about-cols{grid-template-columns:1fr}
+  .sk-row{grid-template-columns:110px 1fr 40px}
+  .lk-clock{font-size:64px}
+  #hero-watermark{display:none}
+}
+</style>
+</head>
+<body data-theme="dark">
+
+<!-- ============ SVG ICON SPRITE ============ -->
+<svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs>
+<linearGradient id="g-cop" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#7cd6ff"/><stop offset=".55" stop-color="#4aa8ff"/><stop offset="1" stop-color="#8a7dff"/></linearGradient>
+<linearGradient id="g-doc" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#ffffff"/><stop offset="1" stop-color="#dfe8f2"/></linearGradient>
+<symbol id="i-win" viewBox="0 0 24 24"><rect x="2.5" y="2.5" width="8.6" height="8.6" rx="1.2" fill="currentColor"/><rect x="12.9" y="2.5" width="8.6" height="8.6" rx="1.2" fill="currentColor"/><rect x="2.5" y="12.9" width="8.6" height="8.6" rx="1.2" fill="currentColor"/><rect x="12.9" y="12.9" width="8.6" height="8.6" rx="1.2" fill="currentColor"/></symbol>
+<symbol id="i-search" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><circle cx="10.5" cy="10.5" r="6.2"/><path d="M15.3 15.3 20 20"/></symbol>
+<symbol id="i-chevu" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><path d="M6 14l6-6 6 6"/></symbol>
+<symbol id="i-chevd" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><path d="M6 10l6 6 6-6"/></symbol>
+<symbol id="i-chevr" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><path d="M9 5l7 7-7 7"/></symbol>
+<symbol id="i-chevl" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><path d="M15 5l-7 7 7 7"/></symbol>
+<symbol id="i-wifi" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"><path d="M4 9.8a12.5 12.5 0 0 1 16 0"/><path d="M7 13.2a8 8 0 0 1 10 0"/><path d="M9.8 16.5a4 4 0 0 1 4.4 0"/><circle cx="12" cy="19.3" r="1.15" fill="currentColor" stroke="none"/></symbol>
+<symbol id="i-vol" viewBox="0 0 24 24"><path d="M4 9.5v5h3.6L13 19V5L7.6 9.5H4z" fill="currentColor"/><path d="M15.8 9.2a4.2 4.2 0 0 1 0 5.6M18 6.8a7.6 7.6 0 0 1 0 10.4" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"/></symbol>
+<symbol id="i-volx" viewBox="0 0 24 24"><path d="M4 9.5v5h3.6L13 19V5L7.6 9.5H4z" fill="currentColor"/><path d="M16 9.5l5 5M21 9.5l-5 5" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"/></symbol>
+<symbol id="i-copilot" viewBox="0 0 24 24"><path d="M12 2.6l2 5.7 5.7 2-5.7 2-2 5.7-2-5.7-5.7-2 5.7-2 2-5.7z" fill="url(#g-cop)"/><path d="M18.6 15.4l1 2.8 2.8 1-2.8 1-1 2.8-1-2.8-2.8-1 2.8-1 1-2.8z" fill="url(#g-cop)" opacity=".85"/></symbol>
+<symbol id="i-folder" viewBox="0 0 48 48"><path d="M6 14.5c0-2.2 1.8-4 4-4h9.3c1.1 0 2.1.45 2.85 1.24L24.5 14H38c2.2 0 4 1.8 4 4v3H6v-6.5z" fill="#c98f1f"/><path d="M4.7 19h38.6c2 0 3.6 1.75 3.35 3.75l-1.7 13.9A4.5 4.5 0 0 1 40.5 40.5h-33A4.5 4.5 0 0 1 3 36.65L1.35 22.75C1.1 20.75 2.7 19 4.7 19z" fill="#f6c14b"/><path d="M4.7 19h38.6c2 0 3.6 1.75 3.35 3.75l-.15 1.25H1.5l-.15-1.25C1.1 20.75 2.7 19 4.7 19z" fill="#ffd97a"/></symbol>
+<symbol id="i-doc" viewBox="0 0 48 48"><path d="M11 5h17l9 9v29a2.5 2.5 0 0 1-2.5 2.5h-23A2.5 2.5 0 0 1 9 43V7.5A2.5 2.5 0 0 1 11.5 5z" fill="url(#g-doc)"/><path d="M28 5l9 9h-7.5A1.5 1.5 0 0 1 28 12.5V5z" fill="#b9c8d8"/><path d="M15 22h18M15 27h18M15 32h12" stroke="#4a8fd6" stroke-width="2.4" stroke-linecap="round"/></symbol>
+<symbol id="i-info" viewBox="0 0 48 48"><circle cx="24" cy="24" r="18" fill="#4cc2ff"/><rect x="21.8" y="20.5" width="4.4" height="14" rx="2.2" fill="#fff"/><circle cx="24" cy="14.5" r="2.6" fill="#fff"/></symbol>
+<symbol id="i-chart" viewBox="0 0 48 48"><rect x="8" y="26" width="8" height="14" rx="2" fill="#4cc2ff"/><rect x="20" y="16" width="8" height="24" rx="2" fill="#8a7dff"/><rect x="32" y="8" width="8" height="32" rx="2" fill="#42d6a4"/></symbol>
+<symbol id="i-brief" viewBox="0 0 48 48"><rect x="6" y="15" width="36" height="24" rx="4" fill="#f0a73e"/><path d="M17 15v-3a4 4 0 0 1 4-4h6a4 4 0 0 1 4 4v3" fill="none" stroke="#c47d12" stroke-width="3.2"/><rect x="6" y="23" width="36" height="3.4" fill="#d1861f" opacity=".7"/><rect x="21" y="21.5" width="6" height="6.5" rx="1.4" fill="#8a5410"/></symbol>
+<symbol id="i-mail" viewBox="0 0 48 48"><rect x="5" y="11" width="38" height="26" rx="4" fill="#2f8ce8"/><path d="M7 14l17 12L41 14" fill="none" stroke="#fff" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" opacity=".95"/></symbol>
+<symbol id="i-term" viewBox="0 0 48 48"><rect x="4" y="7" width="40" height="34" rx="5" fill="#161a20"/><path d="M12 17l7 6-7 6" fill="none" stroke="#4ec9b0" stroke-width="3.4" stroke-linecap="round" stroke-linejoin="round"/><path d="M23 29h12" stroke="#c8d2dc" stroke-width="3.4" stroke-linecap="round"/></symbol>
+<symbol id="i-code" viewBox="0 0 48 48"><path d="M33.5 4.5l9.5 4.6v29.8l-9.5 4.6-14.2-13.6-9.4 7.2-4.9-2.5V13.4l4.9-2.5 9.4 7.2L33.5 4.5zm-1 9.7L22 24l10.5 9.8V14.2zM12.3 18.6v10.8l4.6-5.4-4.6-5.4z" fill="#2f9cf4"/></symbol>
+<symbol id="i-gear" viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round"><circle cx="24" cy="24" r="6.4"/><path d="M24 8.5v-5M24 44.5v-5M39.5 24h5M3.5 24h5M34.8 13.2l3.5-3.5M9.7 38.3l3.5-3.5M34.8 34.8l3.5 3.5M9.7 9.7l3.5 3.5"/></symbol>
+<symbol id="i-bin" viewBox="0 0 48 48"><path d="M14 10h20l2.5 29a3.5 3.5 0 0 1-3.5 3.8H15a3.5 3.5 0 0 1-3.5-3.8L14 10z" fill="#9fb6cc" opacity=".92"/><rect x="10" y="6.5" width="28" height="4.6" rx="2.3" fill="#7e97ad"/><path d="M19.5 17v18M24 17v18M28.5 17v18" stroke="#6d8499" stroke-width="2.2" stroke-linecap="round"/><path d="M19 10V7.8A2.3 2.3 0 0 1 21.3 5.5h5.4A2.3 2.3 0 0 1 29 7.8V10" fill="none" stroke="#7e97ad" stroke-width="2.4"/></symbol>
+<symbol id="i-github" viewBox="0 0 24 24"><path d="M12 .5C5.65.5.5 5.65.5 12c0 5.08 3.29 9.39 7.86 10.91.58.1.79-.25.79-.55v-2.17c-3.2.7-3.87-1.37-3.87-1.37-.52-1.33-1.28-1.68-1.28-1.68-1.05-.72.08-.7.08-.7 1.16.08 1.77 1.19 1.77 1.19 1.03 1.77 2.7 1.26 3.36.96.1-.75.4-1.26.73-1.55-2.55-.29-5.23-1.28-5.23-5.68 0-1.26.45-2.28 1.19-3.09-.12-.29-.52-1.46.11-3.05 0 0 .97-.31 3.18 1.18a11.1 11.1 0 0 1 6 0c2.2-1.49 3.17-1.18 3.17-1.18.63 1.59.23 2.76.11 3.05.74.81 1.19 1.83 1.19 3.09 0 4.41-2.69 5.38-5.25 5.66.41.36.78 1.05.78 2.13v3.16c0 .3.21.66.8.55A11.51 11.51 0 0 0 23.5 12C23.5 5.65 18.35.5 12 .5z" fill="currentColor"/></symbol>
+<symbol id="i-linkedin" viewBox="0 0 24 24"><path d="M4.98 3.5a2.5 2.5 0 1 1-.02 5 2.5 2.5 0 0 1 .02-5zM3 9h4v12H3zM9.5 9h3.8v1.7h.05c.53-.95 1.83-1.95 3.75-1.95 4 0 4.75 2.55 4.75 5.9V21h-4v-5.6c0-1.35-.03-3.05-1.9-3.05-1.9 0-2.2 1.45-2.2 2.95V21h-4V9z" fill="currentColor"/></symbol>
+<symbol id="i-insta" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4.2"/><circle cx="17.4" cy="6.6" r="1.3" fill="currentColor" stroke="none"/></symbol>
+<symbol id="i-send" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M22 2 11 13"/><path d="M22 2 15 22l-4-9-9-4 20-7z"/></symbol>
+<symbol id="i-power" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round"><path d="M18.36 6.64a9 9 0 1 1-12.72 0"/><path d="M12 2v10"/></symbol>
+<symbol id="i-sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><circle cx="12" cy="12" r="4.4"/><path d="M12 2.5v2.4M12 19.1v2.4M21.5 12h-2.4M4.9 12H2.5M18.7 5.3l-1.7 1.7M7 17l-1.7 1.7M18.7 18.7 17 17M7 7 5.3 5.3"/></symbol>
+<symbol id="i-moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M20.5 14.5A8.5 8.5 0 0 1 9.5 3.5a8.5 8.5 0 1 0 11 11z"/></symbol>
+<symbol id="i-bt" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M6.5 7 17 17l-5 4.5v-19L17 7 6.5 17"/></symbol>
+<symbol id="i-plane" viewBox="0 0 24 24"><path d="M21 12l-8.2-2.1V4.6a1.55 1.55 0 0 0-3.1 0v5.3L1.5 12v2.4l8.2-1.2v4.4L7.4 19.5V21l4.6-1 4.6 1v-1.5l-2.3-1.9v-4.4l8.2 1.2V12z" fill="currentColor"/></symbol>
+<symbol id="i-bell" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M18 8.5a6 6 0 0 0-12 0c0 7-2.5 8.5-2.5 8.5h17S18 15.5 18 8.5"/><path d="M13.7 20.5a2 2 0 0 1-3.4 0"/></symbol>
+<symbol id="i-ext" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M18 13.5V19a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h5.5"/><path d="M14 3.5h6.5V10M20.5 3.5 11 13"/></symbol>
+<symbol id="i-refresh" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M20 12a8 8 0 1 1-2.34-5.66"/><path d="M20 4v5h-5"/></symbol>
+<symbol id="i-up" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 19V5M5.5 11.5 12 5l6.5 6.5"/></symbol>
+<symbol id="i-user" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><circle cx="12" cy="8" r="4"/><path d="M4.5 20.5a7.5 7.5 0 0 1 15 0"/></symbol>
+<symbol id="i-check" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M4.5 12.5 10 18 19.5 6.5"/></symbol>
+<symbol id="i-cloud" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M6.5 18.5a4.5 4.5 0 0 1-.36-8.99A6.5 6.5 0 0 1 18.6 8.6a4.75 4.75 0 0 1-.85 9.9H6.5z"/></symbol>
+<symbol id="i-pin" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M9 4h6l-.7 6.2 3.2 3.3H6.5l3.2-3.3L9 4zM12 13.5V21"/></symbol>
+<symbol id="i-home" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3 9l9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/><polyline points="9 22 9 12 15 12 15 22"/></symbol>
+<symbol id="i-min" viewBox="0 0 10 10"><path d="M0 5h10" stroke="currentColor" stroke-width="1"/></symbol>
+<symbol id="i-max" viewBox="0 0 10 10"><rect x=".75" y=".75" width="8.5" height="8.5" rx="1.4" fill="none" stroke="currentColor" stroke-width="1"/></symbol>
+<symbol id="i-restore" viewBox="0 0 10 10"><rect x=".5" y="2.6" width="6.9" height="6.9" rx="1.2" fill="none" stroke="currentColor" stroke-width="1"/><path d="M3 2.5V1.7A1.2 1.2 0 0 1 4.2.5h4.1A1.2 1.2 0 0 1 9.5 1.7v4.1A1.2 1.2 0 0 1 8.3 7h-.8" fill="none" stroke="currentColor" stroke-width="1"/></symbol>
+<symbol id="i-x" viewBox="0 0 10 10"><path d="M.6.6l8.8 8.8M9.4.6L.6 9.4" stroke="currentColor" stroke-width="1.1"/></symbol>
+</defs></svg>
+
+<div id="dim"></div>
+<div id="desktop">
+  <div id="wall"></div>
+
+  <!-- Left Minimal Navigation Rail -->
+  <nav id="nav-rail">
+    <button class="rail-btn active" data-app="home" data-tip="Desktop" onclick="Sound.click()"><svg class="ic" width="20" height="20"><use href="#i-copilot"/></svg></button>
+    <button class="rail-btn" data-app="home" data-tip="Home" onclick="Sound.click()"><svg class="ic" width="20" height="20"><use href="#i-home"/></svg></button>
+    <button class="rail-btn" data-app="about" data-tip="About Mokash" onclick="Sound.click();WM.open('about')"><svg class="ic" width="20" height="20"><use href="#i-user"/></svg></button>
+    <button class="rail-btn" data-app="explorer" data-tip="Projects" onclick="Sound.click();WM.open('explorer')"><svg class="ic" width="20" height="20"><use href="#i-brief"/></svg></button>
+    <button class="rail-btn" data-app="skills" data-tip="Skills Matrix" onclick="Sound.click();WM.open('skills')"><svg class="ic" width="20" height="20"><use href="#i-chart"/></svg></button>
+    <button class="rail-btn" data-app="resume" data-tip="Resume" onclick="Sound.click();WM.open('resume')"><svg class="ic" width="20" height="20"><use href="#i-doc"/></svg></button>
+    <button class="rail-btn" data-app="contact" data-tip="Contact" onclick="Sound.click();WM.open('contact')"><svg class="ic" width="20" height="20"><use href="#i-mail"/></svg></button>
+    
+    <div class="rail-bottom">
+      <div class="rail-sep"></div>
+      <button class="rail-btn" data-app="settings" data-tip="Settings" onclick="Sound.click();WM.open('settings')"><svg class="ic" width="20" height="20"><use href="#i-gear"/></svg></button>
+    </div>
+  </nav>
+
+  <!-- Center Hero Presentation / Quick Stats Widget -->
+  <div id="hero-presentation">
+    <div class="hero-sub">Hello, I'm</div>
+    <h1 class="hero-name">Mokash</h1>
+    <div class="hero-title">AI Developer &amp; Problem Solver</div>
+    <p class="hero-desc">Building intelligent solutions, multi-tenant apps, and applied machine learning tools that make an impact.</p>
+    
+    <div class="hero-actions">
+      <button class="hero-btn primary" onclick="Sound.click();WM.open('explorer')">Explore My Work &rarr;</button>
+      <button class="hero-btn secondary" onclick="Sound.click();WM.open('resume')">View Resume</button>
+    </div>
+  </div>
+
+  <div id="icons" style="display:none"></div>
+  <div id="marquee"></div>
+  <div id="snap-preview"></div>
+  <div id="windows"></div>
+</div>
+
+<div id="taskbar">
+  <div class="tb-side">
+    <button id="tb-weather" title="Widgets"></button>
+  </div>
+  <div id="tb-center"></div>
+  <div class="tb-side" id="tb-right">
+    <button class="tbtn" id="tb-chev" title="Hidden icons"></button>
+    <button class="tray" id="tb-qs" title="Network, sound, battery">
+      <svg class="ic" width="16" height="16"><use href="#i-wifi"/></svg>
+      <svg class="ic" width="16" height="16" id="tb-vol-ic"><use href="#i-vol"/></svg>
+      <svg width="20" height="16" viewBox="0 0 24 20"><rect x="1" y="3" width="18" height="11" rx="2.4" fill="none" stroke="currentColor" stroke-width="1.5"/><rect x="20" y="6" width="2.6" height="5" rx="1" fill="currentColor"/><rect id="batt-f" x="3.2" y="5.2" width="13.6" height="6.6" rx="1.2" fill="currentColor"/></svg>
+    </button>
+    <button id="clock"></button>
+    <button id="show-desk" title="Show desktop"></button>
+  </div>
+</div>
+
+<div id="start" class="fly" hidden></div>
+<div id="qs" class="fly" hidden></div>
+<div id="cal" class="fly" hidden></div>
+<div id="trayfly" class="fly" hidden></div>
+<div id="widgets" class="fly" hidden></div>
+<div id="ctx" hidden></div>
+<div id="toasts"></div>
+<div id="lock" hidden></div>
+<div id="shutdown" hidden></div>
+<div id="boot"></div>
+
+<script>
+"use strict";
+/* ================================================================
+   utilities
+================================================================ */
+const $=s=>document.querySelector(s), $$=s=>[...document.querySelectorAll(s)];
+const el=(t,c,h)=>{const e=document.createElement(t);if(c)e.className=c;if(h!=null)e.innerHTML=h;return e};
+const esc=s=>String(s).replace(/[&<>"]/g,m=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[m]));
+const ic=(n,s=16)=>`<svg class="ic" width="${s}" height="${s}" aria-hidden="true"><use href="#i-${n}"/></svg>`;
+const clamp=(v,a,b)=>Math.max(a,Math.min(b,v));
+const isTouch=matchMedia("(pointer:coarse)").matches;
+const isSmall=()=>innerWidth<780;
+const TB=48;
+let BOOT_T=Date.now();
+/* declared early — setTheme references these on first run */
+let syncThemeTiles=null,syncQS=null;
+/* storage-safe wrapper (sandboxed iframes throw on localStorage access) */
+const store={
+  get:k=>{try{return localStorage.getItem(k)}catch(e){return null}},
+  set:(k,v)=>{try{localStorage.setItem(k,v)}catch(e){}}
+};
+
+/* ================================================================
+   sound engine (Web Audio, fully synthesized — no assets)
+================================================================ */
+const Sound={
+  ctx:null,vol:.5,muted:false,
+  ac(){ if(!this.ctx){ try{this.ctx=new (window.AudioContext||window.webkitAudioContext)()}catch(e){return null} }
+    if(this.ctx&&this.ctx.state==="suspended")this.ctx.resume(); return this.ctx },
+  tone(f0,f1,dur,type,gv,when=0){ const c=this.ac(); if(!c||this.muted||!gv)return;
+    const t=c.currentTime+when, o=c.createOscillator(), g=c.createGain();
+    o.type=type; o.frequency.setValueAtTime(f0,t);
+    if(f1&&f1!==f0)o.frequency.exponentialRampToValueAtTime(f1,t+dur);
+    g.gain.setValueAtTime(0,t); g.gain.linearRampToValueAtTime(gv*this.vol,t+.012);
+    g.gain.exponentialRampToValueAtTime(.0001,t+dur);
+    o.connect(g).connect(c.destination); o.start(t); o.stop(t+dur+.05) },
+  click(){this.tone(1500,1100,.05,"triangle",.05)},
+  open(){this.tone(340,660,.14,"sine",.09)},
+  close(){this.tone(560,260,.13,"sine",.07)},
+  min(){this.tone(500,320,.1,"sine",.06)},
+  notify(){this.tone(880,880,.12,"sine",.08);this.tone(1174,1174,.22,"sine",.07,.1)},
+  boot(){[[523.25,0],[659.25,.09],[783.99,.18],[1046.5,.3]].forEach(([f,d])=>this.tone(f,f,.55,"sine",.07,d))}
+};
+
+/* ================================================================
+   profile data — edit this one object to update the whole portfolio
+================================================================ */
+const DATA={
+  name:"Mokash Kumar",
+  role:"Computer Systems Engineering Student | Web & Applied AI Developer",
+  tagline:"Computer Systems Engineering student at MUET building full-stack products where AI is the core feature — not an afterthought.",
+  email:"mokshkumar38@gmail.com",
+  location:"Hyderabad / Jamshoro, Pakistan",
+  education:"B.E. Computer Systems Engineering — Mehran University of Engineering & Technology (MUET), Jamshoro (Aug 2024 — Present, expected 2027)",
+  github:{url:"https://github.com/mokashkumar1",h:"@mokashkumar1"},
+  linkedin:{url:"https://www.linkedin.com/in/mokashkumar",h:"in/mokashkumar"},
+  instagram:{url:"https://instagram.com/mokshkumarr",h:"@mokshkumarr"},
+  projects:[
+    {
+      id:"smartcr",
+      name:"SmartCR",
+      tag:"Multi-tenant Attendance & Classroom Management Platform",
+      live:"https://smartcr.vercel.app",
+      github:"https://github.com/mokashkumar1",
+      desc:[
+        "SmartCR is a production classroom management & attendance platform built for class representatives and academies. Each batch/tenant operates within an isolated workspace with absence-first recording workflows, real-time 75% low-attendance calculations, and roster import/export tools.",
+        "Engineering Highlights: Multi-tenancy is enforced directly inside a shared Supabase PostgreSQL database using strict Row-Level Security (RLS) policies tied to user authentication tokens, preventing cross-tenant data leaks at the database engine level. State is managed reactively via modular Zustand stores."
+      ],
+      hi:[
+        "Multi-tenant PostgreSQL Row-Level Security (RLS) policies for rock-solid tenant data isolation",
+        "Absence-first recording workflow with CSV/text roster import and automated 75% threshold tracking",
+        "Reactive, lightweight Zustand state management with optimistic UI updates",
+        "Live deployment on Vercel actively used by university students: smartcr.vercel.app"
+      ],
+      stack:["React","JavaScript","Zustand","Supabase","PostgreSQL (RLS)","Tailwind CSS","Vite","Vercel"]
+    },
+    {
+      id:"results",
+      name:"MUET Results Portal",
+      tag:"Open-Source Academic Ranking Engine with PaddleOCR Ingestion",
+      live:"https://muetresults.vercel.app",
+      github:"https://github.com/mokashkumar1/muet-results-portal-opensource",
+      desc:[
+        "An independent, student-run academic ranking platform that turns static, scanned PDF exam gazettes into an instant, searchable ranking experience for hundreds of students across batches.",
+        "Engineering Highlights: Scanned PDF results with complex multi-column tables are extracted using PaddleOCR and Gemini multimodal parsing pipelines. Extracted records pass through strict Zod schema validation checks before being compiled into a zero-runtime-database, Git-backed CSV data layer served via Vercel Serverless Functions with zero database latency or hosting costs."
+      ],
+      hi:[
+        "PaddleOCR + Gemini multimodal ingestion pipeline to parse unstructured scanned PDF mark sheets",
+        "Strict Zod schema validation for student roll numbers, course codes, grades, and GPA calculations",
+        "Zero-runtime-database architecture using Git-backed CSV data versioning with instant query speeds",
+        "Deterministic dense batch ranking with tie-breaking and authenticated coordinator workspace (/admin)"
+      ],
+      stack:["JavaScript","Node.js","PaddleOCR","Gemini API","Zod","Git-backed CSV","Vercel Functions"]
+    },
+    {
+      id:"rickshaw",
+      name:"Rickshaw Fare Predictor",
+      tag:"Applied Machine Learning Web App",
+      live:"https://rickshaw-fare-predictor.vercel.app",
+      github:"https://github.com/mokashkumar1",
+      desc:[
+        "A practical, deployed applied machine learning application addressing unmetered local transport fares by calculating explainable, data-driven fare estimates from distance, duration, and route metrics.",
+        "Engineering Highlights: Collected and engineered empirical transport fare dataset; built data cleaning, outlier filtering, and feature transformation pipelines in Pandas; trained Ridge/Linear regression models with scikit-learn; and deployed behind an interactive web interface on Vercel."
+      ],
+      hi:[
+        "Full ML lifecycle: data collection, cleaning, feature scaling, and train-evaluate loop in scikit-learn",
+        "Ridge and linear regression pipeline delivering explainable, metric-backed price estimates",
+        "Interactive web application deployed on Vercel for instant non-technical user access"
+      ],
+      stack:["Python","scikit-learn","Pandas","Regression Pipeline","REST API","Vercel"]
+    }
+  ],
+  skills:[
+    {cat:"Frontend",items:[["React",90],["Next.js",84],["JavaScript (ES2023)",92],["TypeScript",80],["Zustand",85],["Tailwind CSS",88],["HTML5 / CSS3",94]]},
+    {cat:"Backend & Databases",items:[["Node.js",85],["Express / FastAPI",82],["Supabase (Auth · RLS · Storage)",88],["PostgreSQL",80],["REST API design",86],["CSV / Data pipelines",88]]},
+    {cat:"AI / Machine Learning",items:[["Python",88],["scikit-learn",82],["Pandas",85],["PaddleOCR / OCR pipelines",84],["Gemini & Groq LLMs",85],["Regression & Feature Engineering",82]]},
+    {cat:"Testing & Tools",items:[["Git & GitHub",90],["Vite",88],["Vercel",86],["Zod",82],["Vitest / Node Test Runner",78]]}
+  ],
+  certifications:[
+    "Supervised Machine Learning: Regression and Classification — DeepLearning.AI, Stanford University",
+    "Google Data Analytics Professional Certificate — Google"
+  ],
+  experience:[
+    {when:"Jan 2025 — Mar 2025",title:"Head Director of Videography",org:"Hult Prize MUET SZAB",b:["Planned media production and coordinated recording and post-production across the event team","Visual storytelling, brand design, and video leadership"]},
+    {when:"Aug 2024 — Jan 2025",title:"Video & Audio Editor",org:"MUET FM 92.6",b:["Edited promotional video and audio content for university radio and social media channels"]},
+    {when:"Jan 2026",title:"Conference Volunteer & Workshop Support",org:"1st International Conference on IICT",b:["Supported event operations and hands-on CI/CD workshops for conference participants"]},
+    {when:"Aug 2024 — Present",title:"B.E. Computer Systems Engineering",org:"Mehran University of Engineering and Technology (MUET), Jamshoro",b:["Core coursework: Operating Systems, Computer Architecture, Data Structures, Networks, Databases","Applying classroom systems theory directly into production-shipped web and applied AI products"]}
+  ]
+};
+
+/* ================================================================
+   wallpapers (Official Windows 11 Bloom & Procedural SVGs)
+================================================================ */
+const PETAL="M0 -290 C 150 -250 205 -75 92 42 C 55 88 18 132 0 175 C -18 132 -55 88 -92 42 C -205 -75 -150 -250 0 -290 Z";
+const WALLS={
+  bloom:{name:"Windows 11 Dark Bloom",img:"assets/wallpaper-dark.png"},
+  bloomSvg:{name:"Bloom SVG",fn:dark=>{
+    const d=dark;
+    const petals=[1,.66,1.12,.8,.94,.7].map((s,i)=>
+      `<use href="#ptl" transform="rotate(${i*60}) scale(${s})" fill="url(#pg)" opacity="${d?.55:.5}"/>`+
+      `<use href="#ptl" transform="rotate(${i*60+30}) scale(${s*.55})" fill="url(#pg)" opacity="${d?.34:.3}"/>`).join("");
+    return `<svg viewBox="0 0 1920 1080" preserveAspectRatio="xMidYMid slice">
+      <defs>
+        <radialGradient id="wbg" cx="50%" cy="44%" r="80%"><stop offset="0" stop-color="${d?"#0e2148":"#dce9fa"}"/><stop offset=".55" stop-color="${d?"#060d1f":"#b7d1ee"}"/><stop offset="1" stop-color="${d?"#02060f":"#9cc0e6"}"/></radialGradient>
+        <linearGradient id="pg" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="${d?"#8fd8ff":"#6da9ec"}"/><stop offset=".55" stop-color="${d?"#2b62c9":"#3f7fd6"}"/><stop offset="1" stop-color="${d?"#0a1f52":"#8fbcee"}" stop-opacity="${d?".12":".35"}"/></linearGradient>
+        <linearGradient id="pg2" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="${d?"#eaf7ff":"#ffffff"}" stop-opacity=".95"/><stop offset="1" stop-color="#2b62c9" stop-opacity="0"/></linearGradient>
+        <radialGradient id="core"><stop offset="0" stop-color="${d?"#bfe9ff":"#ffffff"}" stop-opacity=".9"/><stop offset="1" stop-color="#2b62c9" stop-opacity="0"/></radialGradient>
+        <filter id="bl1" x="-40%" y="-40%" width="180%" height="180%"><feGaussianBlur stdDeviation="2"/></filter>
+        <filter id="bl2" x="-60%" y="-60%" width="220%" height="220%"><feGaussianBlur stdDeviation="28"/></filter>
+        <path id="ptl" d="${PETAL}"/>
+      </defs>
+      <rect width="1920" height="1080" fill="url(#wbg)"/>
+      <g filter="url(#bl2)" opacity="${d?.5:.6}">
+        <circle cx="300" cy="210" r="110" fill="${d?"#1c4a9e":"#ffffff"}" opacity=".35"/>
+        <circle cx="1690" cy="820" r="140" fill="${d?"#123a86":"#ffffff"}" opacity=".3"/>
+        <circle cx="1500" cy="170" r="80" fill="${d?"#2b62c9":"#ffffff"}" opacity=".25"/>
+      </g>
+      <g transform="translate(960 545)">
+        <circle r="150" fill="url(#core)" filter="url(#bl2)"/>
+        <g style="mix-blend-mode:${d?"screen":"multiply"}"><animateTransform attributeName="transform" type="rotate" from="0" to="360" dur="200s" repeatCount="indefinite"/>${petals}</g>
+        <use href="#ptl" transform="scale(.34)" fill="url(#pg2)" filter="url(#bl1)" style="mix-blend-mode:${d?"screen":"normal"}"/>
+        <circle r="58" fill="url(#core)"/>
+      </g></svg>`}},
+  flow:{name:"Flow",fn:()=>`<svg viewBox="0 0 1920 1080" preserveAspectRatio="xMidYMid slice">
+      <defs><linearGradient id="fbg" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#04141c"/><stop offset="1" stop-color="#010608"/></linearGradient>
+      ${[0,1,2,3,4].map(i=>`<linearGradient id="wv${i}" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#0e5f6b" stop-opacity="0"/><stop offset=".5" stop-color="#17a3a0" stop-opacity="${.32-i*.05}"/><stop offset="1" stop-color="#0e5f6b" stop-opacity="0"/></linearGradient>`).join("")}</defs>
+      <rect width="1920" height="1080" fill="url(#fbg)"/>
+      ${[0,1,2,3,4].map(i=>`<path d="M-100 ${520+i*130} C 400 ${430+i*130}, 800 ${640+i*130}, 1300 ${520+i*130} S 2000 ${470+i*130}, 2100 ${560+i*130} V 1200 H -100 Z" fill="url(#wv${i})"/>`).join("")}
+      <circle cx="1450" cy="240" r="180" fill="#0d3a4a" opacity=".55" style="filter:blur(60px)"/></svg>`},
+  slate:{name:"Slate",fn:()=>`<svg viewBox="0 0 1920 1080" preserveAspectRatio="xMidYMid slice">
+      <defs><radialGradient id="sg" cx="50%" cy="40%" r="90%"><stop offset="0" stop-color="#23262c"/><stop offset="1" stop-color="#101216"/></radialGradient></defs>
+      <rect width="1920" height="1080" fill="url(#sg)"/>
+      <path d="M-50 830 C 500 760, 900 900, 1450 810 S 2000 860, 2100 800" fill="none" stroke="#4cc2ff" stroke-width="1.5" opacity=".35"/>
+      <path d="M-50 860 C 500 790, 900 930, 1450 840 S 2000 890, 2100 830" fill="none" stroke="#4cc2ff" stroke-width="1" opacity=".15"/></svg>`}
+};
+let curWall=store.get("mk-wall")||"bloom";
+function setWall(id){
+  curWall=id; store.set("mk-wall",id);
+  const w=WALLS[id]||WALLS.bloom;
+  const wallEl=$("#wall");
+  if(w.img){
+    wallEl.innerHTML="";
+    wallEl.style.backgroundImage=`url('${w.img}')`;
+    wallEl.style.backgroundSize="cover";
+    wallEl.style.backgroundPosition="center";
+    wallEl.style.backgroundRepeat="no-repeat";
+  } else {
+    wallEl.style.backgroundImage="none";
+    wallEl.innerHTML=w.fn(document.body.dataset.theme!=="light");
+  }
+}
+function setTheme(t){ document.body.dataset.theme=t; store.set("mk-theme",t);
+  if(curWall==="bloomSvg")setWall("bloomSvg"); if(syncThemeTiles)syncThemeTiles() }
+setTheme(store.get("mk-theme")||"dark"); setWall(curWall);
+
+/* ================================================================
+   toasts
+================================================================ */
+function toast(title,msg,icon="bell"){ const t=el("div","toast",
+  `<span style="color:var(--accent-txt)">${ic(icon,18)}</span><div><b>${title}</b><p>${msg}</p></div>`);
+  $("#toasts").appendChild(t); Sound.notify();
+  setTimeout(()=>{t.classList.add("out");setTimeout(()=>t.remove(),260)},4200) }
+
+/* ================================================================
+   context menu
+================================================================ */
+let ctxOpen=false;
+function showCtx(x,y,items){ const c=$("#ctx");
+  c.innerHTML=items.map((it,i)=>it.div?"<div class='ctx-div'></div>":
+    `<button class="ctx-i" data-i="${i}">${ic(it.ic||"chevr",15)}<span>${it.label}</span>${it.hint?`<small>${it.hint}</small>`:""}</button>`).join("");
+  c.hidden=false; c.style.visibility="hidden"; c.style.left="0"; c.style.top="0";
+  const r=c.getBoundingClientRect();
+  c.style.left=clamp(x,8,innerWidth-r.width-8)+"px";
+  c.style.top=clamp(y,8,innerHeight-r.height-8)+"px";
+  c.style.visibility="visible"; ctxOpen=true;
+  c.querySelectorAll(".ctx-i").forEach(b=>b.onclick=()=>{hideCtx();Sound.click();items[+b.dataset.i].act?.()}) }
+function hideCtx(){$("#ctx").hidden=true;ctxOpen=false}
+document.addEventListener("contextmenu",e=>{
+  if(e.target.closest("input,textarea,.sel-text,.app-term"))return;
+  e.preventDefault();
+  if(e.target.closest("#desktop")&&!e.target.closest(".window")&&!e.target.closest(".dicon")&&!e.target.closest("#taskbar")){
+    showCtx(e.clientX,e.clientY,[
+      {label:"Refresh",ic:"refresh",hint:"F5",act:()=>{$("#icons").classList.remove("blink");void $("#icons").offsetWidth;$("#icons").classList.add("blink")}},
+      {label:"Next wallpaper",ic:"sun",act:()=>{const k=Object.keys(WALLS);setWall(k[(k.indexOf(curWall)+1)%k.length]);toast("Personalization","Wallpaper changed.","sun")}},
+      {div:1},
+      {label:"Personalize",ic:"gear",act:()=>WM.open("settings")},
+      {label:"Open in Terminal",ic:"term",act:()=>WM.open("terminal")}
+    ])}});
+
+/* ================================================================
+   window manager
+================================================================ */
+const ALIAS={projects:"explorer"}; // desktop "Projects" icon -> File Explorer
+const WM={wins:new Map(),z:20,n:0,focused:null,
+  open(id){
+    id=ALIAS[id]||id;
+    if(this.wins.has(id)){const w=this.wins.get(id);w.hidden?this.unmin(w):this.focus(w);return}
+    const app=APPS[id]; if(!app)return;
+    const w=el("div","window opening");
+    let W=Math.min(app.w,innerWidth-16),H=Math.min(app.h,innerHeight-TB-16);
+    let X,Y;
+    if(isSmall()){X=6;Y=6;W=innerWidth-12;H=innerHeight-TB-12}
+    else{
+      if(id==="copilot"){
+        // Docked on the right side taking full vertical height as in reference (Image 1)
+        W=clamp(450, 360, Math.floor(innerWidth*0.35));
+        H=innerHeight-TB-24;
+        X=innerWidth-W-14;
+        Y=12;
+      } else {
+        const off=(this.n++%6)*28;
+        X=clamp((innerWidth-W)/2-70+off,8,Math.max(8,innerWidth-W-8));
+        Y=clamp((innerHeight-TB-H)/2-50+off,6,Math.max(6,innerHeight-TB-H-6));
+      }
+    }
+    const titleHtml = id === "copilot"
+      ? `AI Assistant <span style="font-size:11px;color:#4cc2ff;margin-left:8px;font-weight:500;opacity:0.9">• Always here to help</span>`
+      : app.t;
+    w.innerHTML=`<div class="tbar"><span class="t-ic">${ic(app.i,16)}</span><span class="t-title">${titleHtml}</span>
+      <div class="caps"><button class="cap" data-a="min" title="Minimize">${ic("min",10)}</button>
+      <button class="cap" data-a="max" title="Maximize">${ic("max",10)}</button>
+      <button class="cap cls" data-a="close" title="Close">${ic("x",10)}</button></div></div>
+      <div class="wbody"></div>`+["n","s","e","w","ne","nw","se","sw"].map(d=>`<div class="rz ${d}" data-d="${d}"></div>`).join("");
+    $("#windows").appendChild(w);
+    const rec={el:w,app,id,maxed:false,snapped:null,pre:{l:X,t:Y,w:W,h:H},hidden:false,minW:app.min?.[0]||320,minH:app.min?.[1]||220};
+    this.wins.set(id,rec);
+    this.setRect(rec,{l:X,t:Y,w:W,h:H});
+    w.querySelector(".wbody").classList.add("app-"+({copilot:"chat",explorer:"ex",terminal:"term",vscode:"code",settings:"set",contact:"mail"}[id]||id));
+    try{app.render(w.querySelector(".wbody"),rec)}catch(err){w.querySelector(".wbody").innerHTML=`<div class="app-pad">Something went wrong loading this app.</div>`;console.error(err)}
+    w.addEventListener("pointerdown",()=>this.focus(rec),true);
+    w.querySelectorAll(".cap").forEach(b=>b.addEventListener("click",e=>{e.stopPropagation();Sound.click();
+      const a=b.dataset.a;
+      if(a==="min")this.minimize(rec);
+      else if(a==="max")this.toggleMax(rec);
+      else this.close(rec)}));
+    this.dragify(rec); this.resizify(rec);
+    w.addEventListener("dblclick",e=>{if(e.target.closest(".tbar")&&!e.target.closest(".cap"))this.toggleMax(rec)});
+    this.maxHoverSnap(rec);
+    w.querySelector(".tbar").addEventListener("contextmenu",e=>{e.preventDefault();e.stopPropagation();
+      showCtx(e.clientX,e.clientY,[{label:rec.maxed?"Restore":"Maximize",ic:"max",act:()=>this.toggleMax(rec)},{label:"Minimize",ic:"min",act:()=>this.minimize(rec)},{div:1},{label:"Close",ic:"x",hint:"Alt+F4",act:()=>this.close(rec)}])});
+    refreshTask(); this.focus(rec); Sound.open();
+    setTimeout(()=>w.classList.remove("opening"),260);
+  },
+  focus(rec){ if(this.focused===rec){rec.el.style.zIndex=++this.z;return}
+    this.focused=rec; rec.el.style.zIndex=++this.z;
+    this.wins.forEach(r=>r.el.classList.toggle("focused",r===rec)); refreshTask() },
+  close(rec){ if(!rec)return; Sound.close(); rec.el.classList.add("closing");
+    setTimeout(()=>{rec.el.remove();this.wins.delete(rec.id);
+      if(this.focused===rec){this.focused=null;const last=[...this.wins.values()].filter(r=>!r.hidden).pop();if(last)this.focus(last)}
+      refreshTask()},170) },
+  rectOf(rec){return{l:rec.el.offsetLeft,t:rec.el.offsetTop,w:rec.el.offsetWidth,h:rec.el.offsetHeight}},
+  setRect(rec,r){Object.assign(rec.el.style,{left:r.l+"px",top:r.t+"px",width:r.w+"px",height:r.h+"px"})},
+  fullRect(){return{l:0,t:0,w:innerWidth,h:innerHeight-TB}},
+  applyRect(rec,r){rec.el.classList.add("anim");this.setRect(rec,r);setTimeout(()=>rec.el.classList.remove("anim"),200)},
+  toggleMax(rec){ if(isSmall())return;
+    if(rec.maxed||rec.snapped){this.applyRect(rec,rec.pre||{l:80,t:60,w:760,h:520});rec.maxed=false;rec.snapped=null}
+    else{rec.pre=this.rectOf(rec);rec.maxed=true;this.applyRect(rec,this.fullRect())}
+    rec.el.classList.toggle("max",rec.maxed);
+    rec.el.querySelector('[data-a="max"]').innerHTML=ic(rec.maxed?"restore":"max",10)},
+  snapTo(rec,zone){ if(zone==="max"){if(!rec.maxed&&!rec.snapped)rec.pre=this.rectOf(rec);rec.maxed=true;rec.snapped=null;rec.el.classList.add("max");this.applyRect(rec,this.fullRect())}
+    else{ if(!rec.maxed&&!rec.snapped)rec.pre=this.rectOf(rec);rec.maxed=false;rec.snapped=zone;rec.el.classList.remove("max");
+      const W=innerWidth,H=innerHeight-TB;
+      this.applyRect(rec,zone==="left"?{l:0,t:0,w:W/2,h:H}:zone==="right"?{l:W/2,t:0,w:W/2,h:H}:zone==="l23"?{l:0,t:0,w:W*2/3,h:H}:{l:W*2/3,t:0,w:W/3,h:H})}
+    rec.el.querySelector('[data-a="max"]').innerHTML=ic(rec.maxed?"restore":"max",10)},
+  minimize(rec){ Sound.min();
+    const btn=document.querySelector(`[data-task="${rec.id}"]`);
+    const b=btn?btn.getBoundingClientRect():{left:innerWidth/2,top:innerHeight,width:40,height:0};
+    const w=rec.el.getBoundingClientRect();
+    const dx=b.left+b.width/2-(w.left+w.width/2), dy=b.top+b.height/2-(w.top+w.height/2);
+    rec.el.classList.add("minifying");
+    rec.el.style.transform=`translate(${dx}px,${dy}px) scale(.08)`; rec.el.style.opacity="0";
+    setTimeout(()=>{rec.el.hidden=true;rec.el.classList.remove("minifying");rec.el.style.transform="";rec.el.style.opacity=""},270);
+    rec.hidden=true; if(this.focused===rec){this.focused=null;
+      const last=[...this.wins.values()].filter(r=>!r.hidden).pop(); if(last)this.focus(last)}
+    refreshTask()},
+  unmin(rec){ Sound.open(); rec.hidden=false; rec.el.hidden=false;
+    rec.el.classList.add("minifying"); const w=rec.el.getBoundingClientRect();
+    const btn=document.querySelector(`[data-task="${rec.id}"]`);
+    const b=btn?btn.getBoundingClientRect():{left:w.left,top:innerHeight,width:40};
+    rec.el.style.transform=`translate(${b.left+b.width/2-(w.left+w.width/2)}px,${b.top+b.height/2-(w.top+w.height/2)}px) scale(.08)`;rec.el.style.opacity="0";
+    requestAnimationFrame(()=>requestAnimationFrame(()=>{rec.el.style.transform="";rec.el.style.opacity=""}));
+    setTimeout(()=>rec.el.classList.remove("minifying"),280);
+    this.focus(rec); refreshTask()},
+  dragify(rec){ const tb=rec.el.querySelector(".tbar"); let sx,sy,ox,oy,zone=null,dragged=false;
+    tb.addEventListener("pointerdown",e=>{
+      if(e.target.closest(".cap")||isSmall())return;
+      if(rec.maxed||rec.snapped){rec.pre=rec.pre||this.rectOf(rec)}
+      sx=e.clientX;sy=e.clientY;ox=rec.el.offsetLeft;oy=rec.el.offsetTop;dragged=false;
+      tb.setPointerCapture(e.pointerId);
+      const mv=ev=>{
+        if(!dragged&&Math.hypot(ev.clientX-sx,ev.clientY-sy)<4)return;
+        if(!dragged){
+          dragged=true;
+          /* keep dragged window above the snap preview */
+          WM.z=Math.max(WM.z,401); rec.el.style.zIndex=++WM.z;
+          if(rec.maxed||rec.snapped){
+            rec.maxed=false;rec.snapped=null;rec.el.classList.remove("max");
+            const p=rec.pre;Object.assign(rec.el.style,{width:p.w+"px",height:p.h+"px"});
+            ox=ev.clientX-p.w/2;oy=ev.clientY-19;rec.el.querySelector('[data-a="max"]').innerHTML=ic("max",10)}
+        }
+        rec.el.style.left=ox+(ev.clientX-sx)+"px";
+        rec.el.style.top=clamp(oy+(ev.clientY-sy),0,innerHeight-TB-40)+"px";
+        const pv=$("#snap-preview");zone=null;
+        if(!isSmall()){ if(ev.clientY<6)zone="max";else if(ev.clientX<6)zone="left";else if(ev.clientX>innerWidth-6)zone="right"}
+        if(zone){const W=innerWidth,H=innerHeight-TB;
+          const r=zone==="max"?{l:0,t:0,w:W,h:H}:zone==="left"?{l:4,t:4,w:W/2-8,h:H-8}:{l:W/2+4,t:4,w:W/2-8,h:H-8};
+          Object.assign(pv.style,{left:r.l+"px",top:r.t+"px",width:r.w+"px",height:r.h+"px",opacity:1})}
+        else pv.style.opacity=0};
+      const up=()=>{tb.removeEventListener("pointermove",mv);tb.removeEventListener("pointerup",up);
+        $("#snap-preview").style.opacity=0;
+        if(zone)this.snapTo(rec,zone)};
+      tb.addEventListener("pointermove",mv);tb.addEventListener("pointerup",up)}) },
+  resizify(rec){ rec.el.querySelectorAll(".rz").forEach(h=>{
+    h.addEventListener("pointerdown",e=>{ if(isSmall())return; e.stopPropagation();
+      const d=h.dataset.d,sx=e.clientX,sy=e.clientY,r=this.rectOf(rec);
+      h.setPointerCapture(e.pointerId);
+      const mv=ev=>{const dx=ev.clientX-sx,dy=ev.clientY-sy;let{l,t,w,hh}=r;
+        if(d.includes("e"))w=Math.max(rec.minW,r.w+dx);
+        if(d.includes("s"))hh=Math.max(rec.minH,r.h+dy);
+        if(d.includes("w")){w=Math.max(rec.minW,r.w-dx);l=r.l+(r.w-w)}
+        if(d.includes("n")){hh=Math.max(rec.minH,r.h-dy);t=r.t+(r.h-hh)}
+        this.setRect(rec,{l,t,w,h:hh})};
+      const up=()=>{h.removeEventListener("pointermove",mv);h.removeEventListener("pointerup",up)};
+      h.addEventListener("pointermove",mv);h.addEventListener("pointerup",up)})}) },
+  maxHoverSnap(rec){ const btn=rec.el.querySelector('[data-a="max"]'); let tm=null;
+    btn.addEventListener("mouseenter",()=>{ if(isSmall())return;
+      tm=setTimeout(()=>{ const pp=el("div","",`
+        <div class="slay" data-z="l23"><i></i><i></i></div>
+        <div class="slay" data-z="left"><i></i><i></i></div>
+        <div class="slay" data-z="r23"><i style="flex:2"></i><i></i></div>`);
+        pp.id="snap-pp"; document.body.appendChild(pp);
+        const b=btn.getBoundingClientRect();
+        pp.style.left=clamp(b.left-40,8,innerWidth-230)+"px"; pp.style.top=(b.bottom+6)+"px";
+        pp.querySelectorAll(".slay").forEach(s=>s.onclick=()=>{Sound.click();this.snapTo(rec,s.dataset.z);pp.remove()});
+        const off=e=>{if(!pp.contains(e.target)&&e.target!==btn){pp.remove();document.removeEventListener("pointerdown",off)}};
+        setTimeout(()=>document.addEventListener("pointerdown",off),0)},420)});
+    btn.addEventListener("mouseleave",()=>{clearTimeout(tm)}) }
+};
+addEventListener("keydown",e=>{
+  if(e.metaKey&&e.key==="ArrowLeft"&&WM.focused&&!isSmall()){e.preventDefault();WM.snapTo(WM.focused,"left")}
+  if(e.metaKey&&e.key==="ArrowRight"&&WM.focused&&!isSmall()){e.preventDefault();WM.snapTo(WM.focused,"right")}});
+
+/* ================================================================
+   app registry + renderers
+================================================================ */
+const APPS={};
+
+/* ---- Copilot (AI Assistant) ---- */
+APPS.copilot={
+  t:"AI Assistant",
+  i:"copilot",
+  w:440,
+  h:620,
+  min:[340,420],
+  render(body){
+    body.innerHTML=`
+      <div class="app-chat">
+        <div class="chat-scroll" id="ch-s"></div>
+        <div class="sug-list" id="ch-sug">
+          <div class="sug-head">Suggested Questions</div>
+        </div>
+        <form class="cform" id="ch-f">
+          <div class="cform-wrap">
+            <input id="ch-i" placeholder="Ask anything about Mokash..." autocomplete="off" spellcheck="false">
+            <button class="csend" type="submit" title="Send">${ic("send",16)}</button>
+          </div>
+        </form>
+      </div>`;
+    const scroll=body.querySelector("#ch-s"),sugList=body.querySelector("#ch-sug"),form=body.querySelector("#ch-f"),input=body.querySelector("#ch-i");
+    let streaming=false;
+    const av=()=>`<span class="m-av"><span class="ring"></span>${ic("copilot",13)}</span>`;
+    const nearBottom=()=>scroll.scrollHeight-scroll.scrollTop-scroll.clientHeight<120;
+    const toBottom=()=>scroll.scrollTop=scroll.scrollHeight;
+    function addUser(t){scroll.appendChild(el("div","msg user",`<div class="m-b sel-text">${esc(t)}</div>`));toBottom()}
+    function addAI(){const m=el("div","msg ai",`${av()}<div class="m-b sel-text"><div class="tdots"><i></i><i></i><i></i></div></div>`);scroll.appendChild(m);toBottom();return m}
+    function stream(m,html,done){ const b=m.querySelector(".m-b");
+      const plain=html.replace(/<br\s*\/?>/g,"\n").replace(/<[^>]+>/g,"")
+        .replace(/&amp;/g,"&").replace(/&lt;/g,"<").replace(/&gt;/g,">").replace(/&quot;/g,'"').replace(/&#39;/g,"'");
+      b.innerHTML=`<span class="m-t"></span><span class="caret"></span>`;
+      const span=b.querySelector(".m-t"); const parts=plain.split(/(\s+)/); let i=0;
+      const iv=setInterval(()=>{ span.textContent+=parts[i]+(parts[i+1]||""); i+=2; if(nearBottom())toBottom();
+        if(i>=parts.length){clearInterval(iv);span.innerHTML=html;b.querySelector(".caret")?.remove();if(nearBottom())toBottom();streaming=false;form.querySelector("button").disabled=false;done?.()}},16)}
+    async function send(q){ if(streaming||!q.trim())return;
+      streaming=true; form.querySelector("button").disabled=true;
+      addUser(q); if(sugList)sugList.remove(); input.value="";
+      const m=addAI();
+      let reply;
+      try{ const remote=await askBackend(q);
+        reply=remote?{a:esc(remote).replace(/\n/g,"<br>")}:localAnswer(q) }
+      catch(e){ reply=localAnswer(q) }
+      if(reply.open)setTimeout(()=>WM.open(reply.open),500);
+      setTimeout(()=>stream(m,reply.a),380+Math.min(600,reply.a.length/4))}
+    form.addEventListener("submit",e=>{e.preventDefault();Sound.click();send(input.value)});
+    const suggestions = [
+      { text: "Tell me about Mokash", icon: "user" },
+      { text: "Where are his skills?", icon: "info" },
+      { text: "Explain the SmartCR project", icon: "code" },
+      { text: "What kind of projects has he built?", icon: "brief" },
+      { text: "Education & background", icon: "doc" },
+      { text: "How can I contact him?", icon: "mail" }
+    ];
+    suggestions.forEach(s => {
+      const b = el("button", "sug-item", `<span class="sug-ic">${ic(s.icon, 16)}</span><span class="sug-txt">${esc(s.text)}</span><span class="sug-arr">${ic("chevr", 13)}</span>`);
+      b.onclick = () => { Sound.click(); send(s.text); };
+      sugList.appendChild(b);
+    });
+    scroll.appendChild(el("div","msg ai",`${av()}<div class="m-b sel-text">Hi, I'm <b>Mokash's AI Assistant</b>.<br><br>Ask me anything about Mokash, his skills, projects, experience or resume — or say <b>"open projects"</b> and I'll navigate the desktop for you!</div>`));
+    setTimeout(()=>input.focus(),300);
+  }
+};
+
+/* ---- File Explorer ---- */
+APPS.explorer={t:"File Explorer — Projects",i:"folder",w:880,h:560,min:[560,380],render(body){
+  body.innerHTML=`<div class="app-ex">
+    <div class="ex-top">
+      <button class="cbtn" data-n="back" title="Back">${ic("chevl",16)}</button>
+      <button class="cbtn" data-n="fwd" title="Forward">${ic("chevr",16)}</button>
+      <button class="cbtn" data-n="up" title="Up">${ic("up",15)}</button>
+      <div class="crumbs sel-text" id="ex-cr"></div>
+    </div>
+    <div class="ex-main">
+      <div class="ex-side" id="ex-side"></div>
+      <div class="ex-view" id="ex-v"></div>
+    </div></div>`;
+  const v=body.querySelector("#ex-v"),cr=body.querySelector("#ex-cr"),side=body.querySelector("#ex-side");
+  const hist=["home"]; let hi=0;
+  const NAMES={home:"Home",projects:"Projects",smartcr:"SmartCR",results:"MUET Results Portal",rickshaw:"Rickshaw Fare Predictor"};
+  const PARENT={projects:"home",smartcr:"projects",results:"projects",rickshaw:"projects"};
+  function sideRender(cur){ side.innerHTML=`<h5>Quick access</h5>
+    <button class="ex-n ${cur==="home"?"on":""}" data-g="home">${ic("folder",17)}Home</button>
+    <button class="ex-n ${["projects","smartcr","results","rickshaw"].includes(cur)?"on":""}" data-g="projects">${ic("folder",17)}Projects</button>
+    <h5>This PC</h5>
+    <button class="ex-n" data-o="resume">${ic("doc",17)}Resume.pdf</button>
+    <button class="ex-n" data-o="notepad">${ic("doc",17)}README.txt</button>`}
+  function crumbs(){ cr.innerHTML=hist.slice(0,hi+1).map((p,i)=>
+      `${i?'<span class="cs">›</span>':""}<button data-c="${p}">${NAMES[p]||p}</button>`).join("");
+    cr.querySelectorAll("[data-c]").forEach(b=>b.onclick=()=>{hi=hist.indexOf(b.dataset.c);go(hist[hi])})}
+  function item(icon,label,sub,act){ const d=el("button","ex-item",`${ic(icon,44)}<span>${label}</span>`);d.title=sub||label;d.onclick=act;return d}
+  function go(p){
+    sideRender(p); crumbs();
+    body.querySelector("[data-n=back]").disabled=hi===0;
+    body.querySelector("[data-n=fwd]").disabled=hi>=hist.length-1;
+    body.querySelector("[data-n=up]").disabled=!PARENT[p];
+    if(p==="home"){ v.innerHTML=`<div class="ex-grid"></div>`;
+      const g=v.firstChild;
+      g.appendChild(item("folder","Projects","3 flagship items",()=>nav("projects")));
+      g.appendChild(item("doc","Resume.docx","Word document",()=>WM.open("resume")));
+      g.appendChild(item("doc","README.txt","Plain text",()=>WM.open("notepad")))}
+    else if(p==="projects"){ v.innerHTML=`<div class="ex-grid"></div>`; const g=v.firstChild;
+      DATA.projects.forEach(pr=>g.appendChild(item("folder",pr.name,pr.tag,()=>nav(pr.id))))}
+    else{ const pr=DATA.projects.find(x=>x.id===p);
+      v.innerHTML=`<div class="pj-view sel-text"><h2>${pr.name}</h2><div class="pj-tag">${pr.tag}</div>
+        ${pr.desc.map(d=>`<p>${d}</p>`).join("")}
+        <ul>${pr.hi.map(h=>`<li>${h}</li>`).join("")}</ul>
+        <div class="tagrow">${pr.stack.map(s=>`<span class="tag">${s}</span>`).join("")}</div>
+        <div style="display:flex;align-items:center;gap:10px;margin-top:16px;flex-wrap:wrap">
+          ${pr.live ? `<a class="btn primary" href="${pr.live}" target="_blank" rel="noopener" style="background:#0067c0;color:#fff;display:inline-flex;align-items:center;gap:7px;padding:8px 18px;font-weight:600">${ic("ext",15)}Live Demo (${pr.live.replace('https://','')})</a>` : ''}
+          <a class="btn" href="${pr.github}" target="_blank" rel="noopener" style="display:inline-flex;align-items:center;gap:7px;padding:8px 18px">${ic("github",15)}View Code</a>
+          <a class="btn ghost" href="${DATA.linkedin.url}" target="_blank" rel="noopener" style="padding:8px 18px">LinkedIn</a>
+        </div></div>`}}
+  function nav(p){ if(hist[hi]===p){go(p);return}
+    hist.length=hi+1; hist.push(p); hi=hist.length-1; go(p) }
+  body.querySelector("[data-n=back]").onclick=()=>{if(hi>0){hi--;go(hist[hi])}};
+  body.querySelector("[data-n=fwd]").onclick=()=>{if(hi<hist.length-1){hi++;go(hist[hi])}};
+  body.querySelector("[data-n=up]").onclick=()=>{const p=PARENT[hist[hi]];if(p)nav(p)};
+  side.addEventListener("click",e=>{const b=e.target.closest("[data-g],[data-o]");if(!b)return;Sound.click();
+    if(b.dataset.g)nav(b.dataset.g);else WM.open(b.dataset.o)});
+  go("home");
+}};
+
+/* ---- README / Notepad ---- */
+APPS.notepad={t:"README.txt — Notepad",i:"doc",w:560,h:440,min:[380,280],render(body){
+  body.innerHTML=`<div class="app-note"><textarea readonly spellcheck="false" class="sel-text">Welcome to Mokash's desktop!
+=================================
+
+A few things worth trying:
+
+  * Double-click any desktop icon (single tap on touch screens).
+  * Right-click the desktop for a context menu.
+  * Drag a window against the top edge to maximize it — or hover
+    the maximize button for Windows 11 snap layouts.
+  * Open the Terminal and type "help" (or "neofetch").
+  * Ask Copilot anything about Mokash. Say "open projects" and
+    watch it launch an app for you.
+
+Everything here — the window manager, the taskbar, the AI
+assistant — is vanilla HTML, CSS and JavaScript. No heavy frameworks.</textarea></div>`}};
+
+/* ---- Skills ---- */
+APPS.skills={t:"Skills Matrix",i:"chart",w:680,h:540,min:[460,380],render(body){
+  body.innerHTML=`<div class="app-pad">
+    ${DATA.skills.map(c=>`<div class="sk-cat"><h3>${c.cat}</h3>
+      ${c.items.map(([n,p])=>`<div class="sk-row"><span>${n}</span><div class="sk-bar"><i data-p="${p}"></i></div><span class="sk-pct">${p}%</span></div>`).join("")}</div>`).join("")}
+    <div class="sk-note">Currently learning: Machine Learning fundamentals, Next.js App Router, and conversational AI assistants.</div></div>`;
+  requestAnimationFrame(()=>requestAnimationFrame(()=>
+    body.querySelectorAll(".sk-bar i").forEach(b=>b.style.width=b.dataset.p+"%")))}};
+
+/* ---- Experience ---- */
+APPS.experience={t:"Experience & Timeline",i:"brief",w:640,h:560,min:[420,380],render(body){
+  body.innerHTML=`<div class="app-pad"><div class="tl">
+    ${DATA.experience.map(x=>`<div class="tl-item"><div class="tl-when">${x.when}</div>
+      <h3>${x.title}</h3><h4>${x.org}</h4><ul>${x.b.map(b=>`<li>${b}</li>`).join("")}</ul></div>`).join("")}
+  </div></div>`}};
+
+/* ---- About Me ---- */
+APPS.about={t:"About Me — Mokash Kumar",i:"info",w:760,h:540,min:[480,400],render(body){
+  body.innerHTML=`<div class="app-pad sel-text">
+    <div class="about-hero">
+      <div class="about-av">MK</div>
+      <div><h1>${DATA.name}</h1><div class="role">${DATA.role} · ${DATA.location}</div>
+      <p>${DATA.tagline}</p></div></div>
+    <div class="about-cols">
+      <div><h3>Right now</h3>
+        <div class="about-li">${ic("check",15)}<span><b>SmartCR</b> — multi-tenant attendance platform with Supabase RLS</span></div>
+        <div class="about-li">${ic("check",15)}<span><b>MUET Results Portal</b> — open-source ranking engine, Gemini-powered extraction</span></div>
+        <div class="about-li">${ic("check",15)}<span><b>Applied ML</b> — regression &amp; feature engineering with scikit-learn</span></div>
+        <h3 style="margin-top:20px">Explore</h3>
+        <div style="display:flex;gap:10px;flex-wrap:wrap">
+          <button class="btn" data-o="projects">Open Projects</button>
+          <button class="btn ghost" data-o="resume">View Resume</button>
+          <button class="btn ghost" data-o="contact">Contact Me</button></div></div>
+      <div><h3>Quick facts</h3>
+        <div class="qf"><span>Education</span><b style="text-align:right">Computer Systems Engineering, MUET</b></div>
+        <div class="qf"><span>Stack</span><b style="text-align:right">React · Node · Supabase · Python</b></div>
+        <div class="qf"><span>Status</span><b style="text-align:right;color:var(--accent-txt)">Open to internships &amp; freelance</b></div>
+        <div class="qf"><span>This site</span><b style="text-align:right">Vanilla JS · zero frameworks</b></div></div></div></div>`;
+  body.querySelectorAll("[data-o]").forEach(b=>b.onclick=()=>{Sound.click();WM.open(b.dataset.o)})}};
+
+/* ---- Recycle Bin ---- */
+APPS.recycle={t:"Recycle Bin",i:"bin",w:420,h:300,render(body){
+  body.innerHTML=`<div class="recycle-wrap">${ic("bin",64)}<b>Recycle Bin is empty</b><span style="font-size:12.5px">Mokash keeps his code and commits clean.</span></div>`}};
+
+/* ---- Resume ---- */
+APPS.resume={t:"Resume — Mokash Kumar",i:"doc",w:800,h:640,min:[420,380],render(body){
+  const dlDocx=()=>{
+    const a=el("a"); a.href="resume.docx"; a.download="Mokash_Kumar_Resume.docx"; a.click();
+    toast("Resume","Download started — Mokash_Kumar_Resume.docx","doc");
+  };
+  body.innerHTML=`<div class="app-res">
+    <div class="res-top">
+      <div style="display:flex;align-items:center;gap:8px">
+        ${ic("doc",16)}
+        <b style="color:var(--text);font-size:13px">resume.docx</b>
+        <span style="color:var(--text-3);font-size:11.5px">· Microsoft Word Document</span>
+      </div>
+      <div class="zoom" style="margin-left:auto">
+        <button class="cbtn" id="rz-o" title="Zoom out">${ic("min",11)}</button>
+        <span id="rz-v">100%</span>
+        <button class="cbtn" id="rz-i" title="Zoom in">${ic("max",10)}</button>
+      </div>
+      <button class="btn" style="margin-left:14px;padding:7px 16px;font-size:12px;background:#0067c0;color:#fff;border-radius:6px;font-weight:600" id="rz-dl">${ic("doc",13)}Download .docx</button>
+    </div>
+    <div class="res-scroll">
+      <div class="res-page sel-text">
+        <h1 style="font-size:1.85em;font-weight:750;letter-spacing:-0.02em;margin-bottom:4px;color:#111">MOKASH KUMAR</h1>
+        <div style="font-size:0.95em;font-weight:600;color:#0067c0;margin-bottom:6px">Computer Systems Engineering Student | Software Development &amp; Applied AI</div>
+        <div class="r-ct" style="font-size:0.85em;color:#555;margin-bottom:18px">Hyderabad, Sindh, Pakistan &nbsp;|&nbsp; <a href="mailto:mokshkumar38@gmail.com" style="color:#0067c0;text-decoration:none">mokshkumar38@gmail.com</a> &nbsp;|&nbsp; <a href="https://www.linkedin.com/in/mokashkumar" target="_blank" style="color:#0067c0;text-decoration:none">LinkedIn</a> &nbsp;|&nbsp; <a href="https://github.com/mokashkumar1" target="_blank" style="color:#0067c0;text-decoration:none">GitHub</a> &nbsp;|&nbsp; <a href="https://smartcr.vercel.app" target="_blank" style="color:#0067c0;text-decoration:none">Portfolio</a></div>
+        
+        <h2>SUMMARY</h2>
+        <p style="font-size:0.92em;line-height:1.65;color:#333;margin-bottom:1.1em">Computer Systems Engineering student building practical web applications with React, JavaScript, Supabase, and PostgreSQL while developing applied AI/ML skills. Developed deployed projects for attendance management, academic-result lookup, and fare prediction, with a focus on testable business logic and maintainable documentation. Working toward a career in AI engineering and seeking software engineering or AI/ML internships.</p>
+
+        <h2>EDUCATION</h2>
+        <h3>Bachelor of Engineering in Computer Systems Engineering<span class="r-when">August 2024 &ndash; Present</span></h3>
+        <div class="r-tags" style="color:#555;font-weight:500;margin-bottom:1.1em">Mehran University of Engineering and Technology (MUET), Jamshoro</div>
+        
+        <h2>SELECTED PROJECTS</h2>
+        <h3>SmartCR &nbsp;<span style="font-weight:400;color:#666">| React, JavaScript, Zustand, Supabase, PostgreSQL, Vite</span><span class="r-when"><a href="https://github.com/mokashkumar1" target="_blank" style="color:#0067c0;text-decoration:none;font-weight:600">Code</a> &nbsp;|&nbsp; <a href="https://smartcr.vercel.app" target="_blank" style="color:#0067c0;text-decoration:none;font-weight:600">Live</a></span></h3>
+        <ul style="margin-bottom:1em">
+          <li>Built an attendance workflow with student imports, absence-first session recording, subject history, low-attendance calculation, and multi-format exports.</li>
+          <li>Implemented Supabase row-level ownership policies and focused tests for attendance calculations, threshold behavior, parsing, and duplicate handling.</li>
+        </ul>
+
+        <h3>MUET Results Portal &nbsp;<span style="font-weight:400;color:#666">| JavaScript, Node.js, Vercel Functions, CSV, Zod</span><span class="r-when"><a href="https://github.com/mokashkumar1/muet-results-portal-opensource" target="_blank" style="color:#0067c0;text-decoration:none;font-weight:600">Code</a> &nbsp;|&nbsp; <a href="https://muetresults.vercel.app" target="_blank" style="color:#0067c0;text-decoration:none;font-weight:600">Live</a></span></h3>
+        <ul style="margin-bottom:1em">
+          <li>Built GPA lookup, semester history, dense batch ranking, static page generation, and an authenticated coordinator workflow using synthetic public demo data.</li>
+          <li>Separated ranking and CSV compilation into testable modules with checks for grade boundaries, invalid GPA values, duplicates, validation, and authentication helpers.</li>
+        </ul>
+
+        <h3>Rickshaw Fare Predictor &nbsp;<span style="font-weight:400;color:#666">| Python, Pandas, scikit-learn</span><span class="r-when"><a href="https://github.com/mokashkumar1" target="_blank" style="color:#0067c0;text-decoration:none;font-weight:600">Code</a> &nbsp;|&nbsp; <a href="https://rickshaw-fare-predictor.vercel.app" target="_blank" style="color:#0067c0;text-decoration:none;font-weight:600">Live</a></span></h3>
+        <ul style="margin-bottom:1.1em">
+          <li>Prepared a transport-fare dataset, trained a regression model, and connected the prediction flow to a deployed web interface.</li>
+        </ul>
+
+        <h2>EXPERIENCE</h2>
+        <h3>Head Director of Videography &ndash; Hult Prize MUET SZAB<span class="r-when">January 2025 &ndash; March 2025</span></h3>
+        <ul style="margin-bottom:0.8em">
+          <li>Planned media production and coordinated recording and post-production work across the event team.</li>
+        </ul>
+
+        <h3>Video &amp; Audio Editor &ndash; MUET FM 92.6<span class="r-when">August 2024 &ndash; January 2025</span></h3>
+        <ul style="margin-bottom:0.8em">
+          <li>Edited promotional video and audio content for university radio and social channels.</li>
+        </ul>
+
+        <h3>Conference Volunteer &ndash; 1st International Conference on IICT<span class="r-when">January 2026</span></h3>
+        <ul style="margin-bottom:1.1em">
+          <li>Supported event operations and a hands-on CI/CD workshop for conference participants.</li>
+        </ul>
+
+        <h2>TECHNICAL SKILLS</h2>
+        <div style="font-size:0.92em;line-height:1.7;color:#333;margin-bottom:1.1em">
+          <div><b>Frontend:</b> React, Next.js, JavaScript, TypeScript, HTML, CSS, Tailwind CSS</div>
+          <div><b>Backend &amp; Data:</b> Node.js, Supabase, PostgreSQL, REST APIs, SQL, CSV pipelines</div>
+          <div><b>Testing &amp; Tools:</b> Vitest, Node test runner, Git, GitHub, Vite, Vercel</div>
+          <div><b>AI &amp; Programming:</b> Python, Pandas, scikit-learn, regression, C++, Java</div>
+        </div>
+
+        <h2>SELECTED CERTIFICATIONS</h2>
+        <div style="font-size:0.92em;line-height:1.7;color:#333">
+          <div><b>Supervised Machine Learning: Regression and Classification</b> &ndash; DeepLearning.AI, Stanford University</div>
+          <div><b>Google Data Analytics Professional Certificate</b> &ndash; Google</div>
+        </div>
+      </div>
+    </div>
+  </div>`;
+  let z=1; const vv=body.querySelector("#rz-v"),page=body.querySelector(".res-page");
+  const setZ=d=>{z=clamp(+(z+d).toFixed(2),.7,1.5);page.style.setProperty("--rz",z);vv.textContent=Math.round(z*100)+"%"};
+  body.querySelector("#rz-o").onclick=()=>setZ(-.1); body.querySelector("#rz-i").onclick=()=>setZ(.1);
+  body.querySelector("#rz-dl").onclick=dlDocx;
+}};
+
+/* ---- Terminal ---- */
+APPS.terminal={t:"Windows Terminal — PowerShell",i:"term",w:780,h:480,min:[420,300],render(body){
+  body.innerHTML=`<div class="app-term sel-text" id="tm"></div>`;
+  const t=body.querySelector("#tm");
+  const PROMPT=`<b>PS C:\\Users\\Mokash></b>`;
+  function line(html){const d=el("div","tline",html);t.appendChild(d);t.scrollTop=t.scrollHeight;return d}
+  function print(html){const d=el("div","tline sel-text",html);t.appendChild(d);t.scrollTop=t.scrollHeight}
+  const hist=[]; let hix=0;
+  function prompt(){ const d=line(`${PROMPT} <input class="tin" spellcheck="false" autocomplete="off">`);
+    const inp=d.querySelector("input"); inp.focus(); t.scrollTop=t.scrollHeight;
+    inp.addEventListener("keydown",e=>{
+      if(e.key==="ArrowUp"){e.preventDefault();if(hist.length){hix=clamp(hix-1,0,hist.length-1);inp.value=hist[hix]}}
+      else if(e.key==="ArrowDown"){e.preventDefault();hix=clamp(hix+1,0,hist.length-1);inp.value=hist[hix]||""}
+      else if(e.key==="Enter"){const v=inp.value;inp.disabled=true;hist.push(v);hix=hist.length;run(v)}});
+    }
+  t.addEventListener("click",()=>{const i=t.querySelector("input:not(:disabled)");if(i)i.focus()});
+  function neofetch(){ const up=Math.round((Date.now()-BOOT_T)/60000);
+    print(`<div class="nf"><pre>${["█▀▀█ █▀▀█","█░░█ █░░█","▀▀▀▀ ▀▀▀▀","","█▀▀█ █▀▀█","█░░█ █░░█","░░░░ ░░░░"].map(l=>`<span style="color:#4cc2ff">${l.split("").map(ch=>ch==="█"||ch==="▀"||ch==="░"?"█":" ").join("")}</span>`).join("\n")}</pre>
+    <div class="nfi sel-text"><span class="acc">mokash</span>@<span class="acc">mokash-pc</span><br>------------------<br>
+    <b>OS</b>: Portfolio Windows 11 Pro (Browser Edition)<br><b>Host</b>: ${esc(navigator.platform||"Windows Desktop")}<br>
+    <b>Uptime</b>: ${up} min<br><b>Shell</b>: pwsh 7.4.1<br><b>WM</b>: VanillaJS Window Manager<br>
+    <b>Theme</b>: ${document.body.dataset.theme}<br><b>CPU</b>: Human Brain (8 cores) @ 4.2 GHz<br><b>Memory</b>: 512MiB / 32768MiB (curiosity)</div></div>`)}
+  const cmds={
+    help(){print(`Available commands:<br>
+  <span class="acc">about</span>       who Mokash is<br>
+  <span class="acc">projects</span>     list flagship projects<br>
+  <span class="acc">skills</span>       tech stack overview<br>
+  <span class="acc">experience</span>   work &amp; education timeline<br>
+  <span class="acc">resume</span>       open the resume viewer<br>
+  <span class="acc">contact</span>      reach Mokash<br>
+  <span class="acc">open</span> &lt;app&gt;    launch an app (e.g. <i>open projects</i>)<br>
+  <span class="acc">neofetch</span>     system info<br>
+  <span class="acc">theme</span>        toggle dark / light<br>
+  <span class="acc">date</span>, <span class="acc">whoami</span>, <span class="acc">echo</span>, <span class="acc">clear</span>, <span class="acc">exit</span>`)},
+    about(){print(`Mokash Kumar — ${DATA.role.toLowerCase()} and Computer Systems Engineering student at MUET, Jamshoro. He builds full-stack products where AI is the core feature, not a bolt-on.`)},
+    projects(){DATA.projects.forEach(p=>print(`<span class="acc">${p.name}</span> — ${p.tag}`));print(`<span class="dim2">tip: "open projects" opens File Explorer</span>`)},
+    skills(){DATA.skills.forEach(c=>print(`<span class="acc">${c.cat}:</span> ${c.items.map(i=>i[0]).join(", ")}`))},
+    experience(){DATA.experience.forEach(x=>print(`<span class="acc">${x.when}</span> — <b>${x.title}</b>, ${x.org}`))},
+    contact(){print(`Email: <span class="acc">${DATA.email}</span><br>GitHub: <span class="acc">${DATA.github.url}</span><br>LinkedIn: <span class="acc">${DATA.linkedin.url}</span><br><span class="dim2">tip: "open contact" opens the mail app</span>`)},
+    resume(){print(`<span class="ok">Opening resume viewer…</span>`);WM.open("resume")},
+    neofetch(){neofetch()},
+    date(){print(new Date().toString())},
+    whoami(){print(`mokash\\mokash-kumar — future systems engineer, current builder`)},
+    theme(){const t2=document.body.dataset.theme==="dark"?"light":"dark";setTheme(t2);print(`<span class="ok">Theme switched to ${t2}.</span>`)},
+    clear(){t.innerHTML=""},
+    cls(){cmds.clear()},
+    exit(){WM.close(WM.wins.get("terminal"))},
+    sudo(){print(`<span class="err">Permission denied:</span> nice try. This is Mokash's machine.`)},
+    echo(a){print(esc(a)||"")},
+    ls(){print(`SmartCR/  MUET-Results-Portal/  rickshaw-fare/  README.txt  resume.pdf`)},
+    dir(){cmds.ls()},
+    cd(){print(`<span class="dim2">This shell only navigates Mokash's career.</span>`)},
+    matrix(){print(`<span class="ok">Wake up, visitor… the portfolio is already live.</span>`)}
+  };
+  function run(raw){ const v=raw.trim(); if(!v){prompt();return}
+    const [c,...rest]=v.split(/\s+/); const arg=rest.join(" ");
+    const fn=cmds[c.toLowerCase()];
+    if(fn)fn(arg);
+    else if(/^open$|^start$|^launch$/.test(c.toLowerCase())){
+      const map={projects:"explorer",explorer:"explorer",files:"explorer",skills:"skills",resume:"resume",cv:"resume",contact:"contact",mail:"contact",about:"about",terminal:"terminal",copilot:"copilot",ai:"copilot",code:"vscode",vscode:"vscode",settings:"settings"};
+      const app=map[arg.toLowerCase()];
+      if(app){print(`<span class="ok">Launching ${APPS[app].t}…</span>`);WM.open(app)}else print(`<span class="err">No such app:</span> ${esc(arg)}`)}
+    else print(`<span class="err">${esc(c)} : The term '${esc(c)}' is not recognized as a name of a cmdlet, function, or script file.</span>`);
+    prompt()}
+  print(`<span class="dim2">PowerShell 7.4.1 · Portfolio edition — type <span class="acc">help</span> to get started.</span>`);
+  prompt();
+}};
+
+/* ---- VS Code ---- */
+APPS.vscode={t:"profile.js — Visual Studio Code",i:"code",w:920,h:580,min:[560,380],render(body){
+  const files={
+    "profile.js":`<span class="cm">// mokash.profile.js — single source of truth</span>
+<span class="kw">export const</span> <span class="pr">mokash</span> = {
+  <span class="pr">name</span>: <span class="str">"Mokash Kumar"</span>,
+  <span class="pr">role</span>: <span class="str">"Web &amp; Applied AI Developer"</span>,
+  <span class="pr">education</span>: <span class="str">"Computer Systems Engineering @ MUET"</span>,
+  <span class="pr">location</span>: <span class="str">"Hyderabad, Sindh, Pakistan"</span>,
+
+  <span class="pr">stack</span>: {
+    <span class="pr">web</span>: [<span class="str">"React"</span>, <span class="str">"Zustand"</span>, <span class="str">"Node.js"</span>, <span class="str">"Supabase"</span>],
+    <span class="pr">ml</span>:  [<span class="str">"Python"</span>, <span class="str">"scikit-learn"</span>, <span class="str">"Pandas"</span>],
+    <span class="pr">tools</span>: [<span class="str">"Git"</span>, <span class="str">"Vite"</span>, <span class="str">"Vercel"</span>, <span class="str">"Zod"</span>],
+  },
+
+  <span class="pr">projects</span>: [<span class="str">"SmartCR"</span>, <span class="str">"MUET Results Portal"</span>, <span class="str">"Rickshaw Fare Predictor"</span>],
+  <span class="pr">currentlyLearning</span>: [<span class="str">"ML fundamentals"</span>, <span class="str">"Next.js App Router"</span>],
+  <span class="pr">openTo</span>: [<span class="str">"internships"</span>, <span class="str">"freelance"</span>, <span class="str">"open-source"</span>],
+
+  <span class="fn">hire</span>: () <span class="kw">=></span> <span class="str">"mokshkumar38@gmail.com"</span>,
+};`,
+    "SmartCR.md":`<span class="ty"># SmartCR — Multi-tenant Attendance Platform</span>
+
+Multi-tenant class attendance &amp; management for academies.
+
+<span class="kw">## Architecture</span>
+- React + <span class="ty">Zustand</span> — small, composable stores
+- <span class="ty">Supabase</span> Auth + <span class="ty">Row-Level Security</span> per tenant
+- Role dashboards: admin / teacher / student
+
+<span class="kw">## Why RLS matters</span>
+Isolation is enforced by the database itself —
+no tenant can ever read another tenant's rows.`,
+    "predict.py":`<span class="cm"># predict.py — Rickshaw Fare Predictor</span>
+<span class="kw">import</span> pandas <span class="kw">as</span> pd
+<span class="kw">from</span> sklearn.linear_model <span class="kw">import</span> Ridge
+<span class="kw">from</span> sklearn.pipeline <span class="kw">import</span> make_pipeline
+<span class="kw">from</span> sklearn.preprocessing <span class="kw">import</span> StandardScaler
+
+<span class="pr">FEATURES</span> = [<span class="str">"distance_km"</span>, <span class="str">"time_of_day"</span>, <span class="str">"traffic_index"</span>, <span class="str">"passengers"</span>]
+
+<span class="kw">def</span> <span class="fn">train</span>(csv_path=<span class="str">"data/fare_log.csv"</span>):
+    df = pd.<span class="fn">read_csv</span>(csv_path)
+    model = <span class="fn">make_pipeline</span>(<span class="fn">StandardScaler</span>(), <span class="fn">Ridge</span>(alpha=<span class="nm">1.0</span>))
+    model.<span class="fn">fit</span>(df[<span class="pr">FEATURES</span>], df[<span class="str">"fare_pkr"</span>])
+    <span class="kw">return</span> model
+
+<span class="kw">def</span> <span class="fn">estimate</span>(model, distance_km, time_of_day, traffic_index):
+    fare = model.<span class="fn">predict</span>([[distance_km, time_of_day, traffic_index, <span class="nm">1</span>]])
+    <span class="kw">return</span> <span class="fn">round</span>(<span class="fn">float</span>(fare[<span class="nm">0</span>]), <span class="nm">0</span>)  <span class="cm"># PKR</span>`};
+  const tree=[["profile.js","src/","pr"],["SmartCR.md","apps/SmartCR/","ty"],["predict.py","ml/","fn"]];
+  body.innerHTML=`<div class="app-code">
+    <div class="code-main">
+      <div class="code-act">
+        <button class="on" title="Explorer">${ic("doc",20)}</button>
+        <button title="Search">${ic("search",19)}</button>
+        <button title="Source control">${ic("refresh",19)}</button>
+        <button title="Extensions">${ic("gear",19)}</button></div>
+      <div class="code-side"><h5>MOKASH-PORTFOLIO</h5>${tree.map((f,i)=>
+        `<button class="code-f" data-f="${i}">${ic("doc",14)}<span class="${f[2]}">${f[0]}</span></button>`).join("")}</div>
+      <div class="code-ed">
+        <div class="code-tabs" id="cd-tabs"></div>
+        <div class="code-body">
+          <div class="code-gut sel-text" id="cd-gut"></div>
+          <div class="code-src sel-text" id="cd-src"></div>
+          <div class="code-mini" id="cd-mini"></div></div>
+        <div class="code-stat"><span>${ic("refresh",12)} main</span><span>0 errors</span><span id="cd-pos">Ln 12, Col 3</span><span style="margin-left:auto">UTF-8</span><span id="cd-lang">JavaScript</span></div></div></div></div>`;
+  let open=[0],act=0;
+  const tabs=body.querySelector("#cd-tabs"),src=body.querySelector("#cd-src"),gut=body.querySelector("#cd-gut"),mini=body.querySelector("#cd-mini");
+  const langOf=f=>f.endsWith(".py")?"Python":f.endsWith(".md")?"Markdown":"JavaScript";
+  function render(){ tabs.innerHTML=open.map((fi,i)=>`<button class="code-tab ${i===act?"on":""}" data-t="${i}">${ic("doc",13)}${tree[fi][0]}${ic("x",9)}</button>`).join("");
+    const f=tree[open[act]][0],lines=files[f].split("\n");
+    gut.innerHTML=lines.map((_,i)=>i+1).join("<br>");
+    src.innerHTML=files[f]; src.scrollTop=0;
+    body.querySelector("#cd-lang").textContent=langOf(f);
+    body.querySelector("#cd-pos").textContent=`Ln ${lines.length}, Col 3`;
+    mini.innerHTML=Array.from({length:26},()=>`<i style="width:${20+Math.random()*80}%;opacity:${.4+Math.random()*.6}"></i>`).join("");
+    tabs.querySelectorAll(".code-tab").forEach((b,i)=>b.addEventListener("click",e=>{
+      if(e.target.closest("svg")&&open.length>1){open.splice(i,1);act=clamp(act,0,open.length-1);render()}
+      else{act=i;render()}}))}
+  body.querySelectorAll(".code-f").forEach(b=>b.onclick=()=>{Sound.click();
+    const fi=+b.dataset.f; if(!open.includes(fi)){open.push(fi);act=open.length-1}
+    else act=open.indexOf(fi); render()});
+  render()}};
+
+/* ---- Contact (Mail) ---- */
+APPS.contact={
+  t:"Contact — Mail",
+  i:"mail",
+  w:700,
+  h:540,
+  min:[480,400],
+  render(body){
+    body.innerHTML=`<div class="app-mail">
+      <div class="mail-side">
+        <h5 style="font-size:11px;color:var(--text-2);padding:6px 12px;text-transform:uppercase;letter-spacing:.05em">Reach Mokash</h5>
+        <a class="soc-i" href="${DATA.github.url}" target="_blank" rel="noopener">${ic("github",20)}<span><b>GitHub</b><small>${DATA.github.h}</small></span></a>
+        <a class="soc-i" href="${DATA.linkedin.url}" target="_blank" rel="noopener">${ic("linkedin",20)}<span><b>LinkedIn</b><small>${DATA.linkedin.h}</small></span></a>
+        <a class="soc-i" href="https://instagram.com/mokshkumarr" target="_blank" rel="noopener">${ic("insta",20)}<span><b>Instagram</b><small>${DATA.instagram.h}</small></span></a>
+        <div class="soc-i">${ic("user",20)}<span><b>Location</b><small>${DATA.location}</small></span></div>
+        <a class="soc-i" href="mailto:${DATA.email}">${ic("mail",20)}<span><b>Email</b><small>${DATA.email}</small></span></a>
+      </div>
+      <div class="mail-comp">
+        <h2>New message</h2>
+        <div class="mc-l">To</div><input id="m-to" value="${DATA.email}" readonly>
+        <div class="mc-l">Subject</div><input id="m-sub" value="Hello Mokash — from your portfolio desktop">
+        <div class="mc-l">Message</div><textarea id="m-msg" placeholder="Hi Mokash, I saw your desktop portfolio and..."></textarea>
+        <div class="mail-err" id="m-err" hidden>Please write a short message first.</div>
+        <div><button class="btn" id="m-send">${ic("send",14)}Send</button></div>
+      </div>
+    </div>`;
+
+    body.querySelector("#m-send").onclick = () => {
+      Sound.click();
+      const msg = body.querySelector("#m-msg").value.trim();
+      const err = body.querySelector("#m-err");
+      if(!msg){ err.hidden = false; return; }
+      err.hidden = true;
+      const sub = encodeURIComponent(body.querySelector("#m-sub").value);
+      const bodyText = encodeURIComponent(msg + "\n\n— sent from your Windows 11 portfolio desktop");
+      location.href = "mailto:" + DATA.email + "?subject=" + sub + "&body=" + bodyText;
+      toast("Mail","Opening your email client with the message pre-filled.","mail");
+    };
+  }
+};
+
+/* ---- Settings ---- */
+APPS.settings={t:"Settings",i:"gear",w:860,h:560,min:[520,400],render(body){
+  body.innerHTML=`<div class="app-set">
+    <div class="set-nav">
+      <button class="set-n on" data-p="pers">${ic("sun",16)}Personalization</button>
+      <button class="set-n" data-p="sys">${ic("gear",16)}System</button>
+      <button class="set-n" data-p="abt">${ic("info",16)}About</button></div>
+    <div class="set-body" id="set-b"></div></div>`;
+  const b=body.querySelector("#set-b");
+  const pages={
+    pers(){ b.innerHTML=`<h2>Personalization</h2>
+      <div style="display:flex;gap:12px;margin-bottom:22px">
+        <button class="th-card ${document.body.dataset.theme==="dark"?"on":""}" data-th="dark"><div class="pv" style="background:#1f1f1f"></div>Dark</button>
+        <button class="th-card ${document.body.dataset.theme==="light"?"on":""}" data-th="light"><div class="pv" style="background:#f2f2f2"></div>Light</button></div>
+      <h3 style="font-size:13px;color:var(--text-2);margin-bottom:6px">Wallpaper</h3>
+      <div class="wp-grid" id="wp-g"></div>`;
+      const g=b.querySelector("#wp-g");
+      Object.entries(WALLS).forEach(([id,w])=>{ const t=el("button","wp-th"+(curWall===id?" on":""),`<div></div><span>${w.name}</span>`);
+        if(w.img){
+          t.firstElementChild.style.backgroundImage=`url('${w.img}')`;
+          t.firstElementChild.style.backgroundSize="cover";
+          t.firstElementChild.style.backgroundPosition="center";
+        } else {
+          t.firstElementChild.innerHTML=w.fn(document.body.dataset.theme!=="light");
+        }
+        t.onclick=()=>{Sound.click();setWall(id);pages.pers()}; g.appendChild(t)});
+      b.querySelectorAll("[data-th]").forEach(t=>t.onclick=()=>{Sound.click();setTheme(t.dataset.th);pages.pers()});
+      syncThemeTiles=()=>{if(WM.focused&&WM.focused.id==="settings")pages.pers()}},
+    sys(){ b.innerHTML=`<h2>System</h2>
+      <div class="set-row">${ic("sun",17)}<div style="flex:1"><div>Brightness</div><span>Dims the whole screen</span></div>
+        <input type="range" id="st-br" min="35" max="100" value="100" style="max-width:180px"></div>
+      <div class="set-row">${ic("vol",17)}<div style="flex:1"><div>Volume</div><span>System sounds</span></div>
+        <input type="range" id="st-vl" min="0" max="100" value="${Sound.vol*100}" style="max-width:180px"></div>
+      <div class="set-row">${ic("bell",17)}<div style="flex:1"><div>System sounds</div><span>Clicks, chimes &amp; window sounds</span></div>
+        <button class="btn ghost" id="st-mu">${Sound.muted?"Unmute":"Mute"}</button></div>`;
+      b.querySelector("#st-br").oninput=e=>$("#dim").style.opacity=(100-e.target.value)/100;
+      b.querySelector("#st-vl").oninput=e=>{Sound.vol=e.target.value/100;if(syncQS)syncQS()};
+      b.querySelector("#st-mu").onclick=e=>{Sound.muted=!Sound.muted;e.target.textContent=Sound.muted?"Unmute":"Mute";if(syncQS)syncQS()}},
+    abt(){ b.innerHTML=`<h2>About</h2>
+      <table class="spec sel-text">
+        <tr><td>Device name</td><td>MOKASH-PC</td></tr>
+        <tr><td>Edition</td><td>Portfolio Windows 11 Pro — Browser Edition 25H2</td></tr>
+        <tr><td>Owner</td><td>${DATA.name} — ${DATA.role}</td></tr>
+        <tr><td>Processor</td><td>Human Brain (8 cores of curiosity) @ 4.2 GHz</td></tr>
+        <tr><td>RAM</td><td>32.0 GB (31.7 GB usable by ideas)</td></tr>
+        <tr><td>Framework count</td><td>0 — vanilla HTML, CSS &amp; JavaScript</td></tr>
+        <tr><td>Contact</td><td><a href="mailto:${DATA.email}" style="color:var(--accent-txt)">${DATA.email}</a></td></tr>
+      </table>`}};
+  body.querySelectorAll(".set-n").forEach(n=>n.onclick=()=>{Sound.click();
+    body.querySelectorAll(".set-n").forEach(x=>x.classList.remove("on"));n.classList.add("on");
+    pages[n.dataset.p]()});
+  pages.pers()}};
+
+/* ================================================================
+   AI engine — local knowledge base & backend integration
+================================================================ */
+const AI_BACKEND_URL = (typeof window !== "undefined" && (window.location.hostname === "localhost" || window.location.hostname === "127.0.0.1"))
+  ? (window.location.port === "8000" ? "" : "http://localhost:8000")
+  : "";
+
+async function askBackend(q){
+  try{
+    const ctl = new AbortController();
+    const t = setTimeout(() => ctl.abort(), 12000);
+    const url = (AI_BACKEND_URL ? AI_BACKEND_URL : "") + "/chat";
+    const r = await fetch(url, {
+      method: "POST",
+      headers: { "Content-Type": "application/json" },
+      body: JSON.stringify({ question: q, message: q }),
+      signal: ctl.signal
+    });
+    clearTimeout(t);
+    if (!r.ok) return null;
+    const d = await r.json();
+    return d.answer || d.reply || null;
+  } catch(e) {
+    return null;
+  }
+}
+
+const KB=[
+  {k:["paddleocr","ocr","pdf extraction","multimodal","results pipeline","scanned pdf"],a:`In the <b>MUET Results Portal</b>, the ingestion pipeline handles messy scanned exam gazettes where tables and columns vary widely:<br><br>1. <b>PaddleOCR &amp; Multimodal Parsing:</b> PaddleOCR detects tabular boundaries, coordinates, and text lines from scanned PDF pages, while Gemini multimodal vision assists in resolving ambiguous handwritten or blurred marks.<br>2. <b>Zod Schema Validation:</b> Every extracted record (roll number, subject code, credit hours, grade, GPA) is validated against strict Zod type schemas with boundary checks to discard duplicates or OCR misreads.<br>3. <b>Git-Backed CSV Data Layer:</b> Validated records compile into version-controlled CSV files served via Vercel Functions — achieving instant queries, dense ranking with tie-breaking, and zero database latency or hosting costs.<br><br>• 🌐 <b>Live:</b> <a href="https://muetresults.vercel.app" target="_blank" style="color:#4cc2ff;font-weight:600">muetresults.vercel.app</a><br>• 💻 <b>GitHub:</b> <a href="https://github.com/mokashkumar1/muet-results-portal-opensource" target="_blank" style="color:#4cc2ff">github.com/mokashkumar1/muet-results-portal-opensource</a>`},
+  {k:["smartcr","attendance platform","multi-tenant","smart cr","attendance app","rls","row level security"],a:`<b>SmartCR</b> is Mokash's flagship production build — a <b>multi-tenant classroom attendance &amp; management platform</b>.<br><br>• <b>Architecture:</b> React frontend, Zustand state, Supabase (PostgreSQL, Auth, Storage) backend.<br>• <b>Database Multi-tenancy:</b> Isolation is enforced directly by <b>PostgreSQL Row-Level Security (RLS)</b> policies tied to <code>auth.uid()</code> — preventing cross-tenant data leaks at the database engine level.<br>• <b>Workflows:</b> Absence-first session recording, CSV/text student imports, real-time 75% low-attendance threshold warnings, and role-based views.<br><br>• 🌐 <b>Live Demo:</b> <a href="https://smartcr.vercel.app" target="_blank" style="color:#4cc2ff;font-weight:600">smartcr.vercel.app</a><br>• 💻 <b>GitHub:</b> <a href="https://github.com/mokashkumar1" target="_blank" style="color:#4cc2ff">github.com/mokashkumar1</a>`},
+  {k:["results portal","muet results","ranking engine","result portal","merit list"],a:`The <b>MUET Results Portal</b> is Mokash's open-source academic ranking platform that turns static, scanned PDF exam gazettes into a clean, searchable ranking experience.<br><br>• <b>PaddleOCR + Gemini multimodal parsing</b> reads scanned result PDFs; a Zod validation layer cleans and verifies every record.<br>• Results publish through a <b>Git-backed CSV pipeline</b> — zero runtime database costs or latency.<br>• Students get instant GPA lookup, semester history, deterministic dense ranking and merit lists.<br><br>• 🌐 <b>Live Demo:</b> <a href="https://muetresults.vercel.app" target="_blank" style="color:#4cc2ff;font-weight:600">muetresults.vercel.app</a><br>• 💻 <b>GitHub:</b> <a href="https://github.com/mokashkumar1/muet-results-portal-opensource" target="_blank" style="color:#4cc2ff">github.com/mokashkumar1/muet-results-portal-opensource</a>`},
+  {k:["rickshaw","fare predictor","regression app","fare","scikit","scikit-learn"],a:`The <b>Rickshaw Fare Predictor</b> applies machine learning to a real local transport problem: estimating auto-rickshaw fares.<br><br>• A <b>linear / ridge regression model</b> (scikit-learn) trained on empirical distance and duration data.<br>• <b>Pandas</b> handles data cleaning, outlier filtering, and feature scaling, served behind an interactive web interface on Vercel.<br>• Produces explainable, metric-driven fare estimates instead of black-box guesses.<br><br>• 🌐 <b>Live Demo:</b> <a href="https://rickshaw-fare-predictor.vercel.app" target="_blank" style="color:#4cc2ff;font-weight:600">rickshaw-fare-predictor.vercel.app</a><br>• 💻 <b>GitHub:</b> <a href="https://github.com/mokashkumar1" target="_blank" style="color:#4cc2ff">github.com/mokashkumar1</a>`},
+  {k:["project","projects","portfolio","built","showcase","work sample"],a:`Mokash has three flagship deployed projects:<br><br>1. <b>SmartCR</b> (Multi-tenant Attendance Platform)<br>&nbsp;&nbsp;• 🌐 <a href="https://smartcr.vercel.app" target="_blank" style="color:#4cc2ff;font-weight:600">Live Demo</a> &nbsp;|&nbsp; 💻 <a href="https://github.com/mokashkumar1" target="_blank" style="color:#4cc2ff">GitHub</a><br><br>2. <b>MUET Results Portal</b> (OCR &amp; Academic Ranking Engine)<br>&nbsp;&nbsp;• 🌐 <a href="https://muetresults.vercel.app" target="_blank" style="color:#4cc2ff;font-weight:600">Live Demo</a> &nbsp;|&nbsp; 💻 <a href="https://github.com/mokashkumar1/muet-results-portal-opensource" target="_blank" style="color:#4cc2ff">GitHub</a><br><br>3. <b>Rickshaw Fare Predictor</b> (Applied ML Web App)<br>&nbsp;&nbsp;• 🌐 <a href="https://rickshaw-fare-predictor.vercel.app" target="_blank" style="color:#4cc2ff;font-weight:600">Live Demo</a> &nbsp;|&nbsp; 💻 <a href="https://github.com/mokashkumar1" target="_blank" style="color:#4cc2ff">GitHub</a><br><br>Say <b>"open projects"</b> to explore them in File Explorer!`},
+  {k:["skill","skills","stack","tech stack","technologies","good at"],a:`Mokash's toolkit, in four layers:<br><br>• <b>Frontend:</b> React, JavaScript (ES6+), Zustand, Tailwind CSS, HTML5/CSS3<br>• <b>Backend &amp; data:</b> Node.js, Express, FastAPI, Supabase (Auth · RLS · Storage), PostgreSQL, REST APIs, CSV pipelines<br>• <b>AI / ML:</b> Python, Pandas, scikit-learn, PaddleOCR &amp; Gemini multimodal parsing, regression &amp; feature engineering<br>• <b>Tools:</b> Git &amp; GitHub, Vite, Vercel, Zod, Vitest<br><br>Say <b>"open skills"</b> for the interactive skills matrix.`},
+  {k:["frontend","react","javascript","zustand","tailwind","css","ui"],a:`On the frontend, Mokash works mainly in <b>React</b> with <b>Zustand</b> for state — keeping stores lightweight, reactive, and modular. Styling is with <b>Tailwind CSS</b> and modern responsive UI/UX design. He builds with <b>Vite</b> and deploys on <b>Vercel</b>.`},
+  {k:["backend","node","supabase","postgres","database","api","server"],a:`On the backend, Mokash builds with <b>Node.js</b> and <b>FastAPI</b>, with <b>Supabase</b> as his database platform — leveraging Auth, Storage and <b>PostgreSQL Row-Level Security (RLS)</b> to build secure multi-tenant backends.`},
+  {k:["machine learning","scikit","pandas","python","gemini","model","artificial intelligence"," ml"],a:`Mokash's AI/ML work focuses on applied, production-ready solutions:<br><br>• <b>Python</b>, <b>Pandas</b> and <b>scikit-learn</b> for regression models and feature engineering<br>• <b>PaddleOCR & Gemini API</b> for multimodal PDF parsing and data extraction<br>• DeepLearning.AI certified in <i>Supervised Machine Learning: Regression and Classification</i>.`},
+  {k:["certification","certifications","certificate","deeplearning","stanford","google"],a:`Mokash holds official professional certifications in:<br><br>1. <b>Supervised Machine Learning: Regression and Classification</b> — DeepLearning.AI &amp; Stanford University<br>2. <b>Google Data Analytics Professional Certificate</b> — Google<br><br>You can view his certifications inside <b>Resume.docx</b>.`},
+  {k:["experience","freelance","internship","job","career","worked"],a:`Here is Mokash's experience timeline:<br><br>• <b>2025:</b> Head Director of Videography — Hult Prize MUET SZAB<br>• <b>2024 — 2025:</b> Video & Audio Editor — MUET FM 92.6<br>• <b>2026:</b> Conference Volunteer & Workshop Support — 1st Int. Conference on IICT<br>• <b>2024 — Present:</b> B.E. Computer Systems Engineering at MUET, Jamshoro<br><br>Opening the Experience timeline for you.`},
+  {k:["education","study","student","university","college","muet","degree","engineering","background"],a:`Mokash is pursuing a <b>Bachelor of Engineering in Computer Systems Engineering</b> at <b>Mehran University of Engineering &amp; Technology (MUET), Jamshoro</b> (2024 — Present). His coursework in systems, operating systems, and computer architecture directly strengthens his software engineering and AI projects.`},
+  {k:["contact","email","reach","github","linkedin","instagram","social","hire","available"],a:`You can connect with Mokash directly:<br><br>• <b>Email:</b> ${DATA.email}<br>• <b>GitHub:</b> github.com/mokashkumar1<br>• <b>LinkedIn:</b> linkedin.com/in/mokashkumar<br>• <b>Instagram:</b> @mokshkumarr<br><br>He is <b>open to software engineering, AI/ML engineering, and full-stack internships</b>. Opening the Contact app for you.`},
+  {k:["resume","cv","docx","doc"],a:`His resume covers education, experience, projects, skills, and certifications. I've opened the built-in <b>Resume.docx</b> viewer for you — you can view, zoom, and download the .docx file directly.`},
+  {k:["who","about","mokash","himself","intro","yourself?","him?"],a:`<b>Mokash Kumar</b> is a Computer Systems Engineering student at MUET, Jamshoro, and a <b>Web &amp; Applied AI Developer</b>. He builds full-stack applications with React, Supabase, and Node.js, and develops applied AI/ML pipelines with Python and scikit-learn. He focuses on shipping production-ready software rather than stopping at prototypes.`},
+  {k:["this site","this website","portfolio site","desktop","windows","how does this","made this","how was this"],a:`You're browsing a <b>Windows 11 desktop experience built by Mokash</b> using vanilla HTML, CSS and JavaScript — featuring a window manager, drag-and-drop, snap layouts, taskbar, Start menu, terminal, and this AI Assistant.<br><br>Try right-clicking the desktop, dragging windows to the screen edge, or typing <b>neofetch</b> in the Terminal!`},
+  {k:["what can you","help","options","questions","capabilities","commands"],a:`I can answer questions about Mokash's <b>skills</b>, <b>projects</b> (SmartCR, MUET Results Portal, Rickshaw Fare Predictor), <b>experience</b>, <b>education</b>, <b>resume</b> and <b>contact info</b> — and I can open apps: try <b>"open projects"</b>, <b>"open terminal"</b>, or <b>"show resume"</b>.`},
+  {k:["summary","overview","tldr","pitch","brief"],a:`Quick Pitch: <b>Mokash Kumar</b> is a Computer Systems Engineering student at MUET specializing in full-stack web development (React, Node, Supabase) and applied AI/ML (Python, scikit-learn). He has shipped 3 deployed applications and is open to software and AI/ML internships.`}
+];
+function localAnswer(q){
+  const s=q.toLowerCase().trim();
+  const m=s.match(/^(?:open|launch|start|show me|go to)\s+(?:the\s+)?(.+?)[.!]?$/);
+  if(m){const map={projects:"explorer",explorer:"explorer",files:"explorer","file explorer":"explorer",skills:"skills",resume:"resume",cv:"resume",contact:"contact",mail:"contact",about:"about",terminal:"terminal",copilot:"copilot",ai:"copilot",code:"vscode",vscode:"vscode",settings:"settings"};
+    const app=map[m[1]]; if(app)return{a:`Opening <b>${APPS[app].t}</b> for you.`,open:app}}
+  if(/^(hi|hii+|hey|hello|yo|salam|assalam|good (morning|evening|afternoon))\b/.test(s))
+    return{a:`Hey! Great to see you exploring Mokash's desktop. Ask me anything about his <b>skills</b>, <b>projects</b>, <b>experience</b> or <b>education</b> — or just say <b>"open projects"</b>.`};
+  if(/thank|shukriya/.test(s))return{a:`Anytime! If you'd like to get in touch, Mokash's inbox is open at <b>${DATA.email}</b>.`};
+  if(/\b(bye|goodbye|see you|khuda hafiz)\b/.test(s))return{a:`Goodbye! Mokash's inbox is always open at <b>${DATA.email}</b>.`};
+  if(/who (are|r) (you|u)|what are you|introduce yourself/.test(s))
+    return{a:`I'm <b>AI Assistant</b> — Mokash's portfolio companion. I'm ready to answer any questions about his projects, technical skills, background, or resume.`};
+  let best=null,bs=0;
+  for(const e of KB){ let sc=0;
+    for(const k of e.k){ if(s.includes(k)){ sc+=k.includes(" ")?3.2:1.8;
+      if(new RegExp("\\b"+k.replace(/[.*+?^${}()|[\]\\]/g,"\\$&")+"\\b").test(s))sc+=1.4 } }
+    if(sc>bs){bs=sc;best=e} }
+  if(best&&bs>=1.8)return{a:best.a};
+  return{a:`I can tell you all about Mokash's <b>skills</b>, <b>projects</b> (SmartCR, MUET Results Portal, Rickshaw Fare Predictor), <b>experience</b>, <b>education</b>, <b>resume</b> and <b>contact info</b>. What would you like to know?`}}
+
+/* ================================================================
+   desktop icons
+================================================================ */
+const DESK_ICONS=["recycle","copilot","about","projects","skills","resume","experience","contact","terminal","vscode"];
+function layoutIcons(){ const box=$("#icons"); box.innerHTML="";
+  const perCol=isSmall()?Math.max(3,Math.floor((innerHeight-TB-24)/100)):6;
+  const cols=Math.ceil(DESK_ICONS.length/perCol);
+  const x0=isSmall()?Math.max(10,(innerWidth-cols*96)/2):14;
+  DESK_ICONS.forEach((id,i)=>{ const aid=ALIAS[id]||id; const app=APPS[aid];
+    const lbl = id === "projects" ? "Projects" : id === "resume" ? "Resume.docx" : app.t.split(" — ")[0].replace("Copilot","AI Assistant");
+    const d=el("button","dicon",`${ic(app.i,44)}<span class="lbl">${lbl}</span>`);
+    d.style.left=(x0+Math.floor(i/perCol)*96)+"px"; d.style.top=(10+(i%perCol)*100)+"px";
+    d.addEventListener("click",e=>{ e.stopPropagation();
+      if(isTouch){WM.open(id);return}
+      $$(".dicon").forEach(x=>x.classList.remove("sel")); d.classList.add("sel")});
+    d.addEventListener("dblclick",()=>WM.open(id));
+    d.addEventListener("contextmenu",e=>{e.preventDefault();e.stopPropagation();
+      showCtx(e.clientX,e.clientY,[{label:"Open",ic:"chevr",act:()=>WM.open(id)}])});
+    box.appendChild(d);
+  });
+}
+ $("#desktop").addEventListener("pointerdown",e=>{
+  if(e.target.closest(".dicon,.window,#snap-preview,#hero-watermark"))return;
+  $$(".dicon").forEach(x=>x.classList.remove("sel"));
+  if(e.button!==0)return;
+  const mq=$("#marquee"),sx=e.clientX,sy=e.clientY; let on=false;
+  const mv=ev=>{ if(!on&&Math.hypot(ev.clientX-sx,ev.clientY-sy)<5)return; on=true;
+    const l=Math.min(sx,ev.clientX),t=Math.min(sy,ev.clientY),w=Math.abs(ev.clientX-sx),h=Math.abs(ev.clientY-sy);
+    Object.assign(mq.style,{display:"block",left:l+"px",top:t+"px",width:w+"px",height:h+"px"});
+    const r=mq.getBoundingClientRect();
+    $$(".dicon").forEach(d=>{const b=d.getBoundingClientRect();
+      d.classList.toggle("sel",!(b.right<r.left||b.left>r.right||b.bottom<r.top||b.top>r.bottom))})};
+  const up=()=>{mq.style.display="none";removeEventListener("pointermove",mv);removeEventListener("pointerup",up)};
+  addEventListener("pointermove",mv);addEventListener("pointerup",up)});
+
+/* ================================================================
+   taskbar, start menu, flyouts, clock, battery, weather
+================================================================ */
+const PINNED=["copilot","explorer","terminal","vscode","settings"];
+function buildTaskbar(){
+  const c=$("#tb-center");
+  const start=el("button","tbtn",ic("win",22)); start.title="Start"; start.id="tb-start"; start.style.color="var(--accent-txt)";
+  const search=el("button","tbtn",ic("search",19)); search.title="Search"; search.id="tb-search";
+  c.append(start,search,el("div","tb-sep"));
+  PINNED.forEach(id=>c.appendChild(taskBtn(id)));
+  $("#tb-chev").innerHTML=ic("chevu",14);
+  start.onclick=e=>{e.stopPropagation();Sound.click();toggleFly("start")};
+  search.onclick=e=>{e.stopPropagation();Sound.click();toggleFly("start",true)};
+  $("#tb-qs").onclick=e=>{e.stopPropagation();Sound.click();toggleFly("qs")};
+  $("#tb-chev").onclick=e=>{e.stopPropagation();Sound.click();toggleFly("trayfly")};
+  $("#clock").onclick=e=>{e.stopPropagation();Sound.click();toggleFly("cal")};
+  $("#tb-weather").onclick=e=>{e.stopPropagation();Sound.click();toggleFly("widgets")};
+  $("#show-desk").onclick=()=>{ $$(".window").forEach(w=>w.style.visibility=w.style.visibility==="hidden"?"":"hidden") };
+}
+function taskBtn(id){ const app=APPS[id];
+  const b=el("button","tbtn",ic(app.i,21)); b.title=app.t; b.dataset.task=id;
+  b.onclick=()=>{Sound.click(); const rec=WM.wins.get(id);
+    if(!rec)WM.open(id);
+    else if(rec.hidden)WM.unmin(rec);
+    else if(WM.focused===rec)WM.minimize(rec);
+    else WM.focus(rec)};
+  return b}
+function refreshTask(){ $$("#tb-center .tbtn[data-task]").forEach(b=>{ if(!PINNED.includes(b.dataset.task))b.remove() });
+  const c=$("#tb-center");
+  WM.wins.forEach((rec,id)=>{ if(PINNED.includes(id))return;
+    if(c.querySelector(`[data-task="${id}"]`))return;
+    const b=taskBtn(id); const sep=c.querySelector(".tb-sep"); c.insertBefore(b,sep)});
+  $$("#tb-center .tbtn[data-task]").forEach(b=>{ const rec=WM.wins.get(b.dataset.task);
+    b.classList.toggle("running",!!rec&&!rec.hidden);
+    b.classList.toggle("active",!!rec&&!rec.hidden&&WM.focused===rec)})}
+/* clock */
+function tick(){ const d=new Date();
+  $("#clock").innerHTML=`${d.toLocaleTimeString("en-US",{hour:"numeric",minute:"2-digit"})}<small>${d.toLocaleDateString("en-US",{month:"numeric",day:"numeric",year:"numeric"})}</small>`;
+  if(!$("#cal").hidden&&!calBuilt)buildCal()}
+setInterval(tick,1000);
+/* battery — graceful fallback when the API is unavailable */
+function setBatt(f){ const r=$("#batt-f"); if(r)r.setAttribute("width",Math.max(1,13.6*f)) }
+function initBattery(){
+  let done=false;
+  const fin=()=>{if(!done){done=true;setBatt(1)}};
+  try{
+    if(typeof navigator.getBattery==="function"){
+      navigator.getBattery().then(b=>{
+        done=true; const u=()=>setBatt(b.level); u();
+        b.addEventListener("levelchange",u); b.addEventListener("chargingchange",u);
+      }).catch(fin);
+      setTimeout(fin,2000)
+    } else fin();
+  }catch(e){fin()}
+}
+/* weather (keyless Open-Meteo; falls back gracefully) */
+(async()=>{ $("#tb-weather").innerHTML=`${ic("cloud",19)}<span><b>—°</b> <span class="wt">Jamshoro</span></span>`;
+  let t="--",lab="Weather",icon="cloud";
+  try{const r=await fetch("https://api.open-meteo.com/v1/forecast?latitude=28.42&longitude=68.42&current=temperature_2m,weather_code");
+    const d=await r.json(); t=Math.round(d.current.temperature_2m);
+    const c=d.current.weather_code;
+    lab=c===0?"Clear sky":c<4?"Partly cloudy":c<49?"Foggy":c<68?"Rain":c<78?"Snow":c<83?"Showers":"Thunderstorm";
+    icon=c===0?"sun":"cloud";
+  }catch(e){t=31;lab="Clear sky";icon="sun"}
+  $("#tb-weather").innerHTML=`${ic(icon,19)}<span><b>${t}°C</b> <span class="wt">· ${lab} · Jamshoro</span></span>`;
+  window._wx={t,lab,icon}})();
+/* flyouts */
+const FLYS={start:"#start",qs:"#qs",cal:"#cal",trayfly:"#trayfly",widgets:"#widgets"};
+let openFly=null,calBuilt=false;
+function closeFly(){ if(!openFly)return; const e=$(FLYS[openFly]); e.classList.remove("open");
+  setTimeout(()=>e.hidden=true,190); openFly=null }
+function toggleFly(name,focusSearch){ if(openFly===name&&!focusSearch){closeFly();return}
+  closeFly(); openFly=name; const e=$(FLYS[name]); e.hidden=false;
+  requestAnimationFrame(()=>e.classList.add("open"));
+  if(name==="start")buildStart(focusSearch);
+  if(name==="qs")buildQS();
+  if(name==="cal"){$("#cal")._m=null;calBuilt=false;buildCal()}
+  if(name==="trayfly")buildTray();
+  if(name==="widgets")buildWidgets()}
+document.addEventListener("pointerdown",e=>{
+  if(openFly&&!e.target.closest(Object.values(FLYS).join(",")+","+"#taskbar"))closeFly();
+  if(ctxOpen&&!e.target.closest("#ctx"))hideCtx()},true);
+document.addEventListener("keydown",e=>{ if(e.key==="Escape"){closeFly();hideCtx()} });
+/* quick settings */
+const qState={wifi:true,bt:false,plane:false,night:false};
+function buildQS(){ const q=$("#qs");
+  const on=k=>(k==="sound"&&!Sound.muted)||qState[k]||(k==="theme"&&document.body.dataset.theme==="dark");
+  q.innerHTML=`<div class="qs-grid">
+    ${[["wifi","Wi-Fi","Mokash-5G","wifi"],["bt","Bluetooth","Not connected","bt"],["plane","Airplane mode","Off","plane"],
+      ["night","Night light","Off","moon"],["sound","Sound",Sound.muted?"Muted":"On","vol"],["theme","Theme",document.body.dataset.theme==="dark"?"Dark":"Light","moon"]]
+      .map(([k,n,s,i])=>`<button class="qtile ${on(k)?"on":""}" data-q="${k}">${ic(i,19)}<span>${n}</span><em>${s}</em></button>`).join("")}</div>
+    <div class="qslider">${ic("sun",17)}<input type="range" id="q-br" min="35" max="100" value="100"></div>
+    <div class="qslider">${ic(Sound.muted?"volx":"vol",17)}<input type="range" id="q-vl" min="0" max="100" value="${Sound.vol*100}"></div>
+    <div class="qs-foot"><span id="q-bt"></span><button class="tbtn" style="width:32px;height:32px" id="q-set">${ic("gear",15)}</button></div>`;
+  const bt=q.querySelector("#q-bt");
+  try{ if(typeof navigator.getBattery==="function"){
+      navigator.getBattery().then(b=>bt.textContent=`${Math.round(b.level*100)}%${b.charging?" · charging":""}`).catch(()=>bt.textContent="Battery: 100%")
+    } else bt.textContent="Battery: 100%";
+  }catch(e){bt.textContent="Battery: 100%"}
+  q.querySelectorAll(".qtile").forEach(tl=>tl.onclick=()=>{Sound.click();const k=tl.dataset.q;
+    if(k==="theme"){setTheme(document.body.dataset.theme==="dark"?"light":"dark");buildQS();return}
+    if(k==="sound"){Sound.muted=!Sound.muted;buildQS();return}
+    qState[k]=!qState[k]; tl.classList.toggle("on",qState[k]);
+    tl.querySelector("em").textContent=qState[k]?(k==="wifi"?"Mokash-5G":"On"):"Off";
+    if(k==="night")$("#desktop").style.filter=qState.night?"sepia(.35) hue-rotate(-12deg) brightness(.92)":""});
+  q.querySelector("#q-br").oninput=e=>$("#dim").style.opacity=(100-e.target.value)/100;
+  q.querySelector("#q-vl").oninput=e=>Sound.vol=e.target.value/100;
+  q.querySelector("#q-set").onclick=()=>{Sound.click();closeFly();WM.open("settings")};
+  syncQS=()=>{ if(openFly==="qs")buildQS() } }
+function buildTray(){ $("#trayfly").innerHTML=`
+  <button class="tr-i" id="tr-snd">${ic(Sound.muted?"volx":"vol",17)}System sounds<small>${Sound.muted?"Off":"On"}</small></button>
+  <button class="tr-i" id="tr-per">${ic("gear",17)}Personalize<small></small></button>
+  <button class="tr-i" id="tr-abt">${ic("info",17)}About this PC<small></small></button>`;
+  $("#tr-snd").onclick=()=>{Sound.muted=!Sound.muted;buildTray();Sound.click()};
+  $("#tr-per").onclick=()=>{closeFly();WM.open("settings")};
+  $("#tr-abt").onclick=()=>{closeFly();WM.open("settings")}}
+/* calendar */
+function buildCal(){ calBuilt=true; const c=$("#cal");
+  const state=c._m||new Date(new Date().getFullYear(),new Date().getMonth(),1);
+  c._m=state;
+  const y=state.getFullYear(),m=state.getMonth();
+  const first=new Date(y,m,1).getDay(), days=new Date(y,m+1,0).getDate();
+  const today=new Date();
+  let cells="";
+  for(let i=0;i<first;i++)cells+=`<span class="d out"></span>`;
+  for(let d=1;d<=days;d++){ const isT=d===today.getDate()&&m===today.getMonth()&&y===today.getFullYear();
+    cells+=`<button class="d ${isT?"today":""}">${d}</button>`}
+  c.innerHTML=`<div class="cal-head"><b>${state.toLocaleDateString("en-US",{month:"long",year:"numeric"})}</b>
+    <div class="cal-nav"><button class="cbtn" id="c-p">${ic("chevl",14)}</button><button class="cbtn" id="c-n">${ic("chevr",14)}</button></div></div>
+    <div class="cal-grid">${["S","M","T","W","T","F","S"].map(d=>`<span class="dow">${d}</span>`).join("")}${cells}</div>`;
+  $("#c-p").onclick=()=>{c._m=new Date(y,m-1,1);buildCal()};
+  $("#c-n").onclick=()=>{c._m=new Date(y,m+1,1);buildCal()}}
+/* widgets */
+function buildWidgets(){ const w=window._wx||{t:"—",lab:"Weather",icon:"cloud"};
+  $("#widgets").innerHTML=`
+    <div class="wcard" style="cursor:default"><h4>Jamshoro · now</h4>
+      <div style="display:flex;align-items:center;gap:14px">${ic(w.icon,34)}<div><div class="w-temp">${w.t}°C</div><div class="w-sub">${w.lab} · feels like a good day to ship</div></div></div></div>
+    <button class="wcard" id="wg-1"><h4>Featured project</h4><b style="font-size:14px">SmartCR</b><div class="w-sub">Multi-tenant attendance platform — Supabase RLS, Zustand, React. Click to explore in File Explorer.</div></button>
+    <button class="wcard" id="wg-2"><h4>Ask the desktop</h4><div class="w-sub">AI Assistant knows everything about Mokash — skills, projects, experience. It runs 100% in your browser.</div></button>`;
+  $("#wg-1").onclick=()=>{closeFly();WM.open("explorer")};
+  $("#wg-2").onclick=()=>{closeFly();WM.open("copilot")}}
+/* start menu */
+function buildStart(focusSearch){ const s=$("#start");
+  s.classList.remove("allapps"); s._q="";
+  s.innerHTML=`<div class="s-search">${ic("search",15)}<input id="s-i" placeholder="Search for apps, settings and answers" spellcheck="false"></div>
+    <div class="s-sec"><span>Pinned</span><button id="s-all">All apps ${ic("chevr",11)}</button></div>
+    <div id="s-grid"></div><div id="s-list" hidden></div>
+    <div class="s-sec" id="s-sec-r"><span>Recommended</span></div>
+    <div id="s-rec"></div>
+    <div class="s-foot"><button class="tbtn" id="s-user"><span class="s-av">MK</span><span>Mokash Kumar</span></button>
+      <button class="tbtn" id="s-power" style="width:40px;justify-content:center">${ic("power",17)}</button></div>`;
+  const grid=s.querySelector("#s-grid"),list=s.querySelector("#s-list"),rec=s.querySelector("#s-rec");
+  const START=["copilot","explorer","about","projects","skills","resume","experience","contact","terminal","vscode","notepad","settings"];
+  function def(){ grid.innerHTML=START.map(id=>`<button class="s-tile" data-a="${id}">${ic(APPS[ALIAS[id]||id].i,30)}<span>${APPS[ALIAS[id]||id].t.split(" — ")[0]}</span></button>`).join("");
+    rec.innerHTML=`<button class="s-rec-i" data-a="resume">${ic("doc",22)}<span><b>Resume.docx</b><small>Microsoft Word Document · in-app viewer &amp; download</small></span></button>
+      <button class="s-rec-i" data-a="explorer">${ic("folder",22)}<span><b>SmartCR — README</b><small>Open in File Explorer</small></span></button>
+      <button class="s-rec-i" data-a="notepad">${ic("doc",22)}<span><b>README.txt</b><small>Start here — tips for the desktop</small></span></button>`;
+    s.querySelector("#s-sec-r").hidden=false; wire()}
+  function search(q){ s._q=q;
+    const ql=q.toLowerCase().trim();
+    if(!ql){def();return}
+    const hits=START.filter(id=>APPS[ALIAS[id]||id].t.toLowerCase().includes(ql));
+    let html=hits.map(id=>`<button class="s-tile" data-a="${id}">${ic(APPS[ALIAS[id]||id].i,26)}<span>${APPS[ALIAS[id]||id].t.split(" — ")[0]}</span></button>`).join("");
+    if(ql.length>2)
+      html+=`<button class="s-tile" data-ai="1" style="grid-column:1/-1;flex-direction:row;justify-content:flex-start;gap:14px;padding:10px">${ic("copilot",22)}<span style="text-align:left">Ask AI Assistant: "<b>${esc(q)}</b>"</span></button>`;
+    grid.innerHTML=html||`<div style="grid-column:1/-1;color:var(--text-2);padding:14px 6px;font-size:13px">No exact matches — try AI Assistant below.</div>`;
+    rec.innerHTML=""; s.querySelector("#s-sec-r").hidden=true; wire()}
+  function wire(){ s.querySelectorAll("[data-a]").forEach(b=>b.onclick=()=>{Sound.click();closeFly();WM.open(b.dataset.a)});
+    s.querySelectorAll("[data-ai]").forEach(b=>b.onclick=()=>{Sound.click();closeFly();WM.open("copilot");
+      setTimeout(()=>{const i=$("#ch-i");if(i){i.value=s._q;i.form.requestSubmit()}},350)})}
+  s.querySelector("#s-all").onclick=()=>{Sound.click();s.classList.toggle("allapps");
+    if(s.classList.contains("allapps")){ list.innerHTML=[...START].sort((a,b)=>APPS[ALIAS[a]||a].t.localeCompare(APPS[ALIAS[b]||b].t))
+      .map(id=>`<button class="s-tile" data-a="${id}">${ic(APPS[ALIAS[id]||id].i,22)}<span>${APPS[ALIAS[id]||id].t.split(" — ")[0]}</span></button>`).join(""); list.hidden=false; grid.hidden=true; wire()}
+    else{list.hidden=true;grid.hidden=false}};
+  s.querySelector("#s-user").onclick=()=>{Sound.click();closeFly();WM.open("about")};
+  const pw=s.querySelector("#s-power");
+  pw.onclick=e=>{e.stopPropagation();Sound.click();
+    const m=el("div","",`<button class="ctx-i" data-p="sleep">${ic("moon",15)}Sleep</button>
+      <button class="ctx-i" data-p="restart">${ic("refresh",15)}Restart</button>
+      <button class="ctx-i" data-p="off">${ic("power",15)}Shut down</button>`);
+    m.style.cssText="position:fixed;z-index:650;background:var(--glass-2);backdrop-filter:var(--fly-blur);border:1px solid var(--stroke-2);border-radius:8px;box-shadow:var(--shadow);padding:5px;min-width:160px";
+    document.body.appendChild(m);
+    const r=pw.getBoundingClientRect();
+    m.style.left=clamp(r.left-120,8,innerWidth-170)+"px"; m.style.top=(r.top-130)+"px";
+    m.querySelectorAll("[data-p]").forEach(b=>b.onclick=()=>{m.remove();closeFly();power(b.dataset.p)});
+    setTimeout(()=>document.addEventListener("pointerdown",function h(e){if(!m.contains(e.target)){m.remove();document.removeEventListener("pointerdown",h)}}),0)};
+  const si=s.querySelector("#s-i");
+  si.oninput=()=>search(si.value);
+  si.onkeydown=e=>{if(e.key==="Enter"){e.preventDefault();const f=s.querySelector("[data-a],[data-ai]");if(f)f.click()}};
+  def(); if(focusSearch)setTimeout(()=>si.focus(),120)}
+
+/* ================================================================
+   boot / lock / shutdown / power
+================================================================ */
+function spinner(){ return `<div class="spin">${Array.from({length:8},(_,i)=>`<i style="--i:${i};transform:rotate(${i*45}deg)"></i>`).join("")}</div>` }
+function boot(){ const b=$("#boot");
+  b.hidden=false; b.classList.remove("bye");
+  b.innerHTML=`<svg width="96" height="96" viewBox="0 0 24 24" style="color:#4cc2ff"><use href="#i-win"/></svg>${spinner()}<div class="bname">Mokash Kumar · Portfolio</div>`;
+  let done=false;
+  const finish=()=>{ if(done)return; done=true;
+    b.classList.add("bye"); Sound.boot(); BOOT_T=Date.now();
+    setTimeout(()=>{b.hidden=true;
+      toast("Welcome to my desktop","Double-click the icons, right-click the desktop, and ask AI Assistant anything.","copilot");
+      // Auto open AI Assistant as in the reference!
+      setTimeout(()=>{ if(!isSmall())WM.open("copilot") }, 500);
+    },600)};
+  const tm=setTimeout(finish,2700);
+  b.onclick=()=>{clearTimeout(tm);finish()}}
+function power(p){ Sound.click();
+  if(p==="sleep"){ const l=$("#lock"); l.hidden=false;
+    const d=new Date();
+    l.innerHTML=`<div style="text-align:center"><div class="lk-clock sel-text">${d.toLocaleTimeString("en-US",{hour:"numeric",minute:"2-digit"})}</div>
+      <div class="lk-date">${d.toLocaleDateString("en-US",{weekday:"long",month:"long",day:"numeric"})}</div></div>
+      <div class="lk-hint">Click anywhere or press any key to sign in</div>`;
+    const off=()=>{ l.removeEventListener("click",off); removeEventListener("keydown",koff);
+      l.innerHTML=`${spinner()}<div class="lk-hint" style="position:static">Welcome</div>`;
+      Sound.open(); setTimeout(()=>{l.hidden=true;Sound.boot()},950)};
+    const koff=off;
+    l.addEventListener("click",off); addEventListener("keydown",koff); return}
+  const s=$("#shutdown"); s.hidden=false; s.classList.remove("bye");
+  s.innerHTML=`${spinner()}<div class="bname">${p==="restart"?"Restarting":"Shutting down"}</div>`;
+  setTimeout(()=>{ if(p==="restart"){s.classList.add("bye");setTimeout(()=>{s.hidden=true;boot()},600);return}
+    s.innerHTML=`<div class="pwr-ic">${ic("power",56)}</div><div class="pwr-hint">It's now safe to close this tab — or click anywhere to power back on.</div>`;
+    s.onclick=()=>{s.classList.add("bye");setTimeout(()=>{s.hidden=true;boot()},600);s.onclick=null}},1500)}
+
+/* ================================================================
+   init
+================================================================ */
+buildTaskbar(); layoutIcons(); tick(); initBattery(); boot();
+addEventListener("resize",()=>{ layoutIcons();
+  WM.wins.forEach(rec=>{ if(rec.maxed||isSmall())WM.applyRect(rec,WM.fullRect());
+    else WM.setRect(rec,{l:clamp(rec.el.offsetLeft,-40,innerWidth-80),t:clamp(rec.el.offsetTop,0,innerHeight-TB-60),
+      w:Math.min(rec.el.offsetWidth,innerWidth),h:Math.min(rec.el.offsetHeight,innerHeight-TB)})})});
+document.addEventListener("pointerdown",()=>Sound.ac(),{once:true});
+</script>
+</body>
+</html>

@@ -226,45 +226,142 @@ button:focus-visible,input:focus-visible{outline:2px solid var(--accent-txt);out
 
 
 
-/* Hide hero on small screens */
+/* Hide/adjust hero on medium screens */
 @media (max-width: 1100px){
-  #hero-presentation{display:none}
+  #hero-presentation{left:30px;max-width:460px}
 }
+
+.mob-apps-grid{display:none}
 
 /* Mobile OS Experience */
 @media (max-width: 768px){
-  #desktop{padding-bottom:56px}
-  #nav-rail{display:none}
-  #hero-presentation{display:none}
+  #desktop{padding-bottom:54px}
+  #nav-rail{display:none!important}
+  
+  /* Mobile Launchpad & Hero Card */
+  #hero-presentation{
+    position:absolute;
+    inset:14px 14px auto 14px;
+    transform:none;
+    max-width:100%;
+    max-height:calc(100vh - 76px);
+    overflow-y:auto;
+    background:rgba(18,24,38,0.82);
+    backdrop-filter:blur(28px) saturate(1.5);
+    -webkit-backdrop-filter:blur(28px) saturate(1.5);
+    border:1px solid rgba(255,255,255,0.12);
+    border-radius:20px;
+    padding:22px 18px 20px;
+    box-shadow:0 20px 48px rgba(0,0,0,0.6);
+    z-index:10;
+    display:flex!important;
+    flex-direction:column;
+    pointer-events:auto!important;
+  }
+  .hero-sub{
+    font-size:12px;
+    color:#4cc2ff;
+    font-weight:700;
+    text-transform:uppercase;
+    letter-spacing:0.08em;
+    margin-bottom:2px;
+  }
+  .hero-name{
+    font-size:32px;
+    font-weight:800;
+    margin-bottom:4px;
+    line-height:1.1;
+    background:linear-gradient(135deg, #ffffff 40%, #7cd6ff 100%);
+    -webkit-background-clip:text;
+    -webkit-text-fill-color:transparent;
+  }
+  .hero-title{
+    font-size:14.5px;
+    font-weight:600;
+    color:rgba(255,255,255,0.92);
+    margin-bottom:8px;
+  }
+  .hero-desc{
+    font-size:12.5px;
+    line-height:1.55;
+    color:rgba(255,255,255,0.7);
+    margin-bottom:16px;
+  }
+  .hero-actions{
+    display:grid;
+    grid-template-columns:1fr 1fr;
+    gap:8px;
+    margin-bottom:18px;
+  }
+  .hero-btn{
+    padding:10px 12px;
+    font-size:12px;
+    border-radius:12px;
+    justify-content:center;
+    text-align:center;
+  }
+  
+  /* Quick App Grid on Mobile */
+  .mob-apps-grid{
+    display:grid!important;
+    grid-template-columns:repeat(4,1fr);
+    gap:8px;
+    padding-top:14px;
+    border-top:1px solid rgba(255,255,255,0.1);
+  }
+  .mob-app-tile{
+    display:flex;
+    flex-direction:column;
+    align-items:center;
+    gap:6px;
+    background:rgba(255,255,255,0.04);
+    border:1px solid rgba(255,255,255,0.08);
+    border-radius:12px;
+    padding:10px 4px 8px;
+    color:#fff;
+    font-size:11px;
+    font-weight:500;
+    cursor:pointer;
+    transition:all 0.18s ease;
+  }
+  .mob-app-tile:active{
+    transform:scale(0.94);
+    background:rgba(76,194,255,0.18);
+  }
+  .mob-app-tile.highlight{
+    background:linear-gradient(135deg,rgba(0,103,192,0.4),rgba(76,194,255,0.18));
+    border-color:rgba(76,194,255,0.35);
+  }
   
   .window{
     left:0!important;
     right:0!important;
     top:0!important;
-    bottom:0!important;
+    bottom:54px!important;
     width:100%!important;
-    height:calc(100% - 56px)!important;
+    height:calc(100% - 54px)!important;
     border-radius:0!important;
     border:0!important;
+    z-index:100!important;
   }
   .window.opening{animation:mobileIn .25s cubic-bezier(.2,.8,.2,1)}
   @keyframes mobileIn{from{transform:translateY(100%)}to{transform:translateY(0)}}
-  .tbar{height:46px;padding:0 12px;background:rgba(20,24,33,0.92)}
-  .caps .cap[data-a="min"],.caps .cap[data-a="max"]{display:none}
-  .caps .cap.cls{width:46px;font-size:16px}
+  .tbar{height:44px;padding:0 10px;background:rgba(20,24,33,0.95);border-bottom:1px solid rgba(255,255,255,0.08)}
+  .caps .cap[data-a="min"],.caps .cap[data-a="max"]{display:none!important}
+  .caps .cap.cls{width:44px;font-size:15px}
   
   #taskbar{
-    height:56px;
+    height:54px;
     display:flex;
     justify-content:space-around;
-    padding:0 8px;
-    background:rgba(16,20,28,0.95);
+    padding:0 6px;
+    background:rgba(14,18,26,0.95);
     border-top:1px solid rgba(255,255,255,0.12);
   }
-  #tb-center{flex:1;justify-content:space-around;gap:0}
-  .tb-side{display:none}
-  .tb-sep{display:none}
-  .tbtn{width:48px;height:48px;border-radius:10px}
+  #tb-center{flex:1;display:flex;justify-content:space-around;gap:0}
+  .tb-side{display:none!important}
+  .tb-sep{display:none!important}
+  .tbtn{width:42px;height:42px;border-radius:10px}
 }
 
 #marquee{position:absolute;border:1px solid var(--accent);background:rgba(76,194,255,.15);display:none;z-index:5}
@@ -655,19 +752,54 @@ input[type=range]::-moz-range-thumb{width:10px;height:10px;border-radius:50%;bac
 .pwr-hint{color:rgba(255,255,255,.4);font-size:13px}
 .pwr-ic{color:rgba(255,255,255,.25)}
 
-/* ============================= RESPONSIVE ============================= */
-@media (max-width:760px){
+/* ============================= RESPONSIVE APP ADAPTATIONS ============================= */
+@media (max-width:768px){
   #tb-weather .wt{display:none}
   #tb-weather{padding:0 8px}
-  #start{left:8px;right:8px;transform:translateY(14px);width:auto}
+  #start{left:8px;right:8px;transform:translateY(14px);width:auto;max-width:calc(100vw - 16px);max-height:calc(100vh - 72px)}
   #start.open{transform:translateY(0)}
   #s-grid{grid-template-columns:repeat(4,1fr)}
   #qs,#cal{left:8px;right:8px;width:auto}
-  .ex-side{width:150px}
-  .about-cols{grid-template-columns:1fr}
-  .sk-row{grid-template-columns:110px 1fr 40px}
-  .lk-clock{font-size:64px}
+  
+  /* Explorer on mobile */
+  .ex-main{flex-direction:column}
+  .ex-side{width:100%!important;height:auto!important;max-height:110px!important;border-right:none!important;border-bottom:1px solid var(--stroke)!important;display:flex!important;flex-direction:row!important;overflow-x:auto!important;padding:6px!important;gap:4px}
+  .ex-t-i{white-space:nowrap;padding:6px 10px}
+  .ex-view{padding:12px 10px}
+  .pj-view{max-width:100%}
+  
+  /* About on mobile */
+  .app-pad{padding:18px 14px}
+  .about-hero{flex-direction:column;align-items:center;text-align:center;gap:12px}
+  .about-cols{grid-template-columns:1fr;gap:18px}
+  
+  /* Skills on mobile */
+  .sk-row{grid-template-columns:90px 1fr 34px;gap:8px;font-size:12px}
+  
+  /* Resume on mobile */
+  .res-scroll{padding:8px 0}
+  .res-page{width:96%!important;padding:20px 14px!important;font-size:11px!important}
+  
+  /* Mail / Contact on mobile */
+  .app-mail{flex-direction:column}
+  .mail-side{width:100%!important;height:auto!important;border-right:none!important;border-bottom:1px solid var(--stroke)!important;padding:8px!important;display:flex!important;overflow-x:auto!important;gap:6px}
+  .soc-i{padding:6px 10px;min-width:130px}
+  .mail-comp{padding:14px 12px}
+  
+  /* Settings on mobile */
+  .app-set{flex-direction:column}
+  .set-nav{width:100%!important;border-right:none!important;border-bottom:1px solid var(--stroke)!important;display:flex!important;overflow-x:auto!important;padding:6px!important;gap:4px}
+  .set-n{white-space:nowrap;padding:7px 12px}
+  .set-body{padding:16px 14px}
+  
+  /* Terminal on mobile */
+  .app-term{font-size:11.5px;padding:8px 10px}
+  .nf{flex-direction:column;gap:8px}
+  
+  /* Clock & toasts */
+  .lk-clock{font-size:56px}
   #hero-watermark{display:none}
+  #toasts{right:8px;bottom:62px;width:calc(100vw - 16px);max-width:100%}
 }
 </style>
 </head>
@@ -743,14 +875,50 @@ input[type=range]::-moz-range-thumb{width:10px;height:10px;border-radius:50%;bac
 
   <!-- Center Hero Presentation / Quick Stats Widget -->
   <div id="hero-presentation">
-    <div class="hero-sub">Hello, I'm</div>
-    <h1 class="hero-name">Mokash</h1>
+    <div class="hero-sub">Computer Systems &amp; Applied AI</div>
+    <h1 class="hero-name">Mokash Kumar</h1>
     <div class="hero-title">AI Developer &amp; Problem Solver</div>
     <p class="hero-desc">Building intelligent solutions, multi-tenant apps, and applied machine learning tools that make an impact.</p>
     
     <div class="hero-actions">
-      <button class="hero-btn primary" onclick="Sound.click();WM.open('explorer')">Explore My Work &rarr;</button>
-      <button class="hero-btn secondary" onclick="Sound.click();WM.open('resume')">View Resume</button>
+      <button class="hero-btn primary" onclick="Sound.click();WM.open('copilot')"><svg class="ic" width="16" height="16"><use href="#i-copilot"/></svg> Ask AI Assistant</button>
+      <button class="hero-btn secondary" onclick="Sound.click();WM.open('explorer')"><svg class="ic" width="16" height="16"><use href="#i-brief"/></svg> View Projects</button>
+    </div>
+
+    <!-- Quick App Launcher Grid on Mobile -->
+    <div class="mob-apps-grid">
+      <button class="mob-app-tile highlight" onclick="Sound.click();WM.open('copilot')">
+        <svg class="ic" width="22" height="22"><use href="#i-copilot"/></svg>
+        <span>AI Copilot</span>
+      </button>
+      <button class="mob-app-tile" onclick="Sound.click();WM.open('explorer')">
+        <svg class="ic" width="22" height="22"><use href="#i-folder"/></svg>
+        <span>Projects</span>
+      </button>
+      <button class="mob-app-tile" onclick="Sound.click();WM.open('resume')">
+        <svg class="ic" width="22" height="22"><use href="#i-doc"/></svg>
+        <span>Resume</span>
+      </button>
+      <button class="mob-app-tile" onclick="Sound.click();WM.open('about')">
+        <svg class="ic" width="22" height="22"><use href="#i-user"/></svg>
+        <span>About</span>
+      </button>
+      <button class="mob-app-tile" onclick="Sound.click();WM.open('skills')">
+        <svg class="ic" width="22" height="22"><use href="#i-chart"/></svg>
+        <span>Skills</span>
+      </button>
+      <button class="mob-app-tile" onclick="Sound.click();WM.open('experience')">
+        <svg class="ic" width="22" height="22"><use href="#i-brief"/></svg>
+        <span>Experience</span>
+      </button>
+      <button class="mob-app-tile" onclick="Sound.click();WM.open('terminal')">
+        <svg class="ic" width="22" height="22"><use href="#i-term"/></svg>
+        <span>Terminal</span>
+      </button>
+      <button class="mob-app-tile" onclick="Sound.click();WM.open('contact')">
+        <svg class="ic" width="22" height="22"><use href="#i-mail"/></svg>
+        <span>Contact</span>
+      </button>
     </div>
   </div>
 

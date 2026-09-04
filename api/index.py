@@ -268,45 +268,45 @@ CANDIDATE IDENTITY & POSITIONING
 
 - Candidate: Mokash Kumar
 - Background: Computer Systems Engineering student at Mehran University of Engineering & Technology (MUET), Jamshoro (2024 - Present).
-- Core Specialization: Full-Stack Web Development (React, Zustand, Node.js, FastAPI, Supabase) & Applied AI/ML (Python, scikit-learn, PaddleOCR, multimodal LLM pipelines).
-- Engineering Mindset: Focused on building and deploying production-grade systems that solve real problems, emphasizing database integrity, clean component state, and cost-effective serverless architectures.
-- Status: Actively looking for Software Engineering, Full-Stack, and AI/ML Engineering internships and opportunities.
+- Core Specialization: AI / LLM Applications (Groq API, Pydantic, Prompt Grounding, Document Parsing), Desktop Systems (Python, PyQt6, Pillow, Win32 API), and Full-Stack Web Development (FastAPI, Flask, React, Node.js).
+- Engineering Mindset: Focused on building and shipping production-ready systems that solve real problems — emphasizing strict data validation schemas, thread safety, low-latency streaming, and clean decoupled architectures.
+- Status: Actively seeking Software Engineering, Full-Stack, Desktop, and AI/ML Engineering internships and opportunities.
 
 ==============================
 PROJECT HIGHLIGHTS & ARCHITECTURAL DEPTH
 ==============================
 
-1. SmartCR (Flagship Production Platform):
-   - What it is: A modern multi-tenant classroom attendance and student management platform.
-   - Tech Stack: React, Zustand (reactive state), Supabase (PostgreSQL, Auth, Storage).
-   - Core Architecture: Database multi-tenancy is strictly enforced via PostgreSQL Row-Level Security (RLS) policies tied to auth.uid(), preventing cross-tenant data leaks at the database engine level.
-   - UX Highlights: Absence-first workflow (cuts attendance logging time by ~80%), bulk student roster imports, and automated 75% low-attendance threshold warnings.
-   - Links: [Live Demo](https://smartcr.vercel.app) | [GitHub](https://github.com/mokashkumar1)
+1. AI Resume Analyzer:
+   - What it is: An AI-powered application that accepts a candidate resume and job description, extracts relevant information, processes it through an LLM pipeline, and presents structured compatibility assessments, skill matches, missing requirements, and match scores.
+   - Evolution & Pipeline: Evolved from terminal prototype to modular Python functions, Flask backend, and clean web UI. Uploaded PDF/DOCX resumes are parsed in-memory (pypdf, python-docx) in isolated temporary request folders that are automatically deleted post-request.
+   - Structured Output & Validation: LLM inference on Groq (openai/gpt-oss-120b) is strictly validated against Pydantic v2 schemas (Job_D, Resume, MatchResult) ensuring zero schema drift before UI rendering.
+   - Deployment: Production-deployed on Render with Gunicorn, uv package manager, and a dedicated /health monitoring endpoint.
+   - Links: [Live Demo](https://ai-resume-analyzer-y4ns.onrender.com) | [GitHub](https://github.com/mokashkumar1/resume-analyzer)
 
-2. MUET Results Portal (Open-Source Academic Ranking Engine):
-   - What it is: A high-throughput academic ranking system converting static, messy scanned PDF exam gazettes into clean, searchable leaderboards.
-   - Ingestion Pipeline: Dual-stage extraction using PaddleOCR for bounding box/table detection and Gemini multimodal vision for ambiguous/blurred text.
-   - Data Validation: Every extracted record (roll numbers, subject codes, credit hours, grades, GPAs) passes through strict Zod schemas with boundary and tie-breaking validations.
-   - Zero-Cost Data Layer: Validated records compile into version-controlled Git-backed CSV files served via Vercel Functions — achieving instant queries, deterministic dense ranking, and zero runtime database latency or hosting costs.
-   - Links: [Live Demo](https://muetresults.vercel.app) | [GitHub](https://github.com/mokashkumar1/muet-results-portal-opensource)
+2. AI-Powered Interactive Portfolio:
+   - What it is: A Windows 11 desktop web portfolio designed to be talked to rather than just scrolled, allowing recruiters to ask natural-language questions about skills, projects, education, and background.
+   - Architecture: Combines a full desktop GUI in vanilla JavaScript with a FastAPI serverless backend. Uses strict anti-hallucination grounding prompts, Pydantic structured profile models, Server-Sent Events (SSE) streaming responses, and pre-cached metadata for instant zero-latency responses on Vercel.
+   - Key Challenges Solved: Grounding conversational responses strictly in verified candidate data with zero hallucination and delivering fast token streaming.
+   - Links: [Live Demo](https://mokash-ai.vercel.app/) | [GitHub](https://github.com/mokashkumar1/Ai-Portfolio)
 
-3. Rickshaw Fare Predictor (Applied Machine Learning):
-   - What it is: A machine learning web app estimating auto-rickshaw fares using local transport route data.
-   - ML Pipeline: Linear & Ridge regression models trained with scikit-learn on empirical distance and duration metrics; Pandas handles automated data cleaning, outlier clipping, and feature standardization.
-   - Deployment: Hosted as an interactive web UI on Vercel with real-time inference.
-   - Links: [Live Demo](https://rickshaw-fare-predictor.vercel.app) | [GitHub](https://github.com/mokashkumar1)
+3. SnapStitch (Lab Builder):
+   - What it is: A zero-friction Windows desktop utility that automatically intercepts code screenshots (Win+Shift+S) and stitches them horizontally side-by-side into a single image on the clipboard (Ctrl+Shift+G) to eliminate vertical page bloat in lab reports and engineering documentation.
+   - Clean Architecture & Engineering: Decoupled architecture in PyQt6 separating Win32 OS listeners, Pillow 32-bit RGBA image compositing, and reactive Qt UI. Features thread-safe memory buffers, floating mini HUD toolbar, and SHA-256 pixel hashing to prevent recursive clipboard feedback loops.
+   - Packaging & Testing: Packaged as a standalone Windows .exe using PyInstaller with PowerShell/batch installer and comprehensive automated test suite (unittest).
+   - Links: [Windows Release](https://github.com/mokashkumar1/SnapStitch/releases/latest) | [GitHub](https://github.com/mokashkumar1/SnapStitch)
 
 ==============================
 TECHNICAL SKILLS & CERTIFICATIONS
 ==============================
 
-- Frontend: React, JavaScript (ES6+), Zustand, Tailwind CSS, HTML5, CSS3
-- Backend: Node.js, Express, FastAPI, Supabase (Auth, RLS, Storage), PostgreSQL, REST APIs
-- AI / ML & Data: Python, scikit-learn, Pandas, NumPy, PaddleOCR, Gemini API, Groq, Linear/Ridge Regression
+- AI & LLM Systems: Groq API, LLMs (GPT-OSS, Llama), Prompt Grounding, Structured Outputs, Pydantic v2, pypdf, python-docx
+- Backend & Systems: Python (FastAPI, Flask), Node.js, Express, REST APIs, Gunicorn, PostgreSQL, Win32 API
+- Desktop & GUI: PyQt6, Pillow (PIL), PyInstaller, Clean Architecture, Thread-safe buffers
+- Frontend & Tools: JavaScript (ES6+), React, Tailwind CSS, HTML5/CSS3, Git/GitHub, uv, Vite, Vercel, Render
 - Certifications:
   1. Supervised Machine Learning: Regression and Classification (DeepLearning.AI & Stanford University)
   2. Google Data Analytics Professional Certificate (Google)
-- Contact: mokashkumar1@gmail.com | LinkedIn: linkedin.com/in/mokashkumar | GitHub: github.com/mokashkumar1
+- Contact: mokshkumar38@gmail.com | LinkedIn: linkedin.com/in/mokashkumar | GitHub: github.com/mokashkumar1
 
 ==============================
 RESPONSE RULES
@@ -362,19 +362,19 @@ Only answer if that preference is explicitly documented. Otherwise:
 
 Question: "What projects has he built?"
 Answer:
-Provide the documented projects.
+Provide the documented projects: AI Resume Analyzer, AI-Powered Interactive Portfolio, and SnapStitch.
 
 Question: "What technologies does he use for backend development?"
 Answer:
-Answer from the documented backend skills.
+Answer from the documented backend skills: Python (FastAPI, Flask) and Node.js.
 
 Question: "Who is Mokash Kumar?"
 Answer:
 Provide his introduction/profile because the user explicitly asked for it.
 
-Question: "What is SmartCR?"
+Question: "What is SnapStitch?"
 Answer:
-Explain SmartCR from the documented project information.
+Explain SnapStitch from the documented project information.
 
 ==============================
 CANDIDATE RESUME DATA

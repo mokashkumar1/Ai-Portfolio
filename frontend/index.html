@@ -1088,57 +1088,58 @@ const DATA={
   instagram:{url:"https://instagram.com/mokshkumarr",h:"@mokshkumarr"},
   projects:[
     {
-      id:"smartcr",
-      name:"SmartCR",
-      tag:"Multi-tenant Attendance & Classroom Management Platform",
-      live:"https://smartcr.vercel.app",
-      github:"https://github.com/mokashkumar1",
+      id:"resume-analyzer",
+      name:"AI Resume Analyzer",
+      tag:"AI / NLP / LLM Document Processing Platform",
+      live:"https://ai-resume-analyzer-y4ns.onrender.com",
+      github:"https://github.com/mokashkumar1/resume-analyzer",
       desc:[
-        "SmartCR is a production classroom management & attendance platform built for class representatives and academies. Each batch/tenant operates within an isolated workspace with absence-first recording workflows, real-time 75% low-attendance calculations, and roster import/export tools.",
-        "Engineering Highlights: Multi-tenancy is enforced directly inside a shared Supabase PostgreSQL database using strict Row-Level Security (RLS) policies tied to user authentication tokens, preventing cross-tenant data leaks at the database engine level. State is managed reactively via modular Zustand stores."
+        "An AI-powered web application that analyzes and benchmarks a candidate's resume against a target job description, producing structured compatibility assessments and actionable scoring.",
+        "Engineering Highlights: Designed an end-to-end processing pipeline in Flask with strict Pydantic v2 schema validation, in-memory PDF/DOCX parsing (pypdf, python-docx), and synchronous LLM inference on Groq (openai/gpt-oss-120b). Files are processed in isolated temporary directories and automatically deleted post-request."
       ],
       hi:[
-        "Multi-tenant PostgreSQL Row-Level Security (RLS) policies for rock-solid tenant data isolation",
-        "Absence-first recording workflow with CSV/text roster import and automated 75% threshold tracking",
-        "Reactive, lightweight Zustand state management with optimistic UI updates",
-        "Live deployment on Vercel actively used by university students: smartcr.vercel.app"
+        "Strict Pydantic schema validation ensuring reliable structured output and zero schema drift from LLMs",
+        "In-memory document extraction supporting both PDF (pypdf) and DOCX (python-docx) files with auto-cleanup",
+        "Calculates matching skills, missing requirements, experience checks, and AI-generated match score %",
+        "Production-deployed on Render with Gunicorn, uv package manager, and a dedicated /health monitoring endpoint"
       ],
-      stack:["React","JavaScript","Zustand","Supabase","PostgreSQL (RLS)","Tailwind CSS","Vite","Vercel"]
+      stack:["Python","Flask","Groq API","Pydantic","pypdf","python-docx","Render","uv"]
     },
     {
-      id:"results",
-      name:"MUET Results Portal",
-      tag:"Open-Source Academic Ranking Engine with PaddleOCR Ingestion",
-      live:"https://muetresults.vercel.app",
-      github:"https://github.com/mokashkumar1/muet-results-portal-opensource",
+      id:"ai-portfolio",
+      name:"AI-Powered Interactive Portfolio",
+      tag:"Conversational AI / LLM Knowledge System & Windows 11 Desktop UI",
+      live:"https://mokash-ai.vercel.app/",
+      github:"https://github.com/mokashkumar1/Ai-Portfolio",
       desc:[
-        "An independent, student-run academic ranking platform that turns static, scanned PDF exam gazettes into an instant, searchable ranking experience for hundreds of students across batches.",
-        "Engineering Highlights: Scanned PDF results with complex multi-column tables are extracted using PaddleOCR and Gemini multimodal parsing pipelines. Extracted records pass through strict Zod schema validation checks before being compiled into a zero-runtime-database, Git-backed CSV data layer served via Vercel Serverless Functions with zero database latency or hosting costs."
+        "A portfolio designed to be talked to rather than simply read, allowing recruiters to ask natural-language questions about skills, projects, education, and resume background.",
+        "Engineering Highlights: Combines a full Windows 11 desktop GUI in vanilla JavaScript with a FastAPI serverless backend. Uses strict anti-hallucination grounding prompts, Pydantic structured profile models, Server-Sent Events (SSE) streaming responses, and pre-cached metadata for instant zero-latency responses on Vercel."
       ],
       hi:[
-        "PaddleOCR + Gemini multimodal ingestion pipeline to parse unstructured scanned PDF mark sheets",
-        "Strict Zod schema validation for student roll numbers, course codes, grades, and GPA calculations",
-        "Zero-runtime-database architecture using Git-backed CSV data versioning with instant query speeds",
-        "Deterministic dense batch ranking with tie-breaking and authenticated coordinator workspace (/admin)"
+        "Strict anti-hallucination prompt architecture keeping answers strictly grounded in verified profile data",
+        "Real-time token streaming with Server-Sent Events (SSE) and low-latency Groq inference",
+        "Complete Windows 11 desktop UI with window manager, File Explorer, Terminal, and VS Code simulation",
+        "Serverless deployment on Vercel with structured Pydantic caching for sub-second startup times"
       ],
-      stack:["JavaScript","Node.js","PaddleOCR","Gemini API","Zod","Git-backed CSV","Vercel Functions"]
+      stack:["Python","FastAPI","Groq LLM","Pydantic","Vanilla JS","SSE Streaming","Vercel"]
     },
     {
-      id:"rickshaw",
-      name:"Rickshaw Fare Predictor",
-      tag:"Applied Machine Learning Web App",
-      live:"https://rickshaw-fare-predictor.vercel.app",
-      github:"https://github.com/mokashkumar1",
+      id:"snapstitch",
+      name:"SnapStitch",
+      tag:"Zero-Friction Code Screenshot Combiner & Desktop Utility for Windows",
+      live:"https://github.com/mokashkumar1/SnapStitch/releases/latest",
+      github:"https://github.com/mokashkumar1/SnapStitch",
       desc:[
-        "A practical, deployed applied machine learning application addressing unmetered local transport fares by calculating explainable, data-driven fare estimates from distance, duration, and route metrics.",
-        "Engineering Highlights: Collected and engineered empirical transport fare dataset; built data cleaning, outlier filtering, and feature transformation pipelines in Pandas; trained Ridge/Linear regression models with scikit-learn; and deployed behind an interactive web interface on Vercel."
+        "A lightweight Windows utility built to solve vertical page bloat in lab manuals and technical reports by automatically stitching multiple code snippets horizontally into a single image.",
+        "Engineering Highlights: Modular Clean Architecture in PyQt6 separating low-level OS listeners, Pillow image processing, and reactive UI. Integrates Win32 clipboard monitoring, thread-safe session buffering, and cryptographic SHA-256 pixel hashing to prevent self-capture feedback loops."
       ],
       hi:[
-        "Full ML lifecycle: data collection, cleaning, feature scaling, and train-evaluate loop in scikit-learn",
-        "Ridge and linear regression pipeline delivering explainable, metric-backed price estimates",
-        "Interactive web application deployed on Vercel for instant non-technical user access"
+        "Seamless OS integration: captures via Win+Shift+S and stitches directly to clipboard with Ctrl+Shift+G",
+        "SHA-256 pixel deduplication & self-capture prevention to avoid infinite clipboard feedback loops",
+        "High-DPI lossless 32-bit RGBA image compositing with smart dark/light/custom background matching",
+        "Packaged standalone Windows executable (.exe) with system tray daemon, floating HUD widget & automated tests"
       ],
-      stack:["Python","scikit-learn","Pandas","Regression Pipeline","REST API","Vercel"]
+      stack:["Python","PyQt6","Pillow","Win32 API","PyInstaller","Clean Architecture","unittest"]
     }
   ],
   skills:[
@@ -1464,8 +1465,8 @@ APPS.copilot={
     form.addEventListener("submit",e=>{e.preventDefault();Sound.click();send(input.value)});
     const suggestions = [
       { text: "Tell me about Mokash", icon: "user" },
-      { text: "Where are his skills?", icon: "info" },
-      { text: "Explain the SmartCR project", icon: "code" },
+      { text: "What are his skills?", icon: "info" },
+      { text: "Explain the AI Resume Analyzer", icon: "code" },
       { text: "What kind of projects has he built?", icon: "brief" },
       { text: "Education & background", icon: "doc" },
       { text: "How can I contact him?", icon: "mail" }
@@ -1495,13 +1496,13 @@ APPS.explorer={t:"File Explorer — Projects",i:"folder",w:880,h:560,min:[560,38
     </div></div>`;
   const v=body.querySelector("#ex-v"),cr=body.querySelector("#ex-cr"),side=body.querySelector("#ex-side");
   const hist=["home"]; let hi=0;
-  const NAMES={home:"Home",projects:"Projects",smartcr:"SmartCR",results:"MUET Results Portal",rickshaw:"Rickshaw Fare Predictor"};
-  const PARENT={projects:"home",smartcr:"projects",results:"projects",rickshaw:"projects"};
+  const NAMES={home:"Home",projects:"Projects","resume-analyzer":"AI Resume Analyzer","ai-portfolio":"AI Interactive Portfolio",snapstitch:"SnapStitch"};
+  const PARENT={projects:"home","resume-analyzer":"projects","ai-portfolio":"projects",snapstitch:"projects"};
   function sideRender(cur){ side.innerHTML=`<h5>Quick access</h5>
     <button class="ex-n ${cur==="home"?"on":""}" data-g="home">${ic("folder",17)}Home</button>
-    <button class="ex-n ${["projects","smartcr","results","rickshaw"].includes(cur)?"on":""}" data-g="projects">${ic("folder",17)}Projects</button>
+    <button class="ex-n ${["projects","resume-analyzer","ai-portfolio","snapstitch"].includes(cur)?"on":""}" data-g="projects">${ic("folder",17)}Projects</button>
     <h5>This PC</h5>
-    <button class="ex-n" data-o="resume">${ic("doc",17)}Resume.pdf</button>
+    <button class="ex-n" data-o="resume">${ic("doc",17)}Resume.docx</button>
     <button class="ex-n" data-o="notepad">${ic("doc",17)}README.txt</button>`}
   function crumbs(){ cr.innerHTML=hist.slice(0,hi+1).map((p,i)=>
       `${i?'<span class="cs">›</span>':""}<button data-c="${p}">${NAMES[p]||p}</button>`).join("");
@@ -1582,9 +1583,9 @@ APPS.about={t:"About Me — Mokash Kumar",i:"info",w:760,h:540,min:[480,400],ren
       <p>${DATA.tagline}</p></div></div>
     <div class="about-cols">
       <div><h3>Right now</h3>
-        <div class="about-li">${ic("check",15)}<span><b>SmartCR</b> — multi-tenant attendance platform with Supabase RLS</span></div>
-        <div class="about-li">${ic("check",15)}<span><b>MUET Results Portal</b> — open-source ranking engine, Gemini-powered extraction</span></div>
-        <div class="about-li">${ic("check",15)}<span><b>Applied ML</b> — regression &amp; feature engineering with scikit-learn</span></div>
+        <div class="about-li">${ic("check",15)}<span><b>AI Resume Analyzer</b> — structured LLM job fit pipeline with Pydantic validation</span></div>
+        <div class="about-li">${ic("check",15)}<span><b>AI Interactive Portfolio</b> — conversational knowledge interface &amp; Windows 11 desktop</span></div>
+        <div class="about-li">${ic("check",15)}<span><b>SnapStitch</b> — Windows desktop utility for automatic screenshot compositing</span></div>
         <h3 style="margin-top:20px">Explore</h3>
         <div style="display:flex;gap:10px;flex-wrap:wrap">
           <button class="btn" data-o="projects">Open Projects</button>
@@ -1592,7 +1593,7 @@ APPS.about={t:"About Me — Mokash Kumar",i:"info",w:760,h:540,min:[480,400],ren
           <button class="btn ghost" data-o="contact">Contact Me</button></div></div>
       <div><h3>Quick facts</h3>
         <div class="qf"><span>Education</span><b style="text-align:right">Computer Systems Engineering, MUET</b></div>
-        <div class="qf"><span>Stack</span><b style="text-align:right">React · Node · Supabase · Python</b></div>
+        <div class="qf"><span>Stack</span><b style="text-align:right">Python · Flask/FastAPI · React · PyQt6</b></div>
         <div class="qf"><span>Status</span><b style="text-align:right;color:var(--accent-txt)">Open to internships &amp; freelance</b></div>
         <div class="qf"><span>This site</span><b style="text-align:right">Vanilla JS · zero frameworks</b></div></div></div></div>`;
   body.querySelectorAll("[data-o]").forEach(b=>b.onclick=()=>{Sound.click();WM.open(b.dataset.o)})}};
@@ -1625,31 +1626,32 @@ APPS.resume={t:"Resume — Mokash Kumar",i:"doc",w:800,h:640,min:[420,380],rende
       <div class="res-page sel-text">
         <h1 style="font-size:1.85em;font-weight:750;letter-spacing:-0.02em;margin-bottom:4px;color:#111">MOKASH KUMAR</h1>
         <div style="font-size:0.95em;font-weight:600;color:#0067c0;margin-bottom:6px">Computer Systems Engineering Student | Software Development &amp; Applied AI</div>
-        <div class="r-ct" style="font-size:0.85em;color:#555;margin-bottom:18px">Hyderabad, Sindh, Pakistan &nbsp;|&nbsp; <a href="mailto:mokshkumar38@gmail.com" style="color:#0067c0;text-decoration:none">mokshkumar38@gmail.com</a> &nbsp;|&nbsp; <a href="https://www.linkedin.com/in/mokashkumar" target="_blank" style="color:#0067c0;text-decoration:none">LinkedIn</a> &nbsp;|&nbsp; <a href="https://github.com/mokashkumar1" target="_blank" style="color:#0067c0;text-decoration:none">GitHub</a> &nbsp;|&nbsp; <a href="https://smartcr.vercel.app" target="_blank" style="color:#0067c0;text-decoration:none">Portfolio</a></div>
+        <div class="r-ct" style="font-size:0.85em;color:#555;margin-bottom:18px">Hyderabad, Sindh, Pakistan &nbsp;|&nbsp; <a href="mailto:mokshkumar38@gmail.com" style="color:#0067c0;text-decoration:none">mokshkumar38@gmail.com</a> &nbsp;|&nbsp; <a href="https://www.linkedin.com/in/mokashkumar" target="_blank" style="color:#0067c0;text-decoration:none">LinkedIn</a> &nbsp;|&nbsp; <a href="https://github.com/mokashkumar1" target="_blank" style="color:#0067c0;text-decoration:none">GitHub</a> &nbsp;|&nbsp; <a href="https://mokash-ai.vercel.app" target="_blank" style="color:#0067c0;text-decoration:none">Portfolio</a></div>
         
         <h2>SUMMARY</h2>
-        <p style="font-size:0.92em;line-height:1.65;color:#333;margin-bottom:1.1em">Computer Systems Engineering student building practical web applications with React, JavaScript, Supabase, and PostgreSQL while developing applied AI/ML skills. Developed deployed projects for attendance management, academic-result lookup, and fare prediction, with a focus on testable business logic and maintainable documentation. Working toward a career in AI engineering and seeking software engineering or AI/ML internships.</p>
+        <p style="font-size:0.92em;line-height:1.65;color:#333;margin-bottom:1.1em">Computer Systems Engineering student building practical web applications and applied AI/ML systems in Python and JavaScript. Shipped projects for AI resume assessment, conversational knowledge interfaces, and Windows desktop utilities with a focus on strict schema validation, thread safety, and testable system architecture. Seeking software engineering and AI/ML internships.</p>
 
         <h2>EDUCATION</h2>
         <h3>Bachelor of Engineering in Computer Systems Engineering<span class="r-when">August 2024 &ndash; Present</span></h3>
         <div class="r-tags" style="color:#555;font-weight:500;margin-bottom:1.1em">Mehran University of Engineering and Technology (MUET), Jamshoro</div>
         
         <h2>SELECTED PROJECTS</h2>
-        <h3>SmartCR &nbsp;<span style="font-weight:400;color:#666">| React, JavaScript, Zustand, Supabase, PostgreSQL, Vite</span><span class="r-when"><a href="https://github.com/mokashkumar1" target="_blank" style="color:#0067c0;text-decoration:none;font-weight:600">Code</a> &nbsp;|&nbsp; <a href="https://smartcr.vercel.app" target="_blank" style="color:#0067c0;text-decoration:none;font-weight:600">Live</a></span></h3>
+        <h3>AI Resume Analyzer &nbsp;<span style="font-weight:400;color:#666">| Python, Flask, Groq API, Pydantic, pypdf, Render</span><span class="r-when"><a href="https://github.com/mokashkumar1/resume-analyzer" target="_blank" style="color:#0067c0;text-decoration:none;font-weight:600">Code</a> &nbsp;|&nbsp; <a href="https://ai-resume-analyzer-y4ns.onrender.com" target="_blank" style="color:#0067c0;text-decoration:none;font-weight:600">Live</a></span></h3>
         <ul style="margin-bottom:1em">
-          <li>Built an attendance workflow with student imports, absence-first session recording, subject history, low-attendance calculation, and multi-format exports.</li>
-          <li>Implemented Supabase row-level ownership policies and focused tests for attendance calculations, threshold behavior, parsing, and duplicate handling.</li>
+          <li>Engineered an automated parsing &amp; evaluation pipeline extracting structured job fit scores and skill gaps from uploaded PDF/DOCX resumes.</li>
+          <li>Implemented strict Pydantic v2 schemas preventing schema drift and isolated memory file buffers for secure post-request cleanup.</li>
         </ul>
 
-        <h3>MUET Results Portal &nbsp;<span style="font-weight:400;color:#666">| JavaScript, Node.js, Vercel Functions, CSV, Zod</span><span class="r-when"><a href="https://github.com/mokashkumar1/muet-results-portal-opensource" target="_blank" style="color:#0067c0;text-decoration:none;font-weight:600">Code</a> &nbsp;|&nbsp; <a href="https://muetresults.vercel.app" target="_blank" style="color:#0067c0;text-decoration:none;font-weight:600">Live</a></span></h3>
+        <h3>AI-Powered Interactive Portfolio &nbsp;<span style="font-weight:400;color:#666">| Python, FastAPI, Groq LLM, Pydantic, SSE, Vercel</span><span class="r-when"><a href="https://github.com/mokashkumar1/Ai-Portfolio" target="_blank" style="color:#0067c0;text-decoration:none;font-weight:600">Code</a> &nbsp;|&nbsp; <a href="https://mokash-ai.vercel.app/" target="_blank" style="color:#0067c0;text-decoration:none;font-weight:600">Live</a></span></h3>
         <ul style="margin-bottom:1em">
-          <li>Built GPA lookup, semester history, dense batch ranking, static page generation, and an authenticated coordinator workflow using synthetic public demo data.</li>
-          <li>Separated ranking and CSV compilation into testable modules with checks for grade boundaries, invalid GPA values, duplicates, validation, and authentication helpers.</li>
+          <li>Architected a conversational knowledge interface over verified candidate profile data with strict anti-hallucination grounding prompts.</li>
+          <li>Delivered real-time Server-Sent Events (SSE) token streaming alongside an interactive Windows 11 Desktop environment.</li>
         </ul>
 
-        <h3>Rickshaw Fare Predictor &nbsp;<span style="font-weight:400;color:#666">| Python, Pandas, scikit-learn</span><span class="r-when"><a href="https://github.com/mokashkumar1" target="_blank" style="color:#0067c0;text-decoration:none;font-weight:600">Code</a> &nbsp;|&nbsp; <a href="https://rickshaw-fare-predictor.vercel.app" target="_blank" style="color:#0067c0;text-decoration:none;font-weight:600">Live</a></span></h3>
+        <h3>SnapStitch (Lab Builder) &nbsp;<span style="font-weight:400;color:#666">| Python, PyQt6, Pillow, Win32 API, PyInstaller</span><span class="r-when"><a href="https://github.com/mokashkumar1/SnapStitch" target="_blank" style="color:#0067c0;text-decoration:none;font-weight:600">Code</a> &nbsp;|&nbsp; <a href="https://github.com/mokashkumar1/SnapStitch/releases/latest" target="_blank" style="color:#0067c0;text-decoration:none;font-weight:600">Release</a></span></h3>
         <ul style="margin-bottom:1.1em">
-          <li>Prepared a transport-fare dataset, trained a regression model, and connected the prediction flow to a deployed web interface.</li>
+          <li>Built a background Windows utility automatically combining multi-part code screenshots horizontally onto the clipboard.</li>
+          <li>Implemented Win32 clipboard monitoring, thread-safe buffers, and SHA-256 pixel deduplication preventing recursive capture loops.</li>
         </ul>
 
         <h2>EXPERIENCE</h2>
@@ -1736,12 +1738,12 @@ APPS.terminal={t:"Windows Terminal — PowerShell",i:"term",w:780,h:480,min:[420
     theme(){const t2=document.body.dataset.theme==="dark"?"light":"dark";setTheme(t2);print(`<span class="ok">Theme switched to ${t2}.</span>`)},
     clear(){t.innerHTML=""},
     cls(){cmds.clear()},
+    ls(){print(`resume-analyzer/  ai-portfolio/  snapstitch/  README.txt  resume.docx`)},
+    dir(){cmds.ls()},
+    cd(){print(`<span class="dim2">This shell only navigates Mokash's career.</span>`)},
     exit(){WM.close(WM.wins.get("terminal"))},
     sudo(){print(`<span class="err">Permission denied:</span> nice try. This is Mokash's machine.`)},
     echo(a){print(esc(a)||"")},
-    ls(){print(`SmartCR/  MUET-Results-Portal/  rickshaw-fare/  README.txt  resume.pdf`)},
-    dir(){cmds.ls()},
-    cd(){print(`<span class="dim2">This shell only navigates Mokash's career.</span>`)},
     matrix(){print(`<span class="ok">Wake up, visitor… the portfolio is already live.</span>`)}
   };
   function run(raw){ const v=raw.trim(); if(!v){prompt();return}
@@ -1769,47 +1771,60 @@ APPS.vscode={t:"profile.js — Visual Studio Code",i:"code",w:920,h:580,min:[560
   <span class="pr">location</span>: <span class="str">"Hyderabad, Sindh, Pakistan"</span>,
 
   <span class="pr">stack</span>: {
-    <span class="pr">web</span>: [<span class="str">"React"</span>, <span class="str">"Zustand"</span>, <span class="str">"Node.js"</span>, <span class="str">"Supabase"</span>],
-    <span class="pr">ml</span>:  [<span class="str">"Python"</span>, <span class="str">"scikit-learn"</span>, <span class="str">"Pandas"</span>],
-    <span class="pr">tools</span>: [<span class="str">"Git"</span>, <span class="str">"Vite"</span>, <span class="str">"Vercel"</span>, <span class="str">"Zod"</span>],
+    <span class="pr">ai</span>:    [<span class="str">"Groq API"</span>, <span class="str">"LLMs"</span>, <span class="str">"Pydantic"</span>, <span class="str">"Prompt Grounding"</span>],
+    <span class="pr">backend</span>: [<span class="str">"FastAPI"</span>, <span class="str">"Flask"</span>, <span class="str">"Python"</span>, <span class="str">"Node.js"</span>],
+    <span class="pr">desktop</span>: [<span class="str">"PyQt6"</span>, <span class="str">"Pillow"</span>, <span class="str">"Win32 API"</span>, <span class="str">"PyInstaller"</span>],
   },
 
-  <span class="pr">projects</span>: [<span class="str">"SmartCR"</span>, <span class="str">"MUET Results Portal"</span>, <span class="str">"Rickshaw Fare Predictor"</span>],
-  <span class="pr">currentlyLearning</span>: [<span class="str">"ML fundamentals"</span>, <span class="str">"Next.js App Router"</span>],
+  <span class="pr">projects</span>: [<span class="str">"AI Resume Analyzer"</span>, <span class="str">"AI-Powered Interactive Portfolio"</span>, <span class="str">"SnapStitch"</span>],
+  <span class="pr">currentlyLearning</span>: [<span class="str">"Advanced LLM agent architectures"</span>, <span class="str">"System-level optimization"</span>],
   <span class="pr">openTo</span>: [<span class="str">"internships"</span>, <span class="str">"freelance"</span>, <span class="str">"open-source"</span>],
 
   <span class="fn">hire</span>: () <span class="kw">=></span> <span class="str">"mokshkumar38@gmail.com"</span>,
 };`,
-    "SmartCR.md":`<span class="ty"># SmartCR — Multi-tenant Attendance Platform</span>
+    "resume_analyzer.py":`<span class="cm"># resume_analyzer.py — Structured LLM Evaluation Pipeline</span>
+<span class="kw">from</span> pydantic <span class="kw">import</span> BaseModel, Field
+<span class="kw">from</span> groq <span class="kw">import</span> Groq
 
-Multi-tenant class attendance &amp; management for academies.
+<span class="kw">class</span> <span class="ty">MatchResult</span>(BaseModel):
+    matching_skills: list[str]
+    missing_skills: list[str]
+    match_score: float = Field(ge=0, le=100)
+    verdict: str
 
-<span class="kw">## Architecture</span>
-- React + <span class="ty">Zustand</span> — small, composable stores
-- <span class="ty">Supabase</span> Auth + <span class="ty">Row-Level Security</span> per tenant
-- Role dashboards: admin / teacher / student
+<span class="kw">def</span> <span class="fn">evaluate_candidate</span>(resume_text: str, job_desc: str) -> MatchResult:
+    <span class="cm"># Strict schema-grounded LLM inference</span>
+    response = client.chat.completions.create(
+        model="openai/gpt-oss-120b",
+        response_format={"type": "json_object"},
+        messages=[{"role": "user", "content": f"Match: {resume_text} vs {job_desc}"}]
+    )
+    return MatchResult.model_validate_json(response.choices[0].message.content)`,
+    "snapstitch.py":`<span class="cm"># snapstitch.py — Win32 Zero-Friction Screenshot Compositor</span>
+<span class="kw">import</span> hashlib
+<span class="kw">from</span> PIL <span class="kw">import</span> Image
 
-<span class="kw">## Why RLS matters</span>
-Isolation is enforced by the database itself —
-no tenant can ever read another tenant's rows.`,
-    "predict.py":`<span class="cm"># predict.py — Rickshaw Fare Predictor</span>
-<span class="kw">import</span> pandas <span class="kw">as</span> pd
-<span class="kw">from</span> sklearn.linear_model <span class="kw">import</span> Ridge
-<span class="kw">from</span> sklearn.pipeline <span class="kw">import</span> make_pipeline
-<span class="kw">from</span> sklearn.preprocessing <span class="kw">import</span> StandardScaler
+<span class="kw">class</span> <span class="ty">StitchEngine</span>:
+    <span class="kw">def</span> <span class="fn">__init__</span>(self, bg_color=(30, 30, 30)):
+        self.buffer: list[Image.Image] = []
+        self.last_hash = ""
 
-<span class="pr">FEATURES</span> = [<span class="str">"distance_km"</span>, <span class="str">"time_of_day"</span>, <span class="str">"traffic_index"</span>, <span class="str">"passengers"</span>]
+    <span class="kw">def</span> <span class="fn">add_snip</span>(self, img: Image.Image):
+        digest = hashlib.sha256(img.tobytes()).hexdigest()
+        if digest != self.last_hash:  <span class="cm"># prevent feedback loops</span>
+            self.buffer.append(img)
+            self.last_hash = digest
 
-<span class="kw">def</span> <span class="fn">train</span>(csv_path=<span class="str">"data/fare_log.csv"</span>):
-    df = pd.<span class="fn">read_csv</span>(csv_path)
-    model = <span class="fn">make_pipeline</span>(<span class="fn">StandardScaler</span>(), <span class="fn">Ridge</span>(alpha=<span class="nm">1.0</span>))
-    model.<span class="fn">fit</span>(df[<span class="pr">FEATURES</span>], df[<span class="str">"fare_pkr"</span>])
-    <span class="kw">return</span> model
-
-<span class="kw">def</span> <span class="fn">estimate</span>(model, distance_km, time_of_day, traffic_index):
-    fare = model.<span class="fn">predict</span>([[distance_km, time_of_day, traffic_index, <span class="nm">1</span>]])
-    <span class="kw">return</span> <span class="fn">round</span>(<span class="fn">float</span>(fare[<span class="nm">0</span>]), <span class="nm">0</span>)  <span class="cm"># PKR</span>`};
-  const tree=[["profile.js","src/","pr"],["SmartCR.md","apps/SmartCR/","ty"],["predict.py","ml/","fn"]];
+    <span class="kw">def</span> <span class="fn">stitch_horizontal</span>(self) -> Image.Image:
+        total_w = sum(im.width for im in self.buffer)
+        max_h = max(im.height for im in self.buffer)
+        canvas = Image.new("RGBA", (total_w, max_h), (30, 30, 30, 255))
+        x = 0
+        for im in self.buffer:
+            canvas.paste(im, (x, 0))
+            x += im.width
+        return canvas`};
+  const tree=[["profile.js","src/","pr"],["resume_analyzer.py","ai/","ty"],["snapstitch.py","desktop/","fn"]];
   body.innerHTML=`<div class="app-code">
     <div class="code-main">
       <div class="code-act">
@@ -1988,26 +2003,25 @@ async function askBackend(q){
 }
 
 const KB=[
-  {k:["best project","top project","flagship project","favorite project","recommend a project","standout project","main project"],a:`<b>Mokash's flagship build is SmartCR</b> — a production-grade, multi-tenant classroom attendance platform.<br><br>• <b>Why it stands out:</b> Enforces strict database tenant isolation via <b>PostgreSQL Row-Level Security (RLS)</b> policies tied to <code>auth.uid()</code>. Features an absence-first workflow cutting logging time by ~80% and automated 75% attendance threshold alerts.<br>• 🌐 <b>Live Demo:</b> <a href="https://smartcr.vercel.app" target="_blank" style="color:#4cc2ff;font-weight:600">smartcr.vercel.app</a> &nbsp;|&nbsp; 💻 <b>GitHub:</b> <a href="https://github.com/mokashkumar1" target="_blank" style="color:#4cc2ff">github.com/mokashkumar1</a><br><br>For multimodal AI and data pipelines, his open-source <b>MUET Results Portal</b> (PaddleOCR + Gemini multimodal parsing + zero-cost Git-backed CSV layer) is his most technically intricate pipeline.<br>• 🌐 <b>Live Demo:</b> <a href="https://muetresults.vercel.app" target="_blank" style="color:#4cc2ff;font-weight:600">muetresults.vercel.app</a>`},
-  {k:["paddleocr","ocr","pdf extraction","multimodal","results pipeline","scanned pdf"],a:`In the <b>MUET Results Portal</b>, the ingestion pipeline handles messy scanned exam gazettes where tables and columns vary widely:<br><br>1. <b>PaddleOCR &amp; Multimodal Parsing:</b> PaddleOCR detects tabular boundaries, coordinates, and text lines from scanned PDF pages, while Gemini multimodal vision assists in resolving ambiguous handwritten or blurred marks.<br>2. <b>Zod Schema Validation:</b> Every extracted record (roll number, subject code, credit hours, grade, GPA) is validated against strict Zod type schemas with boundary checks to discard duplicates or OCR misreads.<br>3. <b>Git-Backed CSV Data Layer:</b> Validated records compile into version-controlled CSV files served via Vercel Functions — achieving instant queries, dense ranking with tie-breaking, and zero database latency or hosting costs.<br><br>• 🌐 <b>Live:</b> <a href="https://muetresults.vercel.app" target="_blank" style="color:#4cc2ff;font-weight:600">muetresults.vercel.app</a><br>• 💻 <b>GitHub:</b> <a href="https://github.com/mokashkumar1/muet-results-portal-opensource" target="_blank" style="color:#4cc2ff">github.com/mokashkumar1/muet-results-portal-opensource</a>`},
-  {k:["smartcr","attendance platform","multi-tenant","smart cr","attendance app","rls","row level security"],a:`<b>SmartCR</b> is Mokash's flagship production build — a <b>multi-tenant classroom attendance &amp; management platform</b>.<br><br>• <b>Architecture:</b> React frontend, Zustand state, Supabase (PostgreSQL, Auth, Storage) backend.<br>• <b>Database Multi-tenancy:</b> Isolation is enforced directly by <b>PostgreSQL Row-Level Security (RLS)</b> policies tied to <code>auth.uid()</code> — preventing cross-tenant data leaks at the database engine level.<br>• <b>Workflows:</b> Absence-first session recording, CSV/text student imports, real-time 75% low-attendance threshold warnings, and role-based views.<br><br>• 🌐 <b>Live Demo:</b> <a href="https://smartcr.vercel.app" target="_blank" style="color:#4cc2ff;font-weight:600">smartcr.vercel.app</a><br>• 💻 <b>GitHub:</b> <a href="https://github.com/mokashkumar1" target="_blank" style="color:#4cc2ff">github.com/mokashkumar1</a>`},
-  {k:["results portal","muet results","ranking engine","result portal","merit list"],a:`The <b>MUET Results Portal</b> is Mokash's open-source academic ranking platform that turns static, scanned PDF exam gazettes into a clean, searchable ranking experience.<br><br>• <b>PaddleOCR + Gemini multimodal parsing</b> reads scanned result PDFs; a Zod validation layer cleans and verifies every record.<br>• Results publish through a <b>Git-backed CSV pipeline</b> — zero runtime database costs or latency.<br>• Students get instant GPA lookup, semester history, deterministic dense ranking and merit lists.<br><br>• 🌐 <b>Live Demo:</b> <a href="https://muetresults.vercel.app" target="_blank" style="color:#4cc2ff;font-weight:600">muetresults.vercel.app</a><br>• 💻 <b>GitHub:</b> <a href="https://github.com/mokashkumar1/muet-results-portal-opensource" target="_blank" style="color:#4cc2ff">github.com/mokashkumar1/muet-results-portal-opensource</a>`},
-  {k:["rickshaw","fare predictor","regression app","fare","scikit","scikit-learn"],a:`The <b>Rickshaw Fare Predictor</b> applies machine learning to a real local transport problem: estimating auto-rickshaw fares.<br><br>• A <b>linear / ridge regression model</b> (scikit-learn) trained on empirical distance and duration data.<br>• <b>Pandas</b> handles data cleaning, outlier filtering, and feature scaling, served behind an interactive web interface on Vercel.<br>• Produces explainable, metric-driven fare estimates instead of black-box guesses.<br><br>• 🌐 <b>Live Demo:</b> <a href="https://rickshaw-fare-predictor.vercel.app" target="_blank" style="color:#4cc2ff;font-weight:600">rickshaw-fare-predictor.vercel.app</a><br>• 💻 <b>GitHub:</b> <a href="https://github.com/mokashkumar1" target="_blank" style="color:#4cc2ff">github.com/mokashkumar1</a>`},
-  {k:["why hire","hire mokash","hire him","why should we hire","value"],a:`<b>Why Hire Mokash:</b><br><br>1. <b>Production Mindset:</b> Rather than just building prototypes, he ships end-to-end applications with secure multi-tenancy (PostgreSQL RLS), automated testing, and clean architecture.<br>2. <b>Practical AI Integration:</b> Applies AI where it creates leverage — multimodal OCR parsing pipelines (PaddleOCR + Gemini) and scikit-learn regression models.<br>3. <b>Fast Learner & Strong Foundation:</b> Computer Systems Engineering at MUET with professional certifications from DeepLearning.AI / Stanford and Google.<br><br>Say <b>"open contact"</b> to reach him directly!`},
-  {k:["project","projects","portfolio","built","showcase","work sample"],a:`Mokash has three flagship deployed projects:<br><br>1. <b>SmartCR</b> (Multi-tenant Attendance Platform)<br>&nbsp;&nbsp;• 🌐 <a href="https://smartcr.vercel.app" target="_blank" style="color:#4cc2ff;font-weight:600">Live Demo</a> &nbsp;|&nbsp; 💻 <a href="https://github.com/mokashkumar1" target="_blank" style="color:#4cc2ff">GitHub</a><br><br>2. <b>MUET Results Portal</b> (OCR &amp; Academic Ranking Engine)<br>&nbsp;&nbsp;• 🌐 <a href="https://muetresults.vercel.app" target="_blank" style="color:#4cc2ff;font-weight:600">Live Demo</a> &nbsp;|&nbsp; 💻 <a href="https://github.com/mokashkumar1/muet-results-portal-opensource" target="_blank" style="color:#4cc2ff">GitHub</a><br><br>3. <b>Rickshaw Fare Predictor</b> (Applied ML Web App)<br>&nbsp;&nbsp;• 🌐 <a href="https://rickshaw-fare-predictor.vercel.app" target="_blank" style="color:#4cc2ff;font-weight:600">Live Demo</a> &nbsp;|&nbsp; 💻 <a href="https://github.com/mokashkumar1" target="_blank" style="color:#4cc2ff">GitHub</a><br><br>Say <b>"open projects"</b> to explore them in File Explorer!`},
-  {k:["skill","skills","stack","tech stack","technologies","good at"],a:`Mokash's toolkit, in four layers:<br><br>• <b>Frontend:</b> React, JavaScript (ES6+), Zustand, Tailwind CSS, HTML5/CSS3<br>• <b>Backend &amp; data:</b> Node.js, Express, FastAPI, Supabase (Auth · RLS · Storage), PostgreSQL, REST APIs, CSV pipelines<br>• <b>AI / ML:</b> Python, Pandas, scikit-learn, PaddleOCR &amp; Gemini multimodal parsing, regression &amp; feature engineering<br>• <b>Tools:</b> Git &amp; GitHub, Vite, Vercel, Zod, Vitest<br><br>Say <b>"open skills"</b> for the interactive skills matrix.`},
-  {k:["frontend","react","javascript","zustand","tailwind","css","ui"],a:`On the frontend, Mokash works mainly in <b>React</b> with <b>Zustand</b> for state — keeping stores lightweight, reactive, and modular. Styling is with <b>Tailwind CSS</b> and modern responsive UI/UX design. He builds with <b>Vite</b> and deploys on <b>Vercel</b>.`},
-  {k:["backend","node","supabase","postgres","database","api","server"],a:`On the backend, Mokash builds with <b>Node.js</b> and <b>FastAPI</b>, with <b>Supabase</b> as his database platform — leveraging Auth, Storage and <b>PostgreSQL Row-Level Security (RLS)</b> to build secure multi-tenant backends.`},
-  {k:["machine learning","scikit","pandas","python","gemini","model","artificial intelligence"," ml"],a:`Mokash's AI/ML work focuses on applied, production-ready solutions:<br><br>• <b>Python</b>, <b>Pandas</b> and <b>scikit-learn</b> for regression models and feature engineering<br>• <b>PaddleOCR & Gemini API</b> for multimodal PDF parsing and data extraction<br>• DeepLearning.AI certified in <i>Supervised Machine Learning: Regression and Classification</i>.`},
+  {k:["best project","top project","flagship project","favorite project","recommend a project","standout project","main project"],a:`<b>Mokash's flagship projects highlight full-stack AI and desktop engineering:</b><br><br>1. <b>AI Resume Analyzer</b> — End-to-end Flask &amp; Groq LLM pipeline with strict Pydantic validation parsing PDF/DOCX resumes and scoring job fit.<br>• 🌐 <b>Live Demo:</b> <a href="https://ai-resume-analyzer-y4ns.onrender.com" target="_blank" style="color:#4cc2ff;font-weight:600">ai-resume-analyzer-y4ns.onrender.com</a><br><br>2. <b>AI-Powered Interactive Portfolio</b> — Windows 11 Desktop UI with grounded conversational AI and SSE streaming on Vercel.<br>• 🌐 <b>Live Demo:</b> <a href="https://mokash-ai.vercel.app/" target="_blank" style="color:#4cc2ff;font-weight:600">mokash-ai.vercel.app</a><br><br>3. <b>SnapStitch</b> — Zero-friction Windows screenshot combiner with Win32 global hotkeys, thread-safe buffers, and SHA-256 deduplication.<br>• 📦 <b>Windows Release:</b> <a href="https://github.com/mokashkumar1/SnapStitch/releases/latest" target="_blank" style="color:#4cc2ff;font-weight:600">Download .exe</a>`},
+  {k:["resume analyzer","resume-analyzer","ai resume","job description","candidate fit","match score","resume matching"],a:`<b>AI Resume Analyzer</b> is Mokash's practical AI document processing application:<br><br>• <b>What it does:</b> Accepts candidate resumes (PDF/DOCX) and job descriptions, extracts structured requirements, benchmarks fit, highlights skill gaps, and returns verified match scores.<br>• <b>Architecture:</b> Built with Flask, Groq API (<code>openai/gpt-oss-120b</code>), Pydantic v2 schemas, and memory-safe parsers (<code>pypdf</code>, <code>python-docx</code>).<br>• <b>Production:</b> Deployed on Render with Gunicorn, <code>uv</code> package manager, and automated temporary file cleanup.<br><br>• 🌐 <b>Live Demo:</b> <a href="https://ai-resume-analyzer-y4ns.onrender.com" target="_blank" style="color:#4cc2ff;font-weight:600">ai-resume-analyzer-y4ns.onrender.com</a><br>• 💻 <b>GitHub:</b> <a href="https://github.com/mokashkumar1/resume-analyzer" target="_blank" style="color:#4cc2ff">github.com/mokashkumar1/resume-analyzer</a>`},
+  {k:["ai portfolio","interactive portfolio","portfolio bot","conversational portfolio","grounding","anti-hallucination"],a:`<b>AI-Powered Interactive Portfolio</b> is this very portfolio experience — designed to be spoken to rather than just scrolled:<br><br>• <b>Architecture:</b> Vanilla JS Windows 11 Desktop environment connected to a FastAPI serverless backend on Vercel.<br>• <b>Engineering Highlights:</b> Features strict anti-hallucination prompt grounding, Pydantic schema caching for instant cold-starts, and real-time Server-Sent Events (SSE) streaming.<br><br>• 🌐 <b>Live Demo:</b> <a href="https://mokash-ai.vercel.app/" target="_blank" style="color:#4cc2ff;font-weight:600">mokash-ai.vercel.app</a><br>• 💻 <b>GitHub:</b> <a href="https://github.com/mokashkumar1/Ai-Portfolio" target="_blank" style="color:#4cc2ff">github.com/mokashkumar1/Ai-Portfolio</a>`},
+  {k:["snapstitch","screenshot","stitch","lab builder","snippets","word report","hotkey","pyqt6"],a:`<b>SnapStitch</b> is a lightweight Windows utility solving vertical screenshot bloat in university lab reports and engineering documentation:<br><br>• <b>Zero Context Switching:</b> Press <code>Win + Shift + S</code> to snip snippets, then hit <code>Ctrl + Shift + G</code> to stitch them horizontally side-by-side directly to the clipboard.<br>• <b>Engineering Highlights:</b> Clean Architecture in PyQt6 and Pillow, Win32 clipboard monitoring, thread-safe memory buffers, and SHA-256 pixel hashing preventing recursive clipboard loopbacks.<br><br>• 📦 <b>Windows Release:</b> <a href="https://github.com/mokashkumar1/SnapStitch/releases/latest" target="_blank" style="color:#4cc2ff;font-weight:600">SnapStitch Releases</a><br>• 💻 <b>GitHub:</b> <a href="https://github.com/mokashkumar1/SnapStitch" target="_blank" style="color:#4cc2ff">github.com/mokashkumar1/SnapStitch</a>`},
+  {k:["why hire","hire mokash","hire him","why should we hire","value"],a:`<b>Why Hire Mokash:</b><br><br>1. <b>End-to-End System Builder:</b> Ships complete applications with structured AI pipelines, desktop GUI architectures, and strict schema validation instead of stopping at basic API wrappers.<br>2. <b>Practical AI Leverage:</b> Builds production-ready LLM pipelines (Groq, Pydantic, document extraction, grounding) with zero-drift guarantees.<br>3. <b>Fast Learner & Strong Foundation:</b> Computer Systems Engineering student at MUET with Stanford/DeepLearning.AI and Google certifications.<br><br>Say <b>"open contact"</b> to reach him directly!`},
+  {k:["project","projects","portfolio","built","showcase","work sample"],a:`Mokash has three flagship deployed projects:<br><br>1. <b>AI Resume Analyzer</b> (Structured LLM Job Fit Assessment)<br>&nbsp;&nbsp;• 🌐 <a href="https://ai-resume-analyzer-y4ns.onrender.com" target="_blank" style="color:#4cc2ff;font-weight:600">Live Demo</a> &nbsp;|&nbsp; 💻 <a href="https://github.com/mokashkumar1/resume-analyzer" target="_blank" style="color:#4cc2ff">GitHub</a><br><br>2. <b>AI-Powered Interactive Portfolio</b> (Conversational LLM Knowledge Desktop)<br>&nbsp;&nbsp;• 🌐 <a href="https://mokash-ai.vercel.app/" target="_blank" style="color:#4cc2ff;font-weight:600">Live Demo</a> &nbsp;|&nbsp; 💻 <a href="https://github.com/mokashkumar1/Ai-Portfolio" target="_blank" style="color:#4cc2ff">GitHub</a><br><br>3. <b>SnapStitch</b> (Zero-Friction Code Screenshot Combiner for Windows)<br>&nbsp;&nbsp;• 📦 <a href="https://github.com/mokashkumar1/SnapStitch/releases/latest" target="_blank" style="color:#4cc2ff;font-weight:600">Windows Release</a> &nbsp;|&nbsp; 💻 <a href="https://github.com/mokashkumar1/SnapStitch" target="_blank" style="color:#4cc2ff">GitHub</a><br><br>Say <b>"open projects"</b> to explore them in File Explorer!`},
+  {k:["skill","skills","stack","tech stack","technologies","good at"],a:`Mokash's technical stack:<br><br>• <b>AI &amp; LLM:</b> Groq API, OpenAI API, Prompt Grounding, Structured Outputs, Pydantic v2, pypdf, python-docx<br>• <b>Backend &amp; Systems:</b> Python (FastAPI, Flask), Node.js, REST APIs, Gunicorn, PostgreSQL, Win32 API<br>• <b>Desktop &amp; GUI:</b> PyQt6, Pillow RGBA compositing, PyInstaller packaging, Clean Architecture<br>• <b>Frontend &amp; Tools:</b> JavaScript (ES6+), React, Tailwind CSS, Git/GitHub, uv, Vite, Vercel, Render<br><br>Say <b>"open skills"</b> for the interactive skills matrix.`},
+  {k:["frontend","react","javascript","tailwind","css","ui"],a:`On the frontend, Mokash builds responsive, high-performance interfaces using modern <b>JavaScript</b>, <b>React</b>, and <b>Tailwind CSS</b>, with a focus on component state management and clean UX design.`},
+  {k:["backend","fastapi","flask","python","node","postgres","database","api","server"],a:`On the backend, Mokash builds with <b>Python (FastAPI &amp; Flask)</b> and <b>Node.js</b>, emphasizing strict Pydantic validation schemas, clean REST API routing, and safe memory-buffered file pipelines.`},
+  {k:["machine learning","ai","nlp","llm","groq","pydantic","artificial intelligence"],a:`Mokash's AI work focuses on practical LLM engineering:<br><br>• <b>Structured Data Extraction:</b> Converting unstructured resumes and job descriptions into validated Pydantic models with zero hallucination.<br>• <b>Prompt Grounding &amp; SSE:</b> Grounding conversational agents in factual profile data with streaming token responses on Groq.<br>• Certified in <i>Supervised Machine Learning: Regression and Classification</i> (DeepLearning.AI / Stanford).`},
   {k:["certification","certifications","certificate","deeplearning","stanford","google"],a:`Mokash holds official professional certifications in:<br><br>1. <b>Supervised Machine Learning: Regression and Classification</b> — DeepLearning.AI &amp; Stanford University<br>2. <b>Google Data Analytics Professional Certificate</b> — Google<br><br>You can view his certifications inside <b>Resume.docx</b>.`},
   {k:["experience","freelance","internship","job","career","worked"],a:`Here is Mokash's experience timeline:<br><br>• <b>2025:</b> Head Director of Videography — Hult Prize MUET SZAB<br>• <b>2024 — 2025:</b> Video & Audio Editor — MUET FM 92.6<br>• <b>2026:</b> Conference Volunteer & Workshop Support — 1st Int. Conference on IICT<br>• <b>2024 — Present:</b> B.E. Computer Systems Engineering at MUET, Jamshoro<br><br>Opening the Experience timeline for you.`},
-  {k:["education","study","student","university","college","muet","degree","engineering","background"],a:`Mokash is pursuing a <b>Bachelor of Engineering in Computer Systems Engineering</b> at <b>Mehran University of Engineering &amp; Technology (MUET), Jamshoro</b> (2024 — Present). His coursework in systems, operating systems, and computer architecture directly strengthens his software engineering and AI projects.`},
+  {k:["education","study","student","university","college","muet","degree","engineering","background"],a:`Mokash is pursuing a <b>Bachelor of Engineering in Computer Systems Engineering</b> at <b>Mehran University of Engineering &amp; Technology (MUET), Jamshoro</b> (2024 — Present). Coursework in systems, operating systems, and computer architecture directly informs his desktop and backend projects.`},
   {k:["contact","email","reach","github","linkedin","instagram","social","hire","available"],a:`You can connect with Mokash directly:<br><br>• <b>Email:</b> ${DATA.email}<br>• <b>GitHub:</b> github.com/mokashkumar1<br>• <b>LinkedIn:</b> linkedin.com/in/mokashkumar<br>• <b>Instagram:</b> @mokshkumarr<br><br>He is <b>open to software engineering, AI/ML engineering, and full-stack internships</b>. Opening the Contact app for you.`},
   {k:["resume","cv","docx","doc"],a:`His resume covers education, experience, projects, skills, and certifications. I've opened the built-in <b>Resume.docx</b> viewer for you — you can view, zoom, and download the .docx file directly.`},
-  {k:["who","about","mokash","himself","intro","yourself?","him?"],a:`<b>Mokash Kumar</b> is a Computer Systems Engineering student at MUET, Jamshoro, and a <b>Web &amp; Applied AI Developer</b>. He builds full-stack applications with React, Supabase, and Node.js, and develops applied AI/ML pipelines with Python and scikit-learn. He focuses on shipping production-ready software rather than stopping at prototypes.`},
+  {k:["who","about","mokash","himself","intro","yourself?","him?"],a:`<b>Mokash Kumar</b> is a Computer Systems Engineering student at MUET, Jamshoro, and an <b>AI &amp; Full-Stack Software Developer</b>. He builds structured LLM pipelines, high-performance desktop utilities, and web applications in Python and JavaScript.`},
   {k:["this site","this website","portfolio site","desktop","windows","how does this","made this","how was this"],a:`You're browsing a <b>Windows 11 desktop experience built by Mokash</b> using vanilla HTML, CSS and JavaScript — featuring a window manager, drag-and-drop, snap layouts, taskbar, Start menu, terminal, and this AI Assistant.<br><br>Try right-clicking the desktop, dragging windows to the screen edge, or typing <b>neofetch</b> in the Terminal!`},
-  {k:["what can you","help","options","questions","capabilities","commands"],a:`I can answer questions about Mokash's <b>skills</b>, <b>projects</b> (SmartCR, MUET Results Portal, Rickshaw Fare Predictor), <b>experience</b>, <b>education</b>, <b>resume</b> and <b>contact info</b> — and I can open apps: try <b>"open projects"</b>, <b>"open terminal"</b>, or <b>"show resume"</b>.`},
-  {k:["summary","overview","tldr","pitch","brief"],a:`Quick Pitch: <b>Mokash Kumar</b> is a Computer Systems Engineering student at MUET specializing in full-stack web development (React, Node, Supabase) and applied AI/ML (Python, scikit-learn). He has shipped 3 deployed applications and is open to software and AI/ML internships.`}
+  {k:["what can you","help","options","questions","capabilities","commands"],a:`I can answer questions about Mokash's <b>skills</b>, <b>projects</b> (AI Resume Analyzer, AI Portfolio, SnapStitch), <b>experience</b>, <b>education</b>, <b>resume</b> and <b>contact info</b> — and I can open apps: try <b>"open projects"</b>, <b>"open terminal"</b>, or <b>"show resume"</b>.`},
+  {k:["summary","overview","tldr","pitch","brief"],a:`Quick Pitch: <b>Mokash Kumar</b> is a Computer Systems Engineering student at MUET specializing in practical AI applications (LLMs, Pydantic, document processing), desktop utilities (PyQt6, Win32), and full-stack web development. He has shipped 3 deployed projects and is actively seeking engineering internships.`}
 ];
 function localAnswer(q){
   const s=q.toLowerCase().trim();
@@ -2026,7 +2040,7 @@ function localAnswer(q){
       if(new RegExp("\\b"+k.replace(/[.*+?^${}()|[\]\\]/g,"\\$&")+"\\b").test(s))sc+=1.4 } }
     if(sc>bs){bs=sc;best=e} }
   if(best&&bs>=1.8)return{a:best.a};
-  return{a:`I can tell you all about Mokash's <b>skills</b>, <b>projects</b> (SmartCR, MUET Results Portal, Rickshaw Fare Predictor), <b>experience</b>, <b>education</b>, <b>resume</b> and <b>contact info</b>. What would you like to know?`}}
+  return{a:`I can tell you all about Mokash's <b>skills</b>, <b>projects</b> (AI Resume Analyzer, AI Portfolio, SnapStitch), <b>experience</b>, <b>education</b>, <b>resume</b> and <b>contact info</b>. What would you like to know?`}}
 
 /* ================================================================
    desktop icons
@@ -2200,7 +2214,7 @@ function buildWidgets(){ const w=window._wx||{t:"—",lab:"Weather",icon:"cloud"
   $("#widgets").innerHTML=`
     <div class="wcard" style="cursor:default"><h4>Jamshoro · now</h4>
       <div style="display:flex;align-items:center;gap:14px">${ic(w.icon,34)}<div><div class="w-temp">${w.t}°C</div><div class="w-sub">${w.lab} · feels like a good day to ship</div></div></div></div>
-    <button class="wcard" id="wg-1"><h4>Featured project</h4><b style="font-size:14px">SmartCR</b><div class="w-sub">Multi-tenant attendance platform — Supabase RLS, Zustand, React. Click to explore in File Explorer.</div></button>
+    <button class="wcard" id="wg-1"><h4>Featured project</h4><b style="font-size:14px">AI Resume Analyzer</b><div class="w-sub">Structured LLM job fit assessment — Flask, Groq API, Pydantic v2. Click to explore in File Explorer.</div></button>
     <button class="wcard" id="wg-2"><h4>Ask the desktop</h4><div class="w-sub">AI Assistant knows everything about Mokash — skills, projects, experience. It runs 100% in your browser.</div></button>`;
   $("#wg-1").onclick=()=>{closeFly();WM.open("explorer")};
   $("#wg-2").onclick=()=>{closeFly();WM.open("copilot")}}
@@ -2217,9 +2231,9 @@ function buildStart(focusSearch){ const s=$("#start");
   const grid=s.querySelector("#s-grid"),list=s.querySelector("#s-list"),rec=s.querySelector("#s-rec");
   const START=["copilot","explorer","about","projects","skills","resume","experience","contact","terminal","vscode","notepad","settings"];
   function def(){ grid.innerHTML=START.map(id=>`<button class="s-tile" data-a="${id}">${ic(APPS[ALIAS[id]||id].i,30)}<span>${APPS[ALIAS[id]||id].t.split(" — ")[0]}</span></button>`).join("");
-    rec.innerHTML=`<a class="s-rec-i" href="https://mokashkumar.vercel.app" style="text-decoration:none;color:inherit"><svg class="ic" width="22" height="22"><use href="#i-home"/></svg><span><b>← Classic Portfolio Website</b><small>Standard view at mokashkumar.vercel.app</small></span></a>
+    rec.innerHTML=`<a class="s-rec-i" href="https://mokash-ai.vercel.app" style="text-decoration:none;color:inherit"><svg class="ic" width="22" height="22"><use href="#i-home"/></svg><span><b>← AI Interactive Portfolio</b><small>mokash-ai.vercel.app</small></span></a>
       <button class="s-rec-i" data-a="resume">${ic("doc",22)}<span><b>Resume.docx</b><small>Microsoft Word Document · in-app viewer &amp; download</small></span></button>
-      <button class="s-rec-i" data-a="explorer">${ic("folder",22)}<span><b>SmartCR — README</b><small>Open in File Explorer</small></span></button>`;
+      <button class="s-rec-i" data-a="explorer">${ic("folder",22)}<span><b>AI Resume Analyzer — README</b><small>Open in File Explorer</small></span></button>`;
     s.querySelector("#s-sec-r").hidden=false; wire()}
   function search(q){ s._q=q;
     const ql=q.toLowerCase().trim();

@@ -4,95 +4,111 @@
     "contact": {
       "email": "mokshkumar38@gmail.com",
       "location": "Hyderabad, Sindh, Pakistan",
-      "portfolio": null,
-      "github": null,
-      "linkedin": null,
-      "instagram": null
+      "portfolio": "https://mokash-ai.vercel.app",
+      "github": "https://github.com/mokashkumar1",
+      "linkedin": "https://www.linkedin.com/in/mokashkumar",
+      "instagram": "https://instagram.com/mokshkumarr"
     },
-    "summary": "Computer Systems Engineering student building practical web applications with React, JavaScript, Supabase, and PostgreSQL while developing applied AI/ML skills. Developed deployed projects for attendance management, academic-result lookup, and fare prediction, with a focus on testable business logic and maintainable documentation. Working toward a career in AI engineering and seeking software engineering or AI/ML internships.",
+    "summary": "Computer Systems Engineering student building practical web applications, structured AI/LLM pipelines, and desktop systems in Python and JavaScript. Developed deployed systems for structured resume evaluation, conversational portfolio interfaces, and Windows screenshot compositing with a focus on strict Pydantic schema validation, thread safety, and testable system architecture. Seeking software engineering and AI/ML internships.",
     "skills": {
       "frontend": [
+        "JavaScript (ES6+)",
         "React",
-        "Next.js",
-        "JavaScript",
-        "TypeScript",
-        "HTML",
-        "CSS",
-        "Tailwind CSS"
+        "Tailwind CSS",
+        "HTML5",
+        "CSS3",
+        "Zustand"
       ],
       "backend_databases": [
+        "Python (FastAPI, Flask)",
         "Node.js",
-        "Supabase",
-        "PostgreSQL",
         "REST APIs",
-        "SQL",
-        "CSV pipelines"
+        "Gunicorn",
+        "PostgreSQL",
+        "Supabase",
+        "Win32 API"
       ],
       "ai_ml": [
-        "Python",
-        "Pandas",
+        "Groq API",
+        "LLMs (openai/gpt-oss-120b)",
+        "Pydantic v2",
+        "Document Parsing (pypdf, python-docx)",
+        "Prompt Grounding",
         "scikit-learn",
-        "regression",
-        "C++",
-        "Java"
+        "Pandas"
       ],
       "languages_tools": [
-        "C++",
-        "Java",
         "Python",
-        "SQL"
+        "JavaScript",
+        "PyQt6",
+        "Pillow",
+        "Git",
+        "GitHub",
+        "uv",
+        "Vercel",
+        "Render",
+        "PyInstaller"
       ]
     },
     "projects": [
       {
-        "name": "SmartCR",
-        "role": null,
-        "live_url": null,
-        "github_url": null,
-        "stack": [
-          "React",
-          "JavaScript",
-          "Zustand",
-          "Supabase",
-          "PostgreSQL",
-          "Vite"
-        ],
-        "problem": "Attendance management with student imports, absence-first session recording, subject history, low-attendance calculation, and multi-format exports.",
-        "what_i_built": "Built an attendance workflow with student imports, absence-first session recording, subject history, low-attendance calculation, and multi-format exports.",
-        "engineering_decisions": "Implemented Supabase row-level ownership policies and focused tests for attendance calculations, threshold behavior, parsing, and duplicate handling.",
-        "status": null
-      },
-      {
-        "name": "MUET Results Portal",
-        "role": null,
-        "live_url": null,
-        "github_url": null,
-        "stack": [
-          "JavaScript",
-          "Node.js",
-          "Vercel Functions",
-          "CSV",
-          "Zod"
-        ],
-        "problem": "GPA lookup, semester history, dense batch ranking, static page generation, and an authenticated coordinator workflow.",
-        "what_i_built": "Built GPA lookup, semester history, dense batch ranking, static page generation, and an authenticated coordinator workflow using synthetic public demo data.",
-        "engineering_decisions": "Separated ranking and CSV compilation into testable modules with checks for grade boundaries, invalid GPA values, duplicates, validation, and authentication helpers.",
-        "status": null
-      },
-      {
-        "name": "Rickshaw Fare Predictor",
-        "role": null,
-        "live_url": null,
-        "github_url": null,
+        "name": "AI Resume Analyzer",
+        "role": "Creator & Lead Developer",
+        "live_url": "https://ai-resume-analyzer-y4ns.onrender.com",
+        "github_url": "https://github.com/mokashkumar1/resume-analyzer",
         "stack": [
           "Python",
-          "Pandas",
-          "scikit-learn"
+          "Flask",
+          "Groq API",
+          "Pydantic v2",
+          "pypdf",
+          "python-docx",
+          "Gunicorn",
+          "uv",
+          "Render"
         ],
-        "problem": "Predict transport fare based on historical data.",
-        "what_i_built": "Prepared a transport-fare dataset, trained a regression model, and connected the prediction flow to a deployed web interface.",
-        "engineering_decisions": null,
-        "status": null
+        "problem": "Job seekers and students manually compare resumes against dense job descriptions, frequently missing critical requirements and fit nuances.",
+        "what_i_built": "An automated AI document pipeline extracting structured skills, experience checks, match percentages, and actionable verdicts from uploaded PDF/DOCX resumes.",
+        "engineering_decisions": "Designed Pydantic v2 schemas to eliminate LLM schema drift, processed uploads in isolated temporary memory buffers with guaranteed cleanup post-request, and deployed via uv and Gunicorn on Render.",
+        "status": "Deployed"
+      },
+      {
+        "name": "AI-Powered Interactive Portfolio",
+        "role": "Creator & Full-Stack Developer",
+        "live_url": "https://mokash-ai.vercel.app/",
+        "github_url": "https://github.com/mokashkumar1/Ai-Portfolio",
+        "stack": [
+          "Python",
+          "FastAPI",
+          "Groq LLMs",
+          "Pydantic",
+          "Vanilla JS",
+          "SSE Streaming",
+          "Vercel"
+        ],
+        "problem": "Static portfolios require recruiters to manually scroll, search, and parse information across disjointed pages.",
+        "what_i_built": "A Windows 11 desktop web portfolio powered by a conversational knowledge agent allowing natural-language queries about background, skills, and projects.",
+        "engineering_decisions": "Enforced strict anti-hallucination grounding prompts tied to structured profile models, implemented real-time Server-Sent Events (SSE) token streaming, and pre-cached metadata for instant Vercel Serverless cold-starts.",
+        "status": "Deployed"
+      },
+      {
+        "name": "SnapStitch (Lab Builder)",
+        "role": "Creator & Desktop Systems Developer",
+        "live_url": "https://github.com/mokashkumar1/SnapStitch/releases/latest",
+        "github_url": "https://github.com/mokashkumar1/SnapStitch",
+        "stack": [
+          "Python",
+          "PyQt6",
+          "Pillow",
+          "Win32 API",
+          "PyInstaller",
+          "Clean Architecture",
+          "unittest"
+        ],
+        "problem": "Long vertically stacked code screenshots bloat academic lab reports and engineering documentation into multi-page wasted space.",
+        "what_i_built": "A lightweight Windows background utility that intercepts screenshots (Win+Shift+S) and automatically stitches them horizontally into a single high-DPI image directly on the clipboard (Ctrl+Shift+G).",
+        "engineering_decisions": "Built on decoupled Clean Architecture in PyQt6 and Pillow RGBA compositing with Win32 clipboard monitoring, thread-safe buffers, and SHA-256 pixel deduplication to prevent recursive clipboard feedback loops.",
+        "status": "Released (.exe)"
       }
     ],
     "experience": [
@@ -124,163 +140,173 @@
         "institution": "Mehran University of Engineering and Technology (MUET)",
         "start_date": "August 2024",
         "end_date": "Present",
-        "status": null,
-        "coursework": null
+        "status": "In Progress (2024 — Present)",
+        "coursework": [
+          "Operating Systems",
+          "Computer Architecture",
+          "Data Structures & Algorithms",
+          "Database Systems",
+          "Applied Machine Learning"
+        ]
       }
     ],
     "certifications": [
       "Supervised Machine Learning: Regression and Classification | DeepLearning.AI, Stanford University",
       "Google Data Analytics Professional Certificate | Google"
     ],
-    "recognition": null
+    "recognition": []
   },
   "profile": {
     "name": "Mokash Kumar",
-    "headline": "Computer Systems Engineering Student | Web & Applied AI Developer",
+    "headline": "Computer Systems Engineering Student | AI & Full-Stack Developer",
     "contact": {
       "email": "mokshkumar38@gmail.com",
       "location": "Hyderabad, Sindh, Pakistan",
-      "portfolio": "https://mokashkumar.vercel.app",
+      "portfolio": "https://mokash-ai.vercel.app",
       "github": "https://github.com/mokashkumar1",
       "linkedin": "https://linkedin.com/in/mokashkumar",
       "instagram": "https://instagram.com/mokshkumarr"
     },
-    "summary": "Computer Systems Engineering student at Mehran University of Engineering & Technology (MUET), Jamshoro, focused on full-stack web development and applied AI. I build and deploy complete, production-ready products \u2014 secure multi-tenant databases with Row-Level Security, AI-assisted data pipelines, and clean, responsive interfaces \u2014 instead of stopping at prototypes. Currently strengthening machine learning fundamentals with the long-term goal of becoming an AI Engineer.",
+    "summary": "Computer Systems Engineering student at Mehran University of Engineering & Technology (MUET), Jamshoro, focused on structured AI applications, high-performance desktop utilities, and full-stack software development. I build and deploy complete, production-ready systems — strict Pydantic validation pipelines, grounded conversational agents, and Win32 desktop tools — emphasizing reliability and clean architecture.",
     "skills": {
       "frontend": [
-        "React",
         "JavaScript (ES6+)",
+        "React",
+        "Tailwind CSS",
         "HTML5",
         "CSS3",
-        "Tailwind CSS",
         "Zustand",
         "Responsive UI/UX"
       ],
       "backend_databases": [
+        "Python (FastAPI, Flask)",
         "Node.js",
-        "Vercel Serverless Functions",
         "REST APIs",
-        "Supabase",
+        "Gunicorn",
         "PostgreSQL",
-        "Row-Level Security (RLS)",
-        "SQL",
-        "Zod",
-        "CSV data pipelines"
+        "Supabase",
+        "Win32 API"
       ],
       "ai_ml": [
-        "Python",
-        "Pandas",
+        "Groq API",
+        "LLMs (openai/gpt-oss-120b)",
+        "Pydantic v2",
+        "Document Parsing (pypdf, python-docx)",
+        "Prompt Grounding",
         "scikit-learn",
-        "Regression Modeling",
-        "Gemini API (multimodal document parsing)",
-        "Data Preprocessing"
+        "Pandas"
       ],
       "languages_tools": [
-        "C++",
-        "Java",
+        "Python",
+        "JavaScript",
+        "PyQt6",
+        "Pillow",
         "Git",
         "GitHub",
-        "GitHub Actions (CI/CD)",
+        "uv",
         "Vercel",
-        "Postman",
-        "Linux basics"
+        "Render",
+        "PyInstaller"
       ]
     },
     "currently_learning": [
-      "Next.js (App Router)",
-      "machine learning fundamentals"
+      "Advanced LLM agent architectures",
+      "System-level optimization & concurrency"
     ],
     "projects": [
       {
-        "name": "SmartCR \u2014 Automated Attendance Platform",
-        "role": "Designer, Developer & Maintainer",
-        "live_url": "https://smartcr.vercel.app",
-        "github_url": "https://github.com/mokashkumar1/SmartCR",
-        "stack": [
-          "React",
-          "JavaScript (ES6+)",
-          "Zustand",
-          "Supabase",
-          "PostgreSQL",
-          "Vite",
-          "Tailwind CSS"
-        ],
-        "problem": "Attendance at MUET is tracked on paper by class representatives. Computing every student's percentage by hand and catching who has dropped below the mandatory 75% threshold is slow, repetitive, and error\u2011prone.",
-        "what_i_built": "Absence\u2011first recording, flexible roster import (CSV or raw\u2011text), live threshold tracking with instant flagging, subject history with multi\u2011format export, and a multi\u2011tenant Supabase PostgreSQL architecture protected by strict Row\u2011Level Security policies.",
-        "engineering_decisions": [
-          "Multi\u2011tenant by design with isolated workspaces enforced via Row\u2011Level Security policies.",
-          "Security hardening through session\u2011student relational validation and secured function search paths.",
-          "Predictable state management using Zustand for a lightweight reactive global store."
-        ],
-        "status": "Deployed and in active use by students."
-      },
-      {
-        "name": "MUET Results Portal \u2014 Open\u2011Source Academic Ranking Engine",
-        "role": "Creator & Maintainer (independent, open\u2011source)",
-        "live_url": "https://muetresults.vercel.app",
-        "github_url": "https://github.com/mokashkumar1/muet-results-portal-opensource",
-        "stack": [
-          "JavaScript",
-          "Node.js",
-          "Vercel Serverless Functions",
-          "Gemini API",
-          "Zod",
-          "Git\u2011backed CSV"
-        ],
-        "problem": "University results are published as static PDFs and scanned images \u2014 unsearchable and unrankable. Students cannot instantly find their GPA, semester history, or batch position without manually digging through documents.",
-        "what_i_built": "Instant GPA lookup, semester history, dense batch ranking with deterministic tie\u2011breaking, an open\u2011source platform aggregating exam gazettes, and an authenticated coordinator workspace protected by httpOnly JWT sessions.",
-        "engineering_decisions": [
-          "Zero\u2011runtime\u2011database architecture: results compiled at build time into a Git\u2011backed CSV layer, served statically.",
-          "AI\u2011assisted ingestion using Gemini API to parse scanned tables, with Zod validation for data integrity.",
-          "Serverless backend on Vercel with CI/CD via GitHub Actions."
-        ],
-        "status": "Deployed"
-      },
-      {
-        "name": "Rickshaw Fare Predictor \u2014 Applied ML Web App",
-        "role": "Developer",
-        "live_url": "https://rickshaw-fare-predictor.vercel.app",
-        "github_url": null,
+        "name": "AI Resume Analyzer",
+        "role": "Creator & Lead Developer",
+        "live_url": "https://ai-resume-analyzer-y4ns.onrender.com",
+        "github_url": "https://github.com/mokashkumar1/resume-analyzer",
         "stack": [
           "Python",
-          "Pandas",
-          "scikit-learn",
-          "Web API"
+          "Flask",
+          "Groq API",
+          "Pydantic v2",
+          "pypdf",
+          "python-docx",
+          "Gunicorn",
+          "uv",
+          "Render"
         ],
-        "problem": "Local rickshaw routes have no meters, so fares are quoted arbitrarily and riders often overpay.",
-        "what_i_built": "A linear regression model trained on empirical route data, with full data cleaning, outlier filtering, feature engineering, and a lightweight interactive web interface deployed on Vercel.",
-        "engineering_decisions": null,
+        "problem": "Job seekers and students manually compare resumes against dense job descriptions, frequently missing critical requirements and fit nuances.",
+        "what_i_built": "An automated AI document pipeline extracting structured skills, experience checks, match percentages, and actionable verdicts from uploaded PDF/DOCX resumes.",
+        "engineering_decisions": [
+          "Strict Pydantic v2 schema validation eliminating LLM hallucination and schema drift.",
+          "Memory-safe document parsing (pypdf, python-docx) in temporary directories with guaranteed post-request deletion.",
+          "Deployed on Render with Gunicorn, uv package manager, and a dedicated /health monitoring endpoint."
+        ],
         "status": "Deployed"
+      },
+      {
+        "name": "AI-Powered Interactive Portfolio",
+        "role": "Creator & Full-Stack Developer",
+        "live_url": "https://mokash-ai.vercel.app/",
+        "github_url": "https://github.com/mokashkumar1/Ai-Portfolio",
+        "stack": [
+          "Python",
+          "FastAPI",
+          "Groq LLMs",
+          "Pydantic",
+          "Vanilla JS",
+          "SSE Streaming",
+          "Vercel"
+        ],
+        "problem": "Static portfolios require recruiters to manually scroll, search, and parse information across disjointed pages.",
+        "what_i_built": "A Windows 11 desktop web portfolio powered by a conversational knowledge agent allowing natural-language queries about background, skills, and projects.",
+        "engineering_decisions": [
+          "Strict anti-hallucination prompt grounding keeping answers bounded to verified candidate profile data.",
+          "Low-latency token streaming with Server-Sent Events (SSE) and Groq LLM inference.",
+          "Serverless deployment on Vercel with structured Pydantic schema caching for instant cold-starts."
+        ],
+        "status": "Deployed"
+      },
+      {
+        "name": "SnapStitch (Lab Builder)",
+        "role": "Creator & Desktop Systems Developer",
+        "live_url": "https://github.com/mokashkumar1/SnapStitch/releases/latest",
+        "github_url": "https://github.com/mokashkumar1/SnapStitch",
+        "stack": [
+          "Python",
+          "PyQt6",
+          "Pillow",
+          "Win32 API",
+          "PyInstaller",
+          "Clean Architecture",
+          "unittest"
+        ],
+        "problem": "Long vertically stacked code screenshots bloat academic lab reports and engineering documentation into multi-page wasted space.",
+        "what_i_built": "A lightweight Windows background utility that intercepts screenshots (Win+Shift+S) and automatically stitches them horizontally into a single high-DPI image directly on the clipboard (Ctrl+Shift+G).",
+        "engineering_decisions": [
+          "Modular Clean Architecture in PyQt6 separating Win32 OS listeners, Pillow 32-bit RGBA image compositing, and reactive Qt UI.",
+          "Thread-safe session buffer with SHA-256 pixel deduplication preventing recursive clipboard feedback loops.",
+          "Packaged as standalone Windows executable (.exe) with automated unittest suite."
+        ],
+        "status": "Released (.exe)"
       }
     ],
     "experience": [
-      {
-        "title": "Technical Conference Volunteer \u2014 IICT '26, MUET Jamshoro",
-        "organization": "IICT '26, MUET Jamshoro",
-        "start_date": "Jan 2026",
-        "end_date": null,
-        "description": "Coordinated speaker sessions, workshops, and logistics at an international conference; supported the hands\u2011on workshop \"A CI/CD Pipeline from Code to Cloud in 2 Hours\" for delegates and students."
-      },
       {
         "title": "Head Director of Videography \u2014 Hult Prize MUET SZAB",
         "organization": "Hult Prize MUET SZAB",
         "start_date": "Jan 2025",
         "end_date": "Mar 2025",
-        "description": "Directed full\u2011cycle multimedia production, managing on\u2011ground recording logistics and synchronized post\u2011production across student teams."
-      },
-      {
-        "title": "Volunteer \u2014 PEFAA Soft Skills Program, Professional Education Foundation",
-        "organization": "PEFAA Soft Skills Program, Professional Education Foundation",
-        "start_date": "Mar 2025",
-        "end_date": null,
-        "description": "Supported event management, participant registration, and workshops on interview skills and professional development."
+        "description": "Directed full-cycle multimedia production, managing recording logistics and synchronized post-production across student teams."
       },
       {
         "title": "Video & Audio Editor \u2014 MUET FM 92.6",
         "organization": "MUET FM 92.6",
         "start_date": "Aug 2024",
         "end_date": "Jan 2025",
-        "description": "Edited broadcast\u2011standard audio recordings and promotional reels for university radio and social media campaigns."
+        "description": "Edited broadcast-standard audio recordings and promotional reels for university radio and social media campaigns."
+      },
+      {
+        "title": "Technical Conference Volunteer \u2014 IICT '26, MUET Jamshoro",
+        "organization": "IICT '26, MUET Jamshoro",
+        "start_date": "Jan 2026",
+        "end_date": null,
+        "description": "Coordinated speaker sessions, workshops, and logistics; supported the hands-on workshop 'A CI/CD Pipeline from Code to Cloud in 2 Hours' for delegates and students."
       }
     ],
     "education": [
@@ -291,9 +317,9 @@
         "end_date": "Present",
         "status": "Expected 2028",
         "coursework": [
-          "Data Structures & Algorithms",
-          "Object\u2011Oriented Programming",
           "Operating Systems",
+          "Computer Architecture",
+          "Data Structures & Algorithms",
           "Database Systems",
           "Applied Machine Learning"
         ]
@@ -310,9 +336,32 @@
       }
     ],
     "recognition": [],
-    "career_preferences": [],
-    "thirty_second_pitch": null,
-    "faq": [],
-    "links": null
+    "career_preferences": [
+      "AI / Machine Learning Engineering",
+      "Full-Stack Software Engineering",
+      "Desktop & Systems Engineering"
+    ],
+    "thirty_second_pitch": "I am a Computer Systems Engineering student at MUET who builds and ships complete applications in Python and JavaScript — including AI document processing pipelines, grounded conversational interfaces, and Windows desktop utilities with strict schema validation and clean architecture.",
+    "faq": [
+      {
+        "question": "What is AI Resume Analyzer?",
+        "answer": "An AI-powered web application built with Flask and Groq that extracts and evaluates candidate resumes against job descriptions using strict Pydantic validation."
+      },
+      {
+        "question": "What is SnapStitch?",
+        "answer": "A lightweight Windows desktop utility built in PyQt6 and Pillow that intercepts code screenshots and stitches them horizontally side-by-side onto the clipboard."
+      },
+      {
+        "question": "What is this AI Portfolio?",
+        "answer": "A Windows 11 desktop web portfolio and conversational AI knowledge interface backed by FastAPI, Groq LLMs, and real-time SSE streaming."
+      }
+    ],
+    "links": {
+      "portfolio": "https://mokash-ai.vercel.app",
+      "github": "https://github.com/mokashkumar1",
+      "linkedin": "https://linkedin.com/in/mokashkumar",
+      "instagram": "https://instagram.com/mokshkumarr",
+      "email": "mokshkumar38@gmail.com"
+    }
   }
 }

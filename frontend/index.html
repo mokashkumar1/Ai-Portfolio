@@ -804,11 +804,12 @@ const DATA={
       stack:["Python","PyQt6","Pillow","Win32 API","PyInstaller","Clean Architecture","unittest"]
     }
   ],
+  /* keep in step with the assistant's data in api/parsed_cache.json */
   skills:[
-    {cat:"Frontend",items:[["React",90],["Next.js",84],["JavaScript (ES2023)",92],["TypeScript",80],["Zustand",85],["Tailwind CSS",88],["HTML5 / CSS3",94]]},
-    {cat:"Backend & Databases",items:[["Node.js",85],["Express / FastAPI",82],["Supabase (Auth · RLS · Storage)",88],["PostgreSQL",80],["REST API design",86],["CSV / Data pipelines",88]]},
-    {cat:"AI / Machine Learning",items:[["Python",88],["scikit-learn",82],["Pandas",85],["PaddleOCR / OCR pipelines",84],["Gemini & Groq LLMs",85],["Regression & Feature Engineering",82]]},
-    {cat:"Testing & Tools",items:[["Git & GitHub",90],["Vite",88],["Vercel",86],["Zod",82],["Vitest / Node Test Runner",78]]}
+    {cat:"Frontend",items:["JavaScript (ES6+)","React","Tailwind CSS","HTML5","CSS3","Zustand","Responsive UI/UX"]},
+    {cat:"Backend & Databases",items:["Python (FastAPI, Flask)","Node.js","REST APIs","Gunicorn","PostgreSQL","Supabase","Win32 API"]},
+    {cat:"AI / Machine Learning",items:["Groq API","LLMs (openai/gpt-oss-120b)","Pydantic v2","Document Parsing (pypdf, python-docx)","Prompt Grounding","scikit-learn","Pandas"]},
+    {cat:"Languages & Tools",items:["Python","JavaScript","PyQt6","Pillow","Git","GitHub","uv","Vercel","Render","PyInstaller"]}
   ],
   certifications:[
     "Supervised Machine Learning: Regression and Classification — DeepLearning.AI, Stanford University",
@@ -1260,9 +1261,9 @@ assistant — is vanilla HTML, CSS and JavaScript. No heavy frameworks.</textare
 /* ---- Skills ---- */
 APPS.skills={t:"Skills",i:"chart",w:680,h:540,min:[460,380],render(body){
   body.innerHTML=`<div class="app-pad">
-    ${DATA.skills.map(c=>`<div class="sk-cat"><h3>${c.cat}</h3><div class="sk-chips">${c.items.map(([n])=>`<span>${n}</span>`).join("")}</div></div>`).join("")}
+    ${DATA.skills.map(c=>`<div class="sk-cat"><h3>${c.cat}</h3><div class="sk-chips">${c.items.map(n=>`<span>${n}</span>`).join("")}</div></div>`).join("")}
     <div class="sk-cat"><h3>Certifications</h3>${DATA.certifications.map(c=>`<div class="about-li">${ic("check",15)}<span>${c}</span></div>`).join("")}</div>
-    <div class="sk-note">Currently learning: Machine Learning fundamentals, Next.js App Router, and conversational AI assistants.</div></div>`}};
+    <div class="sk-note">Currently learning: advanced LLM agent architectures, and system-level optimization and concurrency.</div></div>`}};
 
 /* ---- Experience ---- */
 APPS.experience={t:"Experience",i:"brief",w:640,h:560,min:[420,380],render(body){
@@ -1425,7 +1426,7 @@ APPS.terminal={t:"Windows Terminal — PowerShell",i:"term",w:780,h:480,min:[420
   <span class="acc">date</span>, <span class="acc">whoami</span>, <span class="acc">echo</span>, <span class="acc">clear</span>, <span class="acc">exit</span>`)},
     about(){print(`Mokash Kumar — ${DATA.role.toLowerCase()} and Computer Systems Engineering student at MUET, Jamshoro. He builds full-stack products where AI is the core feature, not a bolt-on.`)},
     projects(){DATA.projects.forEach(p=>print(`<span class="acc">${p.name}</span> — ${p.tag}`));print(`<span class="dim2">tip: "open projects" opens File Explorer</span>`)},
-    skills(){DATA.skills.forEach(c=>print(`<span class="acc">${c.cat}:</span> ${c.items.map(i=>i[0]).join(", ")}`))},
+    skills(){DATA.skills.forEach(c=>print(`<span class="acc">${c.cat}:</span> ${c.items.join(", ")}`))},
     experience(){DATA.experience.forEach(x=>print(`<span class="acc">${x.when}</span> — <b>${x.title}</b>, ${x.org}`))},
     contact(){print(`Email: <span class="acc">${DATA.email}</span><br>GitHub: <span class="acc">${DATA.github.url}</span><br>LinkedIn: <span class="acc">${DATA.linkedin.url}</span><br><span class="dim2">tip: "open contact" opens the mail app</span>`)},
     resume(){print(`<span class="ok">Opening resume viewer…</span>`);WM.open("resume")},
@@ -1719,7 +1720,7 @@ const KB=[
   {k:["snapstitch","screenshot","stitch","lab builder","snippets","word report","hotkey","pyqt6"],a:`<b>SnapStitch</b> is a lightweight Windows utility solving vertical screenshot bloat in university lab reports and engineering documentation:<br><br>• <b>Zero Context Switching:</b> Press <code>Win + Shift + S</code> to snip snippets, then hit <code>Ctrl + Shift + G</code> to stitch them horizontally side-by-side directly to the clipboard.<br>• <b>Engineering Highlights:</b> Clean Architecture in PyQt6 and Pillow, Win32 clipboard monitoring, thread-safe memory buffers, and SHA-256 pixel hashing preventing recursive clipboard loopbacks.<br><br>• 📦 <b>Windows Release:</b> <a href="https://github.com/mokashkumar1/SnapStitch/releases/latest" target="_blank" style="color:var(--accent-txt);font-weight:600">SnapStitch Releases</a><br>• 💻 <b>GitHub:</b> <a href="https://github.com/mokashkumar1/SnapStitch" target="_blank" style="color:var(--accent-txt)">github.com/mokashkumar1/SnapStitch</a>`},
   {k:["why hire","hire mokash","hire him","why should we hire","value"],a:`<b>Why Hire Mokash:</b><br><br>1. <b>End-to-End System Builder:</b> Ships complete applications with structured AI pipelines, desktop GUI architectures, and strict schema validation instead of stopping at basic API wrappers.<br>2. <b>Practical AI Leverage:</b> Builds production-ready LLM pipelines (Groq, Pydantic, document extraction, grounding) with zero-drift guarantees.<br>3. <b>Fast Learner & Strong Foundation:</b> Computer Systems Engineering student at MUET with Stanford/DeepLearning.AI and Google certifications.<br><br>Say <b>"open contact"</b> to reach him directly!`},
   {k:["project","projects","portfolio","built","showcase","work sample"],a:`Mokash has three flagship deployed projects:<br><br>1. <b>AI Resume Analyzer</b> (Structured LLM Job Fit Assessment)<br>&nbsp;&nbsp;• 🌐 <a href="https://ai-resume-analyzer-y4ns.onrender.com" target="_blank" style="color:var(--accent-txt);font-weight:600">Live Demo</a> &nbsp;|&nbsp; 💻 <a href="https://github.com/mokashkumar1/resume-analyzer" target="_blank" style="color:var(--accent-txt)">GitHub</a><br><br>2. <b>AI-Powered Interactive Portfolio</b> (Conversational LLM Knowledge Desktop)<br>&nbsp;&nbsp;• 🌐 <a href="https://mokash-ai.vercel.app/" target="_blank" style="color:var(--accent-txt);font-weight:600">Live Demo</a> &nbsp;|&nbsp; 💻 <a href="https://github.com/mokashkumar1/Ai-Portfolio" target="_blank" style="color:var(--accent-txt)">GitHub</a><br><br>3. <b>SnapStitch</b> (Zero-Friction Code Screenshot Combiner for Windows)<br>&nbsp;&nbsp;• 📦 <a href="https://github.com/mokashkumar1/SnapStitch/releases/latest" target="_blank" style="color:var(--accent-txt);font-weight:600">Windows Release</a> &nbsp;|&nbsp; 💻 <a href="https://github.com/mokashkumar1/SnapStitch" target="_blank" style="color:var(--accent-txt)">GitHub</a><br><br>Say <b>"open projects"</b> to explore them in File Explorer!`},
-  {k:["skill","skills","stack","tech stack","technologies","good at"],a:`Mokash's technical stack:<br><br>• <b>AI &amp; LLM:</b> Groq API, OpenAI API, Prompt Grounding, Structured Outputs, Pydantic v2, pypdf, python-docx<br>• <b>Backend &amp; Systems:</b> Python (FastAPI, Flask), Node.js, REST APIs, Gunicorn, PostgreSQL, Win32 API<br>• <b>Desktop &amp; GUI:</b> PyQt6, Pillow RGBA compositing, PyInstaller packaging, Clean Architecture<br>• <b>Frontend &amp; Tools:</b> JavaScript (ES6+), React, Tailwind CSS, Git/GitHub, uv, Vite, Vercel, Render<br><br>Say <b>"open skills"</b> for the interactive skills matrix.`},
+  {k:["skill","skills","stack","tech stack","technologies","good at"],a:`Mokash's technical stack:<br><br>• <b>AI &amp; LLM:</b> Groq API, Prompt Grounding, Structured Outputs, Pydantic v2, pypdf, python-docx<br>• <b>Backend &amp; Systems:</b> Python (FastAPI, Flask), Node.js, REST APIs, Gunicorn, PostgreSQL, Win32 API<br>• <b>Desktop &amp; GUI:</b> PyQt6, Pillow RGBA compositing, PyInstaller packaging, Clean Architecture<br>• <b>Frontend &amp; Tools:</b> JavaScript (ES6+), React, Tailwind CSS, Git/GitHub, uv, Vite, Vercel, Render<br><br>Say <b>"open skills"</b> for the interactive skills matrix.`},
   {k:["frontend","react","javascript","tailwind","css","ui"],a:`On the frontend, Mokash builds responsive, high-performance interfaces using modern <b>JavaScript</b>, <b>React</b>, and <b>Tailwind CSS</b>, with a focus on component state management and clean UX design.`},
   {k:["backend","fastapi","flask","python","node","postgres","database","api","server"],a:`On the backend, Mokash builds with <b>Python (FastAPI &amp; Flask)</b> and <b>Node.js</b>, emphasizing strict Pydantic validation schemas, clean REST API routing, and safe memory-buffered file pipelines.`},
   {k:["machine learning","ai","nlp","llm","groq","pydantic","artificial intelligence"],a:`Mokash's AI work focuses on practical LLM engineering:<br><br>• <b>Structured Data Extraction:</b> Converting unstructured resumes and job descriptions into validated Pydantic models with zero hallucination.<br>• <b>Prompt Grounding &amp; SSE:</b> Grounding conversational agents in factual profile data with streaming token responses on Groq.<br>• Certified in <i>Supervised Machine Learning: Regression and Classification</i> (DeepLearning.AI / Stanford).`},

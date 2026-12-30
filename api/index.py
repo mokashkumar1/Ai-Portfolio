@@ -549,6 +549,7 @@ def api_info():
 def health_check():
     return {"status": "ok", "message": "AI Portfolio backend is active and healthy"}
 
+@app.post("/api")  # Vercel rewrites deliver every API request as /api
 @app.post("/chat")
 @app.post("/api/chat")
 def chat(request: ChatRequest):

@@ -3,44 +3,46 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Mokash Kumar — AI Portfolio & Desktop OS</title>
-<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Crect x='2' y='2' width='9' height='9' rx='1.5' fill='%234cc2ff'/%3E%3Crect x='13' y='2' width='9' height='9' rx='1.5' fill='%234cc2ff'/%3E%3Crect x='2' y='13' width='9' height='9' rx='1.5' fill='%234cc2ff'/%3E%3Crect x='13' y='13' width='9' height='9' rx='1.5' fill='%234cc2ff'/%3E%3C/svg%3E">
+<title>Mokash Kumar — Software Development & Applied AI</title>
+<meta name="description" content="Portfolio of Mokash Kumar, Computer Systems Engineering student building web applications and applied AI tools. Explore projects, resume and an AI assistant in a desktop-style interface.">
+<meta name="theme-color" content="#0f1b21">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Crect width='24' height='24' rx='7' fill='%23ffb454'/%3E%3Cpath d='M6 17.5V7.5l6 6 6-6v10' fill='none' stroke='%231d1407' stroke-width='2.8' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Open+Sans:wght@300;400;500;600;700&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet">
 <style>
 /* ============================= TOKENS ============================= */
 :root{
-  --tb:48px;
-  --accent:#4cc2ff; --accent-txt:#4cc2ff;
-  --accent-fill:#0067c0; --accent-fill-h:#1e78cc;
-  --glass:rgba(32,32,32,.78); --glass-2:rgba(30,30,30,.86);
-  --win-bg:rgba(32,32,32,.86); --win-border:rgba(255,255,255,.08);
-  --text:#fff; --text-2:rgba(255,255,255,.62); --text-3:rgba(255,255,255,.38);
-  --hover:rgba(255,255,255,.06); --active:rgba(255,255,255,.1);
-  --card:rgba(255,255,255,.045); --card-2:rgba(255,255,255,.08);
-  --stroke:rgba(255,255,255,.08); --stroke-2:rgba(255,255,255,.14);
-  --shadow:0 28px 64px rgba(0,0,0,.55), 0 2px 10px rgba(0,0,0,.35);
-  --fly-blur:blur(40px) saturate(1.6);
-  --win-blur:blur(28px) saturate(1.4);
-  --r:8px;
-  --fld:#2b2b2b; --fld-stroke:rgba(255,255,255,.12);
+  --tb:64px;
+  --accent:#ffb454; --accent-txt:#ffb454;
+  --accent-fill:#ffb454; --accent-fill-h:#ffc67d; --on-accent:#1d1407;
+  --glass:rgba(15,27,33,.84); --glass-2:rgba(17,31,38,.95);
+  --win-bg:rgba(18,32,39,.965); --win-border:rgba(214,236,240,.12);
+  --text:#f3f7f7; --text-2:#a9bcc0; --text-3:#7e9398;
+  --hover:rgba(214,236,240,.07); --active:rgba(214,236,240,.13);
+  --card:rgba(214,236,240,.045); --card-2:rgba(214,236,240,.085);
+  --stroke:rgba(214,236,240,.1); --stroke-2:rgba(214,236,240,.17);
+  --shadow:0 24px 60px rgba(0,8,12,.5), 0 2px 8px rgba(0,8,12,.3);
+  --fly-blur:blur(28px) saturate(1.3);
+  --win-blur:blur(20px);
+  --r:12px;
+  --fld:#0f1c22; --fld-stroke:rgba(214,236,240,.16);
 }
 [data-theme=light]{
-  --accent-txt:#005fb8; --accent-fill:#005fb8; --accent-fill-h:#1a6fc0;
-  --glass:rgba(243,243,243,.82); --glass-2:rgba(249,249,249,.9);
-  --win-bg:rgba(249,249,249,.88); --win-border:rgba(0,0,0,.08);
-  --text:#1a1a1a; --text-2:rgba(0,0,0,.56); --text-3:rgba(0,0,0,.4);
-  --hover:rgba(0,0,0,.045); --active:rgba(0,0,0,.08);
-  --card:rgba(255,255,255,.7); --card-2:rgba(0,0,0,.05);
-  --stroke:rgba(0,0,0,.08); --stroke-2:rgba(0,0,0,.14);
-  --shadow:0 28px 64px rgba(0,0,0,.28), 0 2px 10px rgba(0,0,0,.14);
-  --fld:#fff; --fld-stroke:rgba(0,0,0,.14);
+  --accent:#b25c08; --accent-txt:#9a4d04; --accent-fill:#a85505; --accent-fill-h:#8f4804; --on-accent:#fff;
+  --glass:rgba(252,249,244,.88); --glass-2:rgba(253,251,247,.97);
+  --win-bg:rgba(253,251,247,.98); --win-border:rgba(30,52,58,.14);
+  --text:#17282d; --text-2:#4f646a; --text-3:#6d8086;
+  --hover:rgba(30,52,58,.055); --active:rgba(30,52,58,.1);
+  --card:rgba(30,52,58,.035); --card-2:rgba(30,52,58,.065);
+  --stroke:rgba(30,52,58,.11); --stroke-2:rgba(30,52,58,.19);
+  --shadow:0 24px 60px rgba(40,50,50,.24), 0 2px 8px rgba(40,50,50,.12);
+  --fld:#fff; --fld-stroke:rgba(30,52,58,.2);
 }
 *{margin:0;padding:0;box-sizing:border-box}
 html,body{height:100%;overflow:hidden}
 body{
-  font-family:"Segoe UI Variable Text","Segoe UI","Open Sans",-apple-system,sans-serif;
+  font-family:"Manrope",system-ui,-apple-system,sans-serif;
   font-size:14px;color:var(--text);background:#000;
   -webkit-font-smoothing:antialiased;user-select:none;
 }
@@ -51,7 +53,7 @@ button:focus-visible,input:focus-visible{outline:2px solid var(--accent-txt);out
 ::-webkit-scrollbar{width:10px;height:10px}
 ::-webkit-scrollbar-thumb{background:var(--text-3);border-radius:6px;border:3px solid transparent;background-clip:content-box}
 ::-webkit-scrollbar-track{background:transparent}
-::selection{background:rgba(76,194,255,.35)}
+::selection{background:rgba(255,180,84,.35)}
 .ic{display:inline-block;vertical-align:-3px;flex:none}
 
 /* ============================= DESKTOP LAYOUT ============================= */
@@ -60,379 +62,56 @@ button:focus-visible,input:focus-visible{outline:2px solid var(--accent-txt);out
 #wall svg{width:100%;height:100%;display:block}
 #dim{position:fixed;inset:0;background:#000;opacity:0;pointer-events:none;z-index:950;transition:opacity .3s}
 
-/* Left Minimal Navigation Rail */
-#nav-rail{
-  position:absolute;
-  left:18px;
-  top:22px;
-  bottom:calc(var(--tb) + 22px);
-  width:58px;
-  background:rgba(18,22,32,0.72);
-  backdrop-filter:blur(32px) saturate(1.5);
-  -webkit-backdrop-filter:blur(32px) saturate(1.5);
-  border:1px solid rgba(255,255,255,0.09);
-  border-radius:18px;
-  display:flex;
-  flex-direction:column;
-  align-items:center;
-  padding:14px 0;
-  z-index:10;
-  box-shadow:0 18px 40px rgba(0,0,0,0.4);
-}
-.rail-btn{
-  width:42px;
-  height:42px;
-  border-radius:12px;
-  display:grid;
-  place-items:center;
-  color:rgba(255,255,255,0.65);
-  position:relative;
-  margin-bottom:8px;
-  transition:all 0.18s cubic-bezier(.2,.8,.2,1);
-}
-.rail-btn:hover{
-  background:rgba(255,255,255,0.1);
-  color:#fff;
-  transform:scale(1.06);
-}
-.rail-btn.active{
-  background:rgba(76,194,255,0.18);
-  color:#4cc2ff;
-}
-.rail-btn::after{
-  content:attr(data-tip);
-  position:absolute;
-  left:54px;
-  background:rgba(18,22,30,0.92);
-  backdrop-filter:blur(16px);
-  border:1px solid rgba(255,255,255,0.12);
-  color:#fff;
-  font-size:11.5px;
-  font-weight:500;
-  white-space:nowrap;
-  padding:5px 10px;
-  border-radius:6px;
-  box-shadow:0 6px 18px rgba(0,0,0,0.4);
-  opacity:0;
-  pointer-events:none;
-  transform:translateX(-6px);
-  transition:opacity 0.15s ease, transform 0.15s ease;
-  z-index:100;
-}
-.rail-btn:hover::after{
-  opacity:1;
-  transform:translateX(0);
-}
-.rail-sep{
-  width:26px;
-  height:1px;
-  background:rgba(255,255,255,0.1);
-  margin:6px 0 12px;
-}
-.rail-bottom{
-  margin-top:auto;
-  display:flex;
-  flex-direction:column;
-  align-items:center;
-}
+/* Desktop icons */
+#icons{position:absolute;inset:0}
+.dicon{position:absolute;width:92px;padding:9px 4px 7px;border-radius:10px;border:1px solid transparent;display:flex;flex-direction:column;align-items:center;gap:7px;color:#fff;transition:background .12s}
+.dicon .lbl{font-size:12px;font-weight:600;line-height:1.25;text-align:center;text-shadow:0 1px 3px rgba(0,12,18,.85),0 0 8px rgba(0,12,18,.5)}
+.dicon:hover{background:rgba(255,255,255,.1)}
+.dicon.sel{background:rgba(255,180,84,.2);border-color:rgba(255,180,84,.55)}
+.dicon:focus-visible{outline:2px solid #ffb454;outline-offset:1px}
+[data-theme=light] .dicon{color:#17282d}
+[data-theme=light] .dicon .lbl{text-shadow:0 0 4px rgba(255,255,255,.95),0 0 10px rgba(255,255,255,.8)}
+[data-theme=light] .dicon:hover{background:rgba(255,255,255,.35)}
+#icons.blink{animation:icblink .28s}
+@keyframes icblink{40%{opacity:0}}
 
-/* Center Hero Presentation & Quick Stats */
-#hero-presentation{
-  position:absolute;
-  left:106px;
-  top:50%;
-  transform:translateY(-53%);
-  max-width:560px;
-  z-index:3;
-  pointer-events:none;
+/* Phone home screen */
+#phone{display:none}
+@media (max-width:779px){
+  :root{--tb:0px}
+  #icons,#taskbar,#marquee{display:none!important}
+  #phone{position:absolute;inset:0;display:flex;flex-direction:column;padding:max(10px,env(safe-area-inset-top)) 18px max(14px,env(safe-area-inset-bottom));color:#fff;overflow-y:auto}
+  .ph-bar{display:flex;justify-content:space-between;align-items:center;font-size:13px;font-weight:700;padding:4px 4px 16px}
+  .ph-bar span:last-child{display:flex;gap:8px}
+  .ph-card{background:rgba(15,27,33,.86);border:1px solid rgba(214,236,240,.14);border-radius:20px;padding:20px}
+  .ph-card h1{font-size:27px;font-weight:800;letter-spacing:-.03em;line-height:1.15}
+  .ph-card .ph-role{color:#ffb454;font-size:13.5px;font-weight:700;margin:3px 0 9px}
+  .ph-card p{font-size:14px;line-height:1.55;color:#c3d2d5}
+  .ph-act{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:16px}
+  .ph-act .btn{justify-content:center;min-height:44px}
+  .ph-act .btn.ghost{color:#fff;border-color:rgba(214,236,240,.22);background:rgba(214,236,240,.09)}
+  .ph-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:18px 4px;padding:24px 0}
+  .ph-app{display:flex;flex-direction:column;align-items:center;gap:7px;color:#fff;font-size:11.5px;font-weight:600;min-height:72px;text-shadow:0 1px 3px rgba(0,12,18,.85)}
+  .ph-app:active{transform:scale(.93)}
+  .ph-dock{margin-top:auto;display:grid;grid-template-columns:repeat(4,1fr);background:rgba(15,27,33,.8);border:1px solid rgba(214,236,240,.14);border-radius:24px;padding:12px 4px 10px}
+  .ph-dock .ph-app{min-height:0}
+  .window{left:0!important;top:0!important;width:100%!important;height:100%!important;border-radius:0!important;border:0!important}
+  .window.opening{animation:mobileIn .24s cubic-bezier(.2,.8,.2,1)}
+  .tbar{height:52px!important}
+  .caps .cap[data-a="min"],.caps .cap[data-a="max"],.rz{display:none!important}
+  .caps .cap.cls{width:56px}
 }
-#hero-presentation *{pointer-events:auto}
-.hero-sub{
-  font-size:16px;
-  font-weight:500;
-  color:rgba(255,255,255,0.72);
-  letter-spacing:0.02em;
-  margin-bottom:2px;
-}
-.hero-name{
-  font-size:56px;
-  font-weight:750;
-  color:#fff;
-  line-height:1.1;
-  letter-spacing:-0.03em;
-  margin-bottom:8px;
-  background:linear-gradient(135deg, #ffffff 40%, #7cd6ff 100%);
-  -webkit-background-clip:text;
-  -webkit-text-fill-color:transparent;
-  filter:drop-shadow(0 4px 20px rgba(0,103,192,0.3));
-}
-.hero-title{
-  font-size:21px;
-  font-weight:600;
-  color:rgba(255,255,255,0.92);
-  margin-bottom:12px;
-  letter-spacing:-0.01em;
-}
-.hero-desc{
-  font-size:14px;
-  line-height:1.65;
-  color:rgba(255,255,255,0.68);
-  margin-bottom:24px;
-  max-width:480px;
-}
-.hero-actions{
-  display:flex;
-  align-items:center;
-  gap:14px;
-  margin-bottom:34px;
-}
-.hero-btn{
-  display:inline-flex;
-  align-items:center;
-  gap:8px;
-  padding:11px 24px;
-  border-radius:22px;
-  font-size:13.5px;
-  font-weight:650;
-  cursor:pointer;
-  transition:all 0.2s cubic-bezier(.2,.8,.2,1);
-  text-decoration:none;
-}
-.hero-btn.primary{
-  background:#0067c0;
-  color:#fff;
-  border:1px solid rgba(76,194,255,0.4);
-  box-shadow:0 6px 20px rgba(0,103,192,0.4);
-}
-.hero-btn.primary:hover{
-  background:#0078d4;
-  border-color:#7cd6ff;
-  transform:translateY(-2px);
-  box-shadow:0 10px 28px rgba(0,103,192,0.55);
-}
-.hero-btn.secondary{
-  background:rgba(255,255,255,0.06);
-  backdrop-filter:blur(16px);
-  -webkit-backdrop-filter:blur(16px);
-  border:1px solid rgba(255,255,255,0.14);
-  color:rgba(255,255,255,0.9);
-}
-.hero-btn.secondary:hover{
-  background:rgba(255,255,255,0.12);
-  border-color:rgba(255,255,255,0.25);
-  color:#fff;
-  transform:translateY(-2px);
-}
+@keyframes mobileIn{from{transform:translateY(100%)}to{transform:translateY(0)}}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation-duration:.01ms!important;transition-duration:.01ms!important}}
 
-
-
-/* Floating Classic Portfolio Switcher Pill */
-#classic-mode-pill{
-  position:fixed;
-  top:16px;
-  right:20px;
-  z-index:900;
-  display:inline-flex;
-  align-items:center;
-  gap:8px;
-  padding:8px 16px;
-  background:rgba(18,24,38,0.8);
-  backdrop-filter:blur(24px) saturate(1.5);
-  -webkit-backdrop-filter:blur(24px) saturate(1.5);
-  border:1px solid rgba(255,255,255,0.16);
-  border-radius:24px;
-  color:#fff;
-  font-size:13px;
-  font-weight:600;
-  text-decoration:none;
-  box-shadow:0 8px 24px rgba(0,0,0,0.4);
-  transition:all 0.22s cubic-bezier(.2,.8,.2,1);
-}
-#classic-mode-pill:hover{
-  background:rgba(0,103,192,0.7);
-  border-color:rgba(76,194,255,0.7);
-  color:#fff;
-  transform:translateY(-2px) scale(1.03);
-  box-shadow:0 12px 30px rgba(0,103,192,0.5);
-}
-#classic-mode-pill .pill-arrow{
-  transition:transform 0.2s ease;
-  font-size:15px;
-  color:#4cc2ff;
-}
-#classic-mode-pill:hover .pill-arrow{
-  transform:translateX(-3px);
-  color:#fff;
-}
-
-.mob-classic-btn{
-  margin-top:14px;
-  padding:11px 14px;
-  background:rgba(255,255,255,0.06);
-  border:1px solid rgba(255,255,255,0.14);
-  border-radius:12px;
-  color:#fff;
-  font-size:12px;
-  font-weight:600;
-  text-align:center;
-  text-decoration:none;
-  display:flex;
-  align-items:center;
-  justify-content:center;
-  gap:8px;
-  transition:all 0.2s;
-}
-.mob-classic-btn:hover,.mob-classic-btn:active{
-  background:rgba(0,103,192,0.4);
-  border-color:rgba(76,194,255,0.5);
-}
-
-/* Hide/adjust hero on medium screens */
-@media (max-width: 1100px){
-  #hero-presentation{left:30px;max-width:460px}
-}
-
-.mob-apps-grid{display:none}
-
-/* Mobile OS Experience */
-@media (max-width: 768px){
-  #desktop{padding-bottom:54px}
-  #nav-rail{display:none!important}
-  
-  /* Mobile Launchpad & Hero Card */
-  #hero-presentation{
-    position:absolute;
-    inset:14px 14px auto 14px;
-    transform:none;
-    max-width:100%;
-    max-height:calc(100vh - 76px);
-    overflow-y:auto;
-    background:rgba(18,24,38,0.82);
-    backdrop-filter:blur(28px) saturate(1.5);
-    -webkit-backdrop-filter:blur(28px) saturate(1.5);
-    border:1px solid rgba(255,255,255,0.12);
-    border-radius:20px;
-    padding:22px 18px 20px;
-    box-shadow:0 20px 48px rgba(0,0,0,0.6);
-    z-index:10;
-    display:flex!important;
-    flex-direction:column;
-    pointer-events:auto!important;
-  }
-  .hero-sub{
-    font-size:12px;
-    color:#4cc2ff;
-    font-weight:700;
-    text-transform:uppercase;
-    letter-spacing:0.08em;
-    margin-bottom:2px;
-  }
-  .hero-name{
-    font-size:32px;
-    font-weight:800;
-    margin-bottom:4px;
-    line-height:1.1;
-    background:linear-gradient(135deg, #ffffff 40%, #7cd6ff 100%);
-    -webkit-background-clip:text;
-    -webkit-text-fill-color:transparent;
-  }
-  .hero-title{
-    font-size:14.5px;
-    font-weight:600;
-    color:rgba(255,255,255,0.92);
-    margin-bottom:8px;
-  }
-  .hero-desc{
-    font-size:12.5px;
-    line-height:1.55;
-    color:rgba(255,255,255,0.7);
-    margin-bottom:16px;
-  }
-  .hero-actions{
-    display:grid;
-    grid-template-columns:1fr 1fr;
-    gap:8px;
-    margin-bottom:18px;
-  }
-  .hero-btn{
-    padding:10px 12px;
-    font-size:12px;
-    border-radius:12px;
-    justify-content:center;
-    text-align:center;
-  }
-  
-  /* Quick App Grid on Mobile */
-  .mob-apps-grid{
-    display:grid!important;
-    grid-template-columns:repeat(4,1fr);
-    gap:8px;
-    padding-top:14px;
-    border-top:1px solid rgba(255,255,255,0.1);
-  }
-  .mob-app-tile{
-    display:flex;
-    flex-direction:column;
-    align-items:center;
-    gap:6px;
-    background:rgba(255,255,255,0.04);
-    border:1px solid rgba(255,255,255,0.08);
-    border-radius:12px;
-    padding:10px 4px 8px;
-    color:#fff;
-    font-size:11px;
-    font-weight:500;
-    cursor:pointer;
-    transition:all 0.18s ease;
-  }
-  .mob-app-tile:active{
-    transform:scale(0.94);
-    background:rgba(76,194,255,0.18);
-  }
-  .mob-app-tile.highlight{
-    background:linear-gradient(135deg,rgba(0,103,192,0.4),rgba(76,194,255,0.18));
-    border-color:rgba(76,194,255,0.35);
-  }
-  
-  .window{
-    left:0!important;
-    right:0!important;
-    top:0!important;
-    bottom:54px!important;
-    width:100%!important;
-    height:calc(100% - 54px)!important;
-    border-radius:0!important;
-    border:0!important;
-    z-index:100!important;
-  }
-  .window.opening{animation:mobileIn .25s cubic-bezier(.2,.8,.2,1)}
-  @keyframes mobileIn{from{transform:translateY(100%)}to{transform:translateY(0)}}
-  .tbar{height:44px;padding:0 10px;background:rgba(20,24,33,0.95);border-bottom:1px solid rgba(255,255,255,0.08)}
-  .caps .cap[data-a="min"],.caps .cap[data-a="max"]{display:none!important}
-  .caps .cap.cls{width:44px;font-size:15px}
-  
-  #taskbar{
-    height:54px;
-    display:flex;
-    justify-content:space-around;
-    padding:0 6px;
-    background:rgba(14,18,26,0.95);
-    border-top:1px solid rgba(255,255,255,0.12);
-  }
-  #tb-center{flex:1;display:flex;justify-content:space-around;gap:0}
-  .tb-side{display:none!important}
-  .tb-sep{display:none!important}
-  .tbtn{width:42px;height:42px;border-radius:10px}
-}
-
-#marquee{position:absolute;border:1px solid var(--accent);background:rgba(76,194,255,.15);display:none;z-index:5}
-#snap-preview{position:absolute;background:rgba(76,194,255,.16);border:1px solid rgba(76,194,255,.55);border-radius:var(--r);z-index:399;pointer-events:none;opacity:0;transition:all .14s ease}
+#marquee{position:absolute;border:1px solid var(--accent);background:rgba(255,180,84,.15);display:none;z-index:5}
+#snap-preview{position:absolute;background:rgba(255,180,84,.16);border:1px solid rgba(255,180,84,.55);border-radius:var(--r);z-index:399;pointer-events:none;opacity:0;transition:all .14s ease}
 
 /* ============================= WINDOWS ============================= */
 #windows{position:absolute;inset:0;pointer-events:none}
 .window{position:absolute;pointer-events:auto;display:flex;flex-direction:column;min-width:320px;min-height:220px;
   background:var(--win-bg);backdrop-filter:var(--win-blur);-webkit-backdrop-filter:var(--win-blur);
-  border:1px solid var(--win-border);border-radius:12px;box-shadow:var(--shadow);overflow:hidden}
+  border:1px solid var(--win-border);border-radius:14px;box-shadow:var(--shadow);overflow:hidden}
 .window.max{border-radius:0}
 .window:not(.focused){box-shadow:0 10px 28px rgba(0,0,0,.3)}
 .window:not(.focused) .t-title{color:var(--text-2)}
@@ -442,7 +121,7 @@ button:focus-visible,input:focus-visible{outline:2px solid var(--accent-txt);out
 .window.minifying{transition:transform .26s cubic-bezier(.5,0,.8,.4),opacity .26s;pointer-events:none}
 @keyframes winIn{from{opacity:0;transform:scale(.94) translateY(10px)}}
 @keyframes winOut{to{opacity:0;transform:scale(.95) translateY(6px)}}
-.tbar{height:40px;display:flex;align-items:center;gap:8px;padding-left:14px;flex:none;border-bottom:1px solid rgba(255,255,255,0.05)}
+.tbar{height:40px;display:flex;align-items:center;gap:8px;padding-left:14px;flex:none;border-bottom:1px solid var(--stroke)}
 .t-ic{display:grid;place-items:center}
 .t-title{font-size:12.5px;font-weight:600;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;flex:1}
 .caps{display:flex;height:100%;margin-left:auto}
@@ -466,9 +145,9 @@ button:focus-visible,input:focus-visible{outline:2px solid var(--accent-txt);out
 .slay:hover i{background:var(--accent)}
 
 /* ============================= TASKBAR ============================= */
-#taskbar{position:fixed;left:0;right:0;bottom:0;height:var(--tb);z-index:500;display:flex;align-items:center;
+#taskbar{position:fixed;left:8px;right:8px;bottom:8px;height:48px;border-radius:14px;z-index:500;display:flex;align-items:center;
   background:var(--glass);backdrop-filter:var(--fly-blur);-webkit-backdrop-filter:var(--fly-blur);
-  border-top:1px solid var(--stroke);padding:0 4px}
+  border:1px solid var(--stroke-2);box-shadow:0 8px 24px rgba(0,8,12,.3);padding:0 4px}
 .tb-side{flex:1;display:flex;align-items:center;min-width:0}
 #tb-right{justify-content:flex-end}
 #tb-center{flex:none;display:flex;align-items:center;gap:2px}
@@ -491,12 +170,12 @@ button:focus-visible,input:focus-visible{outline:2px solid var(--accent-txt);out
 
 /* ============================= FLYOUTS ============================= */
 .fly{position:fixed;z-index:600;background:var(--glass-2);backdrop-filter:var(--fly-blur);-webkit-backdrop-filter:var(--fly-blur);
-  border:1px solid var(--stroke-2);border-radius:8px;box-shadow:var(--shadow);
+  border:1px solid var(--stroke-2);border-radius:16px;box-shadow:var(--shadow);
   opacity:0;transform:translateY(14px);transition:opacity .18s ease,transform .18s cubic-bezier(.2,.9,.3,1)}
 .fly.open{opacity:1;transform:translateY(0)}
 #start{left:50%;bottom:calc(var(--tb) + 8px);transform:translate(-50%,14px);width:580px;max-width:calc(100vw - 16px);padding:20px 24px 0;max-height:calc(100vh - var(--tb) - 24px);display:flex;flex-direction:column}
 #start.open{transform:translate(-50%,0)}
-.s-search{display:flex;align-items:center;gap:10px;background:var(--fld);border:1px solid var(--fld-stroke);border-bottom-color:var(--accent-txt);border-radius:20px;padding:8px 16px;flex:none}
+.s-search{display:flex;align-items:center;gap:10px;background:var(--fld);border:1px solid var(--fld-stroke);border-bottom-color:var(--accent-txt);border-radius:10px;padding:10px 14px;flex:none}
 .s-search input{flex:1;background:none;border:0;color:var(--text);font:inherit;outline:none}
 .s-sec{display:flex;align-items:center;justify-content:space-between;margin:16px 4px 8px;font-size:13px;font-weight:600;flex:none}
 .s-sec button{font-size:12px;font-weight:600;color:var(--text-2);padding:4px 10px;border-radius:4px}
@@ -510,20 +189,20 @@ button:focus-visible,input:focus-visible{outline:2px solid var(--accent-txt);out
 #s-list .s-tile span{font-size:13px}
 #start.allapps #s-grid{display:none}
 #start.allapps #s-list{display:flex}
-#s-rec{display:flex;flex-direction:column;gap:2px;padding-bottom:6px;overflow:auto;max-height:150px}
+#s-rec{display:grid;grid-template-columns:1fr 1fr;gap:4px;padding-bottom:6px}
 .s-rec-i{display:flex;align-items:center;gap:12px;padding:7px 8px;border-radius:6px;text-align:left}
 .s-rec-i:hover{background:var(--hover)}
 .s-rec-i b{display:block;font-size:12.5px;font-weight:600}
 .s-rec-i small{font-size:11px;color:var(--text-2)}
-.s-foot{display:flex;align-items:center;justify-content:space-between;margin:8px -24px 0;padding:10px 24px;border-top:1px solid var(--stroke);flex:none;background:var(--hover)}
+.s-foot{border-radius:0 0 16px 16px;display:flex;align-items:center;justify-content:space-between;margin:8px -24px 0;padding:10px 24px;border-top:1px solid var(--stroke);flex:none;background:var(--hover)}
 .s-foot .tbtn{width:auto;padding:0 14px;gap:10px;display:flex;justify-content:flex-start;font-size:12.5px;font-weight:600}
-.s-av{width:28px;height:28px;border-radius:50%;background:linear-gradient(135deg,#2b6cd4,#0a3f8f);display:grid;place-items:center;font-size:11px;font-weight:700;color:#fff}
+.s-av{width:28px;height:28px;border-radius:50%;background:#2c7a78;display:grid;place-items:center;font-size:11px;font-weight:700;color:#fff}
 #qs{right:8px;bottom:calc(var(--tb) + 8px);width:360px;padding:18px}
 .qs-grid{display:grid;grid-template-columns:1fr 1fr 1fr;gap:8px}
 .qtile{background:var(--card);border:1px solid var(--stroke);border-radius:6px;padding:10px 6px;display:flex;flex-direction:column;align-items:center;gap:6px;font-size:11px;text-align:center}
 .qtile em{font-style:normal;font-size:10px;color:var(--text-2);max-width:100%;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
-.qtile.on{background:var(--accent-fill);border-color:transparent;color:#fff}
-.qtile.on em{color:rgba(255,255,255,.8)}
+.qtile.on{background:var(--accent-fill);border-color:transparent;color:var(--on-accent)}
+.qtile.on em{color:inherit;opacity:.8}
 .qslider{display:flex;align-items:center;gap:12px;margin-top:16px;color:var(--text-2)}
 input[type=range]{flex:1;-webkit-appearance:none;appearance:none;height:4px;border-radius:2px;background:var(--stroke-2);outline-offset:4px}
 input[type=range]::-webkit-slider-thumb{-webkit-appearance:none;width:18px;height:18px;border-radius:50%;background:var(--accent);border:4px solid var(--glass-2);box-shadow:0 0 0 1px var(--stroke-2)}
@@ -538,7 +217,7 @@ input[type=range]::-moz-range-thumb{width:10px;height:10px;border-radius:50%;bac
 .cal-grid .d{padding:7px 0;border-radius:50%;aspect-ratio:1;display:grid;place-items:center}
 .cal-grid .d:hover{background:var(--hover)}
 .cal-grid .d.out{color:var(--text-3)}
-.cal-grid .d.today{background:var(--accent-fill);color:#fff;font-weight:700}
+.cal-grid .d.today{background:var(--accent-fill);color:var(--on-accent);font-weight:700}
 #trayfly{right:8px;bottom:calc(var(--tb) + 8px);width:280px;padding:10px}
 .tr-i{display:flex;align-items:center;gap:12px;width:100%;padding:9px 10px;border-radius:6px;font-size:13px}
 .tr-i:hover{background:var(--hover)}
@@ -546,7 +225,7 @@ input[type=range]::-moz-range-thumb{width:10px;height:10px;border-radius:50%;bac
 #widgets{left:8px;bottom:calc(var(--tb) + 8px);width:360px;padding:14px;display:flex;flex-direction:column;gap:10px}
 .wcard{background:var(--card);border:1px solid var(--stroke);border-radius:8px;padding:14px;text-align:left;width:100%}
 .wcard:hover{background:var(--card-2)}
-.wcard h4{font-size:12px;font-weight:600;color:var(--text-2);margin-bottom:8px;text-transform:uppercase;letter-spacing:.04em}
+.wcard h4{font-size:12px;font-weight:600;color:var(--text-2);margin-bottom:8px}
 .w-temp{font-size:34px;font-weight:300;line-height:1}
 .w-sub{color:var(--text-2);font-size:12px;margin-top:4px}
 #ctx{position:fixed;z-index:700;min-width:220px;background:var(--glass-2);backdrop-filter:var(--fly-blur);border:1px solid var(--stroke-2);border-radius:8px;box-shadow:var(--shadow);padding:5px}
@@ -566,19 +245,19 @@ input[type=range]::-moz-range-thumb{width:10px;height:10px;border-radius:50%;bac
 .toast .ic{color:var(--accent-txt);margin-top:2px}
 
 /* ============================= APP: COPILOT ============================= */
-.app-chat{flex:1;display:flex;flex-direction:column;min-height:0;background:rgba(18,22,30,0.65)}
+.app-chat{flex:1;display:flex;flex-direction:column;min-height:0;background:none}
 .chat-scroll{flex:1;overflow-y:auto;padding:18px 16px 8px;display:flex;flex-direction:column;gap:14px}
 .msg{display:flex;gap:10px;max-width:94%}
-.msg .m-av{width:28px;height:28px;border-radius:50%;background:rgba(255,255,255,0.08);display:grid;place-items:center;flex:none;margin-top:2px;position:relative}
+.msg .m-av{width:28px;height:28px;border-radius:50%;background:var(--card-2);display:grid;place-items:center;flex:none;margin-top:2px;position:relative}
 .msg.user{align-self:flex-end;flex-direction:row-reverse}
 .msg .m-b{padding:12px 16px;border-radius:14px;font-size:13.5px;line-height:1.6;min-width:0;overflow-wrap:break-word}
-.msg.ai .m-b{background:rgba(255,255,255,0.06);border:1px solid rgba(255,255,255,0.08);border-bottom-left-radius:4px;color:rgba(255,255,255,0.92)}
-.msg.user .m-b{background:#0067c0;color:#fff;border-bottom-right-radius:4px;box-shadow:0 4px 14px rgba(0,103,192,0.3)}
-.msg .m-b b{font-weight:650;color:#4cc2ff}
+.msg.ai .m-b{background:var(--card-2);border:1px solid var(--stroke-2);border-bottom-left-radius:4px;color:var(--text)}
+.msg.user .m-b{background:var(--accent-fill);color:var(--on-accent);border-bottom-right-radius:4px}
+.msg .m-b b{font-weight:650;color:var(--accent-txt)}
 .caret{display:inline-block;width:7px;height:14px;background:currentColor;vertical-align:-2px;margin-left:2px;animation:blink 1s steps(1) infinite}
 @keyframes blink{50%{opacity:0}}
 .tdots{display:flex;gap:5px;padding:6px 4px}
-.tdots i{width:6px;height:6px;border-radius:50%;background:#4cc2ff;animation:tb 1.2s ease infinite}
+.tdots i{width:6px;height:6px;border-radius:50%;background:var(--accent-txt);animation:tb 1.2s ease infinite}
 .tdots i:nth-child(2){animation-delay:.15s}.tdots i:nth-child(3){animation-delay:.3s}
 @keyframes tb{0%,60%,100%{transform:translateY(0);opacity:.4}30%{transform:translateY(-5px);opacity:1}}
 .chips{display:none}
@@ -591,7 +270,7 @@ input[type=range]::-moz-range-thumb{width:10px;height:10px;border-radius:50%;bac
 .sug-head{
   font-size: 12px;
   font-weight: 650;
-  color: rgba(255,255,255,0.6);
+  color:var(--text-2);
   margin-bottom: 4px;
 }
 .sug-item{
@@ -600,23 +279,23 @@ input[type=range]::-moz-range-thumb{width:10px;height:10px;border-radius:50%;bac
   gap: 10px;
   width: 100%;
   padding: 10px 14px;
-  background: rgba(255,255,255,0.04);
-  border: 1px solid rgba(255,255,255,0.08);
+  background:var(--card-2);
+  border: 1px solid var(--stroke-2);
   border-radius: 12px;
-  color: rgba(255,255,255,0.9);
+  color:var(--text);
   font-size: 12.5px;
   text-align: left;
   transition: all 0.18s cubic-bezier(.2,.8,.2,1);
   cursor: pointer;
 }
 .sug-item:hover{
-  background: rgba(255,255,255,0.09);
-  border-color: rgba(76,194,255,0.4);
-  transform: translateX(3px);
-  color: #fff;
+  background:var(--card-2);
+  border-color: rgba(255,180,84,0.4);
+  
+  color:var(--text);
 }
 .sug-ic{
-  color: rgba(255,255,255,0.6);
+  color:var(--text-2);
   display: flex;
   align-items: center;
   justify-content: center;
@@ -626,17 +305,17 @@ input[type=range]::-moz-range-thumb{width:10px;height:10px;border-radius:50%;bac
   font-weight: 500;
 }
 .sug-arr{
-  color: rgba(255,255,255,0.35);
+  color:var(--text-2);
 }
 .cform{display:flex;align-items:center;gap:8px;padding:10px 14px 14px;flex:none}
-.cform-wrap{flex:1;display:flex;align-items:center;background:rgba(255,255,255,0.06);border:1px solid rgba(255,255,255,0.14);border-radius:24px;padding:4px 6px 4px 16px;transition:border-color 0.2s}
-.cform-wrap:focus-within{border-color:#4cc2ff;box-shadow:0 0 0 2px rgba(76,194,255,0.2)}
-.cform input{flex:1;background:none;border:0;color:#fff;font:inherit;font-size:13px;outline:none}
-.cform input::placeholder{color:rgba(255,255,255,0.4)}
-.csend{width:36px;height:36px;border-radius:50%;background:#0067c0;color:#fff;display:grid;place-items:center;flex:none;transition:all 0.18s}
-.csend:hover{background:#0078d4;transform:scale(1.05);box-shadow:0 4px 14px rgba(0,103,192,0.4)}
+.cform-wrap{flex:1;display:flex;align-items:center;background:var(--card-2);border:1px solid var(--stroke-2);border-radius:24px;padding:4px 6px 4px 16px;transition:border-color 0.2s}
+.cform-wrap:focus-within{border-color:var(--accent-txt);box-shadow:0 0 0 2px rgba(255,180,84,0.2)}
+.cform input{flex:1;background:none;border:0;color:var(--text);font:inherit;font-size:13px;outline:none}
+.cform input::placeholder{color:var(--text-2)}
+.csend{width:36px;height:36px;border-radius:50%;background:var(--accent-fill);color:var(--on-accent);display:grid;place-items:center;flex:none;transition:all 0.18s}
+.csend:hover{background:var(--accent-fill-h)}
 .csend:disabled{opacity:.4;cursor:default;transform:none}
-.m-av .ring{position:absolute;inset:-3px;border-radius:50%;background:conic-gradient(from 0deg,#7cd6ff,#4aa8ff,#8a7dff,#7cd6ff);animation:ringspin 4s linear infinite;z-index:-1;opacity:.9}
+.m-av .ring{position:absolute;inset:-3px;border-radius:50%;display:none}
 @keyframes ringspin{to{transform:rotate(360deg)}}
 
 /* ============================= APP: EXPLORER ============================= */
@@ -651,7 +330,7 @@ input[type=range]::-moz-range-thumb{width:10px;height:10px;border-radius:50%;bac
 .crumbs .cs{color:var(--text-3)}
 .ex-main{flex:1;display:flex;min-height:0}
 .ex-side{width:190px;flex:none;border-right:1px solid var(--stroke);padding:10px 6px;overflow-y:auto}
-.ex-side h5{font-size:11px;color:var(--text-2);padding:6px 10px;text-transform:uppercase;letter-spacing:.05em}
+.ex-side h5{font-size:11px;color:var(--text-2);padding:6px 10px}
 .ex-n{display:flex;align-items:center;gap:10px;width:100%;padding:7px 10px;border-radius:5px;font-size:13px;text-align:left;color:var(--text)}
 .ex-n:hover{background:var(--hover)}
 .ex-n.on{background:var(--active)}
@@ -667,35 +346,72 @@ input[type=range]::-moz-range-thumb{width:10px;height:10px;border-radius:50%;bac
 .pj-view ul{margin:0 0 14px 18px;font-size:13.5px;line-height:1.7;color:var(--text)}
 .tagrow{display:flex;flex-wrap:wrap;gap:6px;margin-bottom:18px}
 .tag{background:var(--card-2);border:1px solid var(--stroke);border-radius:12px;padding:4px 10px;font-size:11.5px;color:var(--text-2)}
-.btn{display:inline-flex;align-items:center;gap:8px;background:var(--accent-fill);color:#fff;padding:8px 16px;border-radius:5px;font-size:13px;font-weight:600;transition:.15s}
+.btn{display:inline-flex;align-items:center;gap:8px;background:var(--accent-fill);color:var(--on-accent);text-decoration:none;padding:9px 16px;border-radius:9px;font-size:13px;font-weight:600;transition:.15s}
 .btn:hover{background:var(--accent-fill-h)}
 .btn.ghost{background:var(--card-2);color:var(--text);border:1px solid var(--stroke-2)}
 .btn.ghost:hover{background:var(--active)}
 
+/* Explorer additions */
+.ex-cmd{display:flex;align-items:center;gap:4px;padding:6px 12px;border-bottom:1px solid var(--stroke);flex:none}
+.ex-c{display:flex;align-items:center;gap:7px;padding:6px 11px;border-radius:7px;font-size:12.5px;font-weight:600;color:var(--text-2)}
+.ex-c:hover{background:var(--hover);color:var(--text)}
+.ex-c.on{background:var(--active);color:var(--text)}
+.ex-find{width:180px;background:var(--fld);border:1px solid var(--fld-stroke);border-radius:7px;padding:6px 10px;color:var(--text);font:inherit;font-size:12.5px}
+.ex-stat{flex:none;padding:6px 14px;font-size:11.5px;color:var(--text-2);border-top:1px solid var(--stroke)}
+.ex-tab{width:100%;border-collapse:collapse;font-size:13px}
+.ex-tab th{text-align:left;font-size:11.5px;font-weight:600;color:var(--text-2);padding:4px 10px 8px;border-bottom:1px solid var(--stroke)}
+.ex-tab td{padding:0 10px;height:42px;color:var(--text-2)}
+.ex-tab td:first-child{color:var(--text)}
+.ex-tab td button{display:flex;align-items:center;gap:10px;font-weight:600;text-align:left;width:100%;height:42px}
+.ex-tab tbody tr:hover{background:var(--hover)}
+.ex-none{color:var(--text-2);padding:24px 10px}
+.pj-act{display:flex;gap:10px;flex-wrap:wrap;margin:0 0 20px}
+.pj-view h3{font-size:14px;margin:18px 0 8px}
+
+/* ============================= APP: WELCOME ============================= */
+.wl{flex:1;overflow-y:auto;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.05fr)}
+.wl-me{padding:36px 32px;display:flex;flex-direction:column;align-items:flex-start;border-right:1px solid var(--stroke)}
+.wl-me .about-av{width:60px;height:60px;border-radius:18px;font-size:21px;margin-bottom:22px}
+.wl-me h1{font-size:34px;font-weight:800;letter-spacing:-.035em;line-height:1.1}
+.wl-me .wl-role{font-size:15px;font-weight:700;color:var(--accent-txt);margin:6px 0 14px}
+.wl-me p{font-size:14px;line-height:1.65;color:var(--text-2);margin-bottom:22px}
+.wl-act{display:flex;gap:10px;flex-wrap:wrap}
+.wl-link{margin-top:auto;padding-top:24px;display:flex;gap:18px;flex-wrap:wrap;font-size:13px;font-weight:600}
+.wl-link a{color:var(--text-2);text-decoration:none;border-bottom:1px solid var(--stroke-2);padding-bottom:2px}
+.wl-link a:hover{color:var(--text);border-color:var(--accent)}
+.wl-pj{padding:32px 26px;background:var(--card);display:flex;flex-direction:column;gap:10px}
+.wl-pj h2{font-size:14px;font-weight:700;margin:0 6px 4px}
+.wl-p{display:flex;gap:14px;text-align:left;width:100%;padding:14px;border-radius:12px;border:1px solid var(--stroke);background:var(--win-bg);transition:border-color .15s}
+.wl-p:hover{border-color:var(--accent)}
+.wl-p b{display:block;font-size:14px;margin-bottom:3px}
+.wl-p small{display:block;font-size:12.5px;line-height:1.45;color:var(--text-2)}
+.wl-p em{display:block;font-style:normal;font-size:11.5px;font-weight:600;color:var(--accent-txt);margin-top:7px}
+.wl-ask{margin-top:auto;display:flex;align-items:center;gap:12px;padding:12px 14px;border-radius:12px;background:var(--card-2);font-size:13px;font-weight:600;text-align:left}
+.wl-ask:hover{background:var(--active)}
+.sk-chips{display:flex;flex-wrap:wrap;gap:8px}
+.sk-chips span{padding:7px 13px;border-radius:9px;background:var(--card-2);border:1px solid var(--stroke);font-size:13px;font-weight:600}
+@media (max-width:779px){.wl{grid-template-columns:1fr}.wl-me{border:0}.app-ex .ex-side,.ex-find{display:none!important}.crumbs{white-space:nowrap;overflow-x:auto}.ex-tab th:nth-child(3),.ex-tab td:nth-child(3){display:none}.code-side,.code-mini{display:none!important}}
+
 /* ============================= APP: SKILLS / EXPERIENCE / ABOUT / RECYCLE ============================= */
 .app-pad{flex:1;overflow-y:auto;padding:24px 28px}
 .sk-cat{margin-bottom:26px}
-.sk-cat h3{font-size:13px;font-weight:700;text-transform:uppercase;letter-spacing:.06em;color:var(--accent-txt);margin-bottom:12px}
-.sk-row{display:grid;grid-template-columns:180px 1fr 42px;align-items:center;gap:14px;padding:6px 0;font-size:13.5px}
-.sk-bar{height:5px;border-radius:3px;background:var(--card-2);overflow:hidden}
-.sk-bar i{display:block;height:100%;width:0;border-radius:3px;background:var(--accent);transition:width .9s cubic-bezier(.2,.8,.2,1)}
-.sk-pct{text-align:right;color:var(--text-2);font-size:12px}
+.sk-cat h3{font-size:13px;font-weight:700;color:var(--accent-txt);margin-bottom:12px}
 .sk-note{margin-top:4px;font-size:12.5px;color:var(--text-2);border-top:1px solid var(--stroke);padding-top:14px}
 .tl{position:relative;padding-left:26px}
 .tl::before{content:"";position:absolute;left:7px;top:8px;bottom:8px;width:2px;background:var(--stroke-2)}
 .tl-item{position:relative;padding-bottom:26px}
 .tl-item::before{content:"";position:absolute;left:-25px;top:6px;width:12px;height:12px;border-radius:50%;background:var(--accent-fill);box-shadow:0 0 0 3px var(--win-bg)}
-.tl-item .tl-when{font-size:11.5px;color:var(--accent-txt);font-weight:600;text-transform:uppercase;letter-spacing:.05em}
+.tl-item .tl-when{font-size:11.5px;color:var(--accent-txt);font-weight:600}
 .tl-item h3{font-size:15.5px;font-weight:650;margin:3px 0 1px}
 .tl-item h4{font-size:12.5px;color:var(--text-2);font-weight:500;margin-bottom:8px}
 .tl-item ul{margin-left:18px;font-size:13px;line-height:1.7;color:var(--text)}
 .about-hero{display:flex;gap:22px;align-items:flex-start;margin-bottom:22px}
-.about-av{width:84px;height:84px;border-radius:50%;background:linear-gradient(135deg,#2b6cd4,#0a3f8f);display:grid;place-items:center;font-size:28px;font-weight:700;color:#fff;flex:none;box-shadow:0 4px 16px rgba(0,103,192,0.4)}
+.about-av{width:84px;height:84px;border-radius:50%;background:#2c7a78;display:grid;place-items:center;font-size:28px;font-weight:700;color:#fff;flex:none}
 .about-hero h1{font-size:26px;font-weight:700;letter-spacing:-.02em}
 .about-hero .role{color:var(--accent-txt);font-weight:600;font-size:13.5px;margin:2px 0 8px}
 .about-hero p{font-size:13.5px;line-height:1.65;color:var(--text)}
 .about-cols{display:grid;grid-template-columns:1.4fr 1fr;gap:26px}
-.about-cols h3{font-size:13px;font-weight:700;text-transform:uppercase;letter-spacing:.06em;color:var(--text-2);margin-bottom:12px}
+.about-cols h3{font-size:13px;font-weight:700;color:var(--text-2);margin-bottom:12px}
 .about-li{display:flex;gap:10px;align-items:flex-start;padding:7px 0;font-size:13.5px;line-height:1.5}
 .about-li .ic{margin-top:2px;color:var(--accent-txt)}
 .qf{display:flex;justify-content:space-between;gap:12px;padding:8px 0;border-bottom:1px solid var(--stroke);font-size:13px}
@@ -722,41 +438,41 @@ input[type=range]::-moz-range-thumb{width:10px;height:10px;border-radius:50%;bac
 /* ============================= APP: TERMINAL ============================= */
 .app-term{flex:1;overflow-y:auto;padding:10px 14px;font-family:"IBM Plex Mono","Cascadia Mono",Consolas,monospace;font-size:13px;line-height:1.55;background:rgba(12,12,14,.55);color:#d4d4d4;cursor:text}
 .app-term .p{color:#e8e8e8}
-.app-term .p b{color:#4ec9b0;font-weight:500}
+.app-term .p b{color:#58b3a8;font-weight:500}
 .app-term .err{color:#f48771}
-.app-term .acc{color:#4cc2ff}
+.app-term .acc{color:var(--accent-txt)}
 .app-term .dim2{color:#8a8a8a}
 .app-term .ok{color:#89d185}
 .tline{display:flex;white-space:pre-wrap;word-break:break-word}
-.tin{flex:1;background:none;border:0;outline:none;color:#e8e8e8;font:inherit;padding:0;margin-left:8px;caret-color:#4ec9b0}
+.tin{flex:1;background:none;border:0;outline:none;color:#e8e8e8;font:inherit;padding:0;margin-left:8px;caret-color:#58b3a8}
 .nf{display:flex;gap:26px;margin:6px 0}
-.nf pre{color:#4cc2ff;line-height:1.3;font-size:12px}
-.nf .nfi b{color:#4ec9b0;font-weight:500}
+.nf pre{color:var(--accent-txt);line-height:1.3;font-size:12px}
+.nf .nfi b{color:#58b3a8;font-weight:500}
 
 /* ============================= APP: VSCODE ============================= */
-.app-code{flex:1;display:flex;flex-direction:column;min-height:0;background:#1e1e1e;color:#d4d4d4;font-family:"IBM Plex Mono",monospace;font-size:12.5px}
-[data-theme=light] .app-code{background:#1e1e1e;color:#d4d4d4}
+.app-code{flex:1;display:flex;flex-direction:column;min-height:0;background:#0f1c22;color:#d4d4d4;font-family:"IBM Plex Mono",monospace;font-size:12.5px}
+[data-theme=light] .app-code{background:#0f1c22;color:#d4d4d4}
 .code-main{flex:1;display:flex;min-height:0}
-.code-act{width:46px;flex:none;background:#333333;display:flex;flex-direction:column;align-items:center;padding-top:8px;gap:4px}
+.code-act{width:46px;flex:none;background:#0b1519;display:flex;flex-direction:column;align-items:center;padding-top:8px;gap:4px}
 .code-act button{width:46px;height:44px;display:grid;place-items:center;color:#858585;border-left:2px solid transparent}
 .code-act button:hover{color:#e8e8e8}
 .code-act button.on{color:#fff;border-left-color:#fff}
-.code-side{width:200px;flex:none;background:#252526;padding:10px 0;overflow-y:auto}
+.code-side{width:200px;flex:none;background:#14252c;padding:10px 0;overflow-y:auto}
 .code-side h5{color:#bbb;font-size:11px;font-weight:400;padding:0 16px 8px;letter-spacing:.04em}
 .code-f{display:flex;align-items:center;gap:8px;width:100%;padding:5px 16px;color:#ccc;text-align:left;font-family:inherit;font-size:12.5px}
-.code-f:hover{background:#2a2d2e}
-.code-f.on{background:#37373d;color:#fff}
+.code-f:hover{background:#1b3039}
+.code-f.on{background:#223b45;color:#fff}
 .code-ed{flex:1;display:flex;flex-direction:column;min-width:0}
-.code-tabs{display:flex;background:#252526;flex:none}
-.code-tab{display:flex;align-items:center;gap:8px;padding:8px 14px;font-size:12.5px;color:#969696;border-right:1px solid #1e1e1e}
-.code-tab.on{background:#1e1e1e;color:#fff;box-shadow:inset 0 1px 0 #0a7ca8}
+.code-tabs{display:flex;background:#14252c;flex:none}
+.code-tab{display:flex;align-items:center;gap:8px;padding:8px 14px;font-size:12.5px;color:#969696;border-right:1px solid #0f1c22}
+.code-tab.on{background:#0f1c22;color:#fff;box-shadow:inset 0 1px 0 #2c7a78}
 .code-body{flex:1;display:flex;min-height:0;overflow:hidden}
 .code-gut{padding:12px 8px 12px 16px;color:#5a5a5a;text-align:right;user-select:none;line-height:1.6;flex:none}
 .code-src{padding:12px 16px;line-height:1.6;white-space:pre;overflow:auto;flex:1}
-.code-mini{width:60px;flex:none;background:#252526;padding:12px 10px;display:flex;flex-direction:column;gap:3px}
+.code-mini{width:60px;flex:none;background:#14252c;padding:12px 10px;display:flex;flex-direction:column;gap:3px}
 .code-mini i{height:2px;background:#4b4b4b;border-radius:1px}
-.code-stat{flex:none;display:flex;align-items:center;gap:18px;background:#0a7ca8;color:#fff;font-size:11.5px;padding:4px 14px;font-family:"Open Sans",sans-serif}
-.kw{color:#569cd6}.str{color:#ce9178}.fn{color:#dcdcaa}.pr{color:#9cdcfe}.nm{color:#b5cea8}.cm{color:#6a9955}.ty{color:#4ec9b0}
+.code-stat{flex:none;display:flex;align-items:center;gap:18px;background:#2c7a78;color:#fff;font-size:11.5px;padding:4px 14px;font-family:"Manrope",sans-serif}
+.kw{color:#ff9e80}.str{color:#f2cc8f}.fn{color:#ffb454}.pr{color:#8fd3c8}.nm{color:#b5cea8}.cm{color:#7e9398}.ty{color:#58b3a8}
 
 /* ============================= APP: SETTINGS / CONTACT / NOTEPAD ============================= */
 .app-set{flex:1;display:flex;min-height:0}
@@ -798,7 +514,7 @@ input[type=range]::-moz-range-thumb{width:10px;height:10px;border-radius:50%;bac
 .app-note textarea{width:100%;height:100%;border:0;outline:none;resize:none;background:transparent;color:var(--text);padding:14px 16px;font-family:"IBM Plex Mono",monospace;font-size:13px;line-height:1.7}
 
 /* ============================= BOOT / LOCK / SHUTDOWN ============================= */
-#boot,#shutdown,#lock{position:fixed;inset:0;z-index:1000;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:34px;background:#000;transition:opacity .55s}
+#boot,#shutdown,#lock{position:fixed;inset:0;z-index:1000;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:34px;color:#fff;background:#0b171c;transition:opacity .55s}
 #boot.bye,#shutdown.bye{opacity:0;pointer-events:none}
 #lock{background:rgba(2,6,14,.62);backdrop-filter:blur(26px);z-index:960}
 .lk-clock{font-size:92px;font-weight:300;letter-spacing:-.02em;color:#fff;line-height:1}
@@ -809,12 +525,12 @@ input[type=range]::-moz-range-thumb{width:10px;height:10px;border-radius:50%;bac
 .spin i{position:absolute;inset:0}
 .spin i::after{content:"";position:absolute;top:0;left:50%;width:4px;height:4px;margin-left:-2px;border-radius:50%;background:#fff;animation:dotp 1.4s ease infinite;animation-delay:calc(var(--i)*.16s)}
 @keyframes dotp{0%,100%{opacity:.15}45%{opacity:1}}
-#boot .bname{color:rgba(255,255,255,.55);font-size:13px;letter-spacing:.14em;text-transform:uppercase;font-weight:600}
+#boot .bname{color:rgba(255,255,255,.55);font-size:13px;font-weight:600}
 .pwr-hint{color:rgba(255,255,255,.4);font-size:13px}
 .pwr-ic{color:rgba(255,255,255,.25)}
 
 /* ============================= RESPONSIVE APP ADAPTATIONS ============================= */
-@media (max-width:768px){
+@media (max-width:779px){
   #tb-weather .wt{display:none}
   #tb-weather{padding:0 8px}
   #start{left:8px;right:8px;transform:translateY(14px);width:auto;max-width:calc(100vw - 16px);max-height:calc(100vh - 72px)}
@@ -835,7 +551,6 @@ input[type=range]::-moz-range-thumb{width:10px;height:10px;border-radius:50%;bac
   .about-cols{grid-template-columns:1fr;gap:18px}
   
   /* Skills on mobile */
-  .sk-row{grid-template-columns:90px 1fr 34px;gap:8px;font-size:12px}
   
   /* Resume on mobile */
   .res-scroll{padding:8px 0}
@@ -868,9 +583,7 @@ input[type=range]::-moz-range-thumb{width:10px;height:10px;border-radius:50%;bac
 
 <!-- ============ SVG ICON SPRITE ============ -->
 <svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs>
-<linearGradient id="g-cop" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#7cd6ff"/><stop offset=".55" stop-color="#4aa8ff"/><stop offset="1" stop-color="#8a7dff"/></linearGradient>
-<linearGradient id="g-doc" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#ffffff"/><stop offset="1" stop-color="#dfe8f2"/></linearGradient>
-<symbol id="i-win" viewBox="0 0 24 24"><rect x="2.5" y="2.5" width="8.6" height="8.6" rx="1.2" fill="currentColor"/><rect x="12.9" y="2.5" width="8.6" height="8.6" rx="1.2" fill="currentColor"/><rect x="2.5" y="12.9" width="8.6" height="8.6" rx="1.2" fill="currentColor"/><rect x="12.9" y="12.9" width="8.6" height="8.6" rx="1.2" fill="currentColor"/></symbol>
+<symbol id="i-win" viewBox="0 0 24 24"><path d="M4.5 18.5V6l7.5 7.2L19.5 6v12.5" fill="none" stroke-linecap="round" stroke-linejoin="round" stroke="currentColor" stroke-width="3.4"/></symbol>
 <symbol id="i-search" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><circle cx="10.5" cy="10.5" r="6.2"/><path d="M15.3 15.3 20 20"/></symbol>
 <symbol id="i-chevu" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><path d="M6 14l6-6 6 6"/></symbol>
 <symbol id="i-chevd" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><path d="M6 10l6 6 6-6"/></symbol>
@@ -879,17 +592,22 @@ input[type=range]::-moz-range-thumb{width:10px;height:10px;border-radius:50%;bac
 <symbol id="i-wifi" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"><path d="M4 9.8a12.5 12.5 0 0 1 16 0"/><path d="M7 13.2a8 8 0 0 1 10 0"/><path d="M9.8 16.5a4 4 0 0 1 4.4 0"/><circle cx="12" cy="19.3" r="1.15" fill="currentColor" stroke="none"/></symbol>
 <symbol id="i-vol" viewBox="0 0 24 24"><path d="M4 9.5v5h3.6L13 19V5L7.6 9.5H4z" fill="currentColor"/><path d="M15.8 9.2a4.2 4.2 0 0 1 0 5.6M18 6.8a7.6 7.6 0 0 1 0 10.4" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"/></symbol>
 <symbol id="i-volx" viewBox="0 0 24 24"><path d="M4 9.5v5h3.6L13 19V5L7.6 9.5H4z" fill="currentColor"/><path d="M16 9.5l5 5M21 9.5l-5 5" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"/></symbol>
-<symbol id="i-copilot" viewBox="0 0 24 24"><path d="M12 2.6l2 5.7 5.7 2-5.7 2-2 5.7-2-5.7-5.7-2 5.7-2 2-5.7z" fill="url(#g-cop)"/><path d="M18.6 15.4l1 2.8 2.8 1-2.8 1-1 2.8-1-2.8-2.8-1 2.8-1 1-2.8z" fill="url(#g-cop)" opacity=".85"/></symbol>
-<symbol id="i-folder" viewBox="0 0 48 48"><path d="M6 14.5c0-2.2 1.8-4 4-4h9.3c1.1 0 2.1.45 2.85 1.24L24.5 14H38c2.2 0 4 1.8 4 4v3H6v-6.5z" fill="#c98f1f"/><path d="M4.7 19h38.6c2 0 3.6 1.75 3.35 3.75l-1.7 13.9A4.5 4.5 0 0 1 40.5 40.5h-33A4.5 4.5 0 0 1 3 36.65L1.35 22.75C1.1 20.75 2.7 19 4.7 19z" fill="#f6c14b"/><path d="M4.7 19h38.6c2 0 3.6 1.75 3.35 3.75l-.15 1.25H1.5l-.15-1.25C1.1 20.75 2.7 19 4.7 19z" fill="#ffd97a"/></symbol>
-<symbol id="i-doc" viewBox="0 0 48 48"><path d="M11 5h17l9 9v29a2.5 2.5 0 0 1-2.5 2.5h-23A2.5 2.5 0 0 1 9 43V7.5A2.5 2.5 0 0 1 11.5 5z" fill="url(#g-doc)"/><path d="M28 5l9 9h-7.5A1.5 1.5 0 0 1 28 12.5V5z" fill="#b9c8d8"/><path d="M15 22h18M15 27h18M15 32h12" stroke="#4a8fd6" stroke-width="2.4" stroke-linecap="round"/></symbol>
-<symbol id="i-info" viewBox="0 0 48 48"><circle cx="24" cy="24" r="18" fill="#4cc2ff"/><rect x="21.8" y="20.5" width="4.4" height="14" rx="2.2" fill="#fff"/><circle cx="24" cy="14.5" r="2.6" fill="#fff"/></symbol>
-<symbol id="i-chart" viewBox="0 0 48 48"><rect x="8" y="26" width="8" height="14" rx="2" fill="#4cc2ff"/><rect x="20" y="16" width="8" height="24" rx="2" fill="#8a7dff"/><rect x="32" y="8" width="8" height="32" rx="2" fill="#42d6a4"/></symbol>
-<symbol id="i-brief" viewBox="0 0 48 48"><rect x="6" y="15" width="36" height="24" rx="4" fill="#f0a73e"/><path d="M17 15v-3a4 4 0 0 1 4-4h6a4 4 0 0 1 4 4v3" fill="none" stroke="#c47d12" stroke-width="3.2"/><rect x="6" y="23" width="36" height="3.4" fill="#d1861f" opacity=".7"/><rect x="21" y="21.5" width="6" height="6.5" rx="1.4" fill="#8a5410"/></symbol>
-<symbol id="i-mail" viewBox="0 0 48 48"><rect x="5" y="11" width="38" height="26" rx="4" fill="#2f8ce8"/><path d="M7 14l17 12L41 14" fill="none" stroke="#fff" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" opacity=".95"/></symbol>
-<symbol id="i-term" viewBox="0 0 48 48"><rect x="4" y="7" width="40" height="34" rx="5" fill="#161a20"/><path d="M12 17l7 6-7 6" fill="none" stroke="#4ec9b0" stroke-width="3.4" stroke-linecap="round" stroke-linejoin="round"/><path d="M23 29h12" stroke="#c8d2dc" stroke-width="3.4" stroke-linecap="round"/></symbol>
-<symbol id="i-code" viewBox="0 0 48 48"><path d="M33.5 4.5l9.5 4.6v29.8l-9.5 4.6-14.2-13.6-9.4 7.2-4.9-2.5V13.4l4.9-2.5 9.4 7.2L33.5 4.5zm-1 9.7L22 24l10.5 9.8V14.2zM12.3 18.6v10.8l4.6-5.4-4.6-5.4z" fill="#2f9cf4"/></symbol>
+<symbol id="i-copilot" viewBox="0 0 24 24"><path d="M5 5.5h14a2 2 0 0 1 2 2v7.5a2 2 0 0 1-2 2h-6.5L8 20.5V17H5a2 2 0 0 1-2-2V7.500a2 2 0 0 1 2-2z" fill="none" stroke-linecap="round" stroke-linejoin="round" stroke="currentColor" stroke-width="1.8"/><path d="M8.500 11.300h.01M12 11.300h.01M15.500 11.300h.01" fill="none" stroke-linecap="round" stroke-linejoin="round" stroke="currentColor" stroke-width="2.400"/></symbol>
+<symbol id="i-ai" viewBox="0 0 48 48"><rect x="4" y="4" width="40" height="40" rx="13" fill="#ffb454"/><path d="M15 15h18a3 3 0 0 1 3 3v9a3 3 0 0 1-3 3h-8l-6 5v-5h-4a3 3 0 0 1-3-3v-9a3 3 0 0 1 3-3z" fill="#1d1407"/><path d="M18.500 22.500h.01M24 22.500h.01M29.500 22.500h.01" fill="none" stroke-linecap="round" stroke-linejoin="round" stroke="#ffb454" stroke-width="3.200"/></symbol>
+<symbol id="i-me" viewBox="0 0 48 48"><rect x="4" y="4" width="40" height="40" rx="13" fill="#2c7a78"/><circle cx="24" cy="19" r="6" fill="#f6efe2"/><path d="M12.500 36c1.200-6.500 5.700-9 11.500-9s10.300 2.500 11.500 9z" fill="#f6efe2"/></symbol>
+<symbol id="i-note" viewBox="0 0 48 48"><rect x="4" y="4" width="40" height="40" rx="13" fill="#e9dfcb"/><path d="M15 17h18M15 24h18M15 31h10" fill="none" stroke-linecap="round" stroke-linejoin="round" stroke="#4a5a5c" stroke-width="2.800"/></symbol>
+<symbol id="i-set" viewBox="0 0 48 48"><rect x="4" y="4" width="40" height="40" rx="13" fill="#5b6f75"/><path d="M14 18h20M14 30h20" fill="none" stroke-linecap="round" stroke-linejoin="round" stroke="#f6efe2" stroke-width="2.800"/><circle cx="28" cy="18" r="4" fill="#ffb454"/><circle cx="19" cy="30" r="4" fill="#ffb454"/></symbol>
+<symbol id="i-hello" viewBox="0 0 48 48"><rect x="4" y="4" width="40" height="40" rx="13" fill="#ffb454"/><path d="M14.500 33V16.500L24 25.500l9.500-9V33" fill="none" stroke-linecap="round" stroke-linejoin="round" stroke="#1d1407" stroke-width="4.200"/></symbol>
+<symbol id="i-folder" viewBox="0 0 48 48"><path d="M5 15a5 5 0 0 1 5-5h9l5 5h14a5 5 0 0 1 5 5v3H5z" fill="#2c7a78"/><rect x="5" y="19" width="38" height="21" rx="5" fill="#58b3a8"/><path d="M11 34h9" stroke="#f6efe2" stroke-width="2.800" stroke-linecap="round"/></symbol>
+<symbol id="i-doc" viewBox="0 0 48 48"><rect x="9" y="5" width="30" height="38" rx="6" fill="#f6efe2"/><rect x="9" y="5" width="7" height="38" rx="3.500" fill="#e07a5f"/><path d="M21 15h12M21 22h12M21 29h7" fill="none" stroke-linecap="round" stroke-linejoin="round" stroke="#4a5a5c" stroke-width="2.600"/></symbol>
+<symbol id="i-info" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9" fill="none" stroke="currentColor" stroke-width="1.800"/><path d="M12 11v5.500M12 7.800h.01" fill="none" stroke-linecap="round" stroke-linejoin="round" stroke="currentColor" stroke-width="2"/></symbol>
+<symbol id="i-chart" viewBox="0 0 48 48"><rect x="4" y="4" width="40" height="40" rx="13" fill="#3f5f8a"/><path d="M15 33v-7M24 33V15M33 33V21" fill="none" stroke-linecap="round" stroke-linejoin="round" stroke="#f6efe2" stroke-width="4.600"/></symbol>
+<symbol id="i-brief" viewBox="0 0 48 48"><rect x="4" y="4" width="40" height="40" rx="13" fill="#a8566a"/><path d="M16 13v22" fill="none" stroke-linecap="round" stroke-linejoin="round" stroke="#f6efe2" stroke-width="2.600"/><circle cx="16" cy="17" r="3.600" fill="#f6efe2"/><circle cx="16" cy="31" r="3.600" fill="#f6efe2"/><path d="M24 17h10M24 31h7" fill="none" stroke-linecap="round" stroke-linejoin="round" stroke="#f6efe2" stroke-width="2.800"/></symbol>
+<symbol id="i-mail" viewBox="0 0 48 48"><rect x="4" y="4" width="40" height="40" rx="13" fill="#e07a5f"/><rect x="12" y="15" width="24" height="18" rx="4" fill="#fff6ea"/><path d="M14 19l10 7 10-7" fill="none" stroke-linecap="round" stroke-linejoin="round" stroke="#b04f37" stroke-width="2.600"/></symbol>
+<symbol id="i-term" viewBox="0 0 48 48"><rect x="4" y="4" width="40" height="40" rx="13" fill="#0b1418"/><rect x="4.700" y="4.700" width="38.600" height="38.600" rx="12.300" fill="none" stroke="#4a6168" stroke-width="1.400"/><path d="M14 18l6 6-6 6" fill="none" stroke-linecap="round" stroke-linejoin="round" stroke="#ffb454" stroke-width="3"/><path d="M25 31h9" fill="none" stroke-linecap="round" stroke-linejoin="round" stroke="#f6efe2" stroke-width="3"/></symbol>
+<symbol id="i-code" viewBox="0 0 48 48"><rect x="4" y="4" width="40" height="40" rx="13" fill="#6b5a94"/><path d="M19 16c-4 0-3 6-6 8 3 2 2 8 6 8M29 16c4 0 3 6 6 8-3 2-2 8-6 8" fill="none" stroke-linecap="round" stroke-linejoin="round" stroke="#f6efe2" stroke-width="2.900"/></symbol>
 <symbol id="i-gear" viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round"><circle cx="24" cy="24" r="6.4"/><path d="M24 8.5v-5M24 44.5v-5M39.5 24h5M3.5 24h5M34.8 13.2l3.5-3.5M9.7 38.3l3.5-3.5M34.8 34.8l3.5 3.5M9.7 9.7l3.5 3.5"/></symbol>
-<symbol id="i-bin" viewBox="0 0 48 48"><path d="M14 10h20l2.5 29a3.5 3.5 0 0 1-3.5 3.8H15a3.5 3.5 0 0 1-3.5-3.8L14 10z" fill="#9fb6cc" opacity=".92"/><rect x="10" y="6.5" width="28" height="4.6" rx="2.3" fill="#7e97ad"/><path d="M19.5 17v18M24 17v18M28.5 17v18" stroke="#6d8499" stroke-width="2.2" stroke-linecap="round"/><path d="M19 10V7.8A2.3 2.3 0 0 1 21.3 5.5h5.4A2.3 2.3 0 0 1 29 7.8V10" fill="none" stroke="#7e97ad" stroke-width="2.4"/></symbol>
+<symbol id="i-bin" viewBox="0 0 48 48"><rect x="4" y="4" width="40" height="40" rx="13" fill="#7d9196"/><path d="M14 17h20M20 17v-3h8v3" fill="none" stroke-linecap="round" stroke-linejoin="round" stroke="#fff" stroke-width="2.600"/><path d="M16 20h16l-1.300 13a2.500 2.500 0 0 1-2.500 2.200h-8.400a2.500 2.500 0 0 1-2.500-2.200z" fill="#fff"/></symbol>
 <symbol id="i-github" viewBox="0 0 24 24"><path d="M12 .5C5.65.5.5 5.65.5 12c0 5.08 3.29 9.39 7.86 10.91.58.1.79-.25.79-.55v-2.17c-3.2.7-3.87-1.37-3.87-1.37-.52-1.33-1.28-1.68-1.28-1.68-1.05-.72.08-.7.08-.7 1.16.08 1.77 1.19 1.77 1.19 1.03 1.77 2.7 1.26 3.36.96.1-.75.4-1.26.73-1.55-2.55-.29-5.23-1.28-5.23-5.68 0-1.26.45-2.28 1.19-3.09-.12-.29-.52-1.46.11-3.05 0 0 .97-.31 3.18 1.18a11.1 11.1 0 0 1 6 0c2.2-1.49 3.17-1.18 3.17-1.18.63 1.59.23 2.76.11 3.05.74.81 1.19 1.83 1.19 3.09 0 4.41-2.69 5.38-5.25 5.66.41.36.78 1.05.78 2.13v3.16c0 .3.21.66.8.55A11.51 11.51 0 0 0 23.5 12C23.5 5.65 18.35.5 12 .5z" fill="currentColor"/></symbol>
 <symbol id="i-linkedin" viewBox="0 0 24 24"><path d="M4.98 3.5a2.5 2.5 0 1 1-.02 5 2.5 2.5 0 0 1 .02-5zM3 9h4v12H3zM9.5 9h3.8v1.7h.05c.53-.95 1.83-1.95 3.75-1.95 4 0 4.75 2.55 4.75 5.9V21h-4v-5.6c0-1.35-.03-3.05-1.9-3.05-1.9 0-2.2 1.45-2.2 2.95V21h-4V9z" fill="currentColor"/></symbol>
 <symbol id="i-insta" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4.2"/><circle cx="17.4" cy="6.6" r="1.3" fill="currentColor" stroke="none"/></symbol>
@@ -918,84 +636,8 @@ input[type=range]::-moz-range-thumb{width:10px;height:10px;border-radius:50%;bac
 <div id="desktop">
   <div id="wall"></div>
 
-  <!-- Floating Classic Portfolio Switcher Button -->
-  <a href="https://mokashkumar.vercel.app" id="classic-mode-pill" title="Return to Standard Portfolio Website">
-    <span class="pill-arrow">&larr;</span>
-    <span>Classic Portfolio</span>
-  </a>
-
-  <!-- Left Minimal Navigation Rail -->
-  <nav id="nav-rail">
-    <button class="rail-btn active" data-app="home" data-tip="Desktop" onclick="Sound.click()"><svg class="ic" width="20" height="20"><use href="#i-copilot"/></svg></button>
-    <button class="rail-btn" data-app="home" data-tip="Home" onclick="Sound.click()"><svg class="ic" width="20" height="20"><use href="#i-home"/></svg></button>
-    <button class="rail-btn" data-app="about" data-tip="About Mokash" onclick="Sound.click();WM.open('about')"><svg class="ic" width="20" height="20"><use href="#i-user"/></svg></button>
-    <button class="rail-btn" data-app="explorer" data-tip="Projects" onclick="Sound.click();WM.open('explorer')"><svg class="ic" width="20" height="20"><use href="#i-brief"/></svg></button>
-    <button class="rail-btn" data-app="skills" data-tip="Skills Matrix" onclick="Sound.click();WM.open('skills')"><svg class="ic" width="20" height="20"><use href="#i-chart"/></svg></button>
-    <button class="rail-btn" data-app="resume" data-tip="Resume" onclick="Sound.click();WM.open('resume')"><svg class="ic" width="20" height="20"><use href="#i-doc"/></svg></button>
-    <button class="rail-btn" data-app="contact" data-tip="Contact" onclick="Sound.click();WM.open('contact')"><svg class="ic" width="20" height="20"><use href="#i-mail"/></svg></button>
-    
-    <div class="rail-bottom">
-      <a href="https://mokashkumar.vercel.app" class="rail-btn" data-tip="&larr; Classic Portfolio" style="text-decoration:none" onclick="Sound.click()"><svg class="ic" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" viewBox="0 0 24 24"><path d="M19 12H5M12 19l-7-7 7-7"/></svg></a>
-      <div class="rail-sep"></div>
-      <button class="rail-btn" data-app="settings" data-tip="Settings" onclick="Sound.click();WM.open('settings')"><svg class="ic" width="20" height="20"><use href="#i-gear"/></svg></button>
-    </div>
-  </nav>
-
-  <!-- Center Hero Presentation / Quick Stats Widget -->
-  <div id="hero-presentation">
-    <div class="hero-sub">Computer Systems Engineering Student</div>
-    <h1 class="hero-name">Mokash Kumar</h1>
-    <div class="hero-title">Software Development &amp; Applied AI</div>
-    <p class="hero-desc">Building practical, production-grade web applications with React, Supabase &amp; Node.js, alongside applied machine learning tools in Python.</p>
-    
-    <div class="hero-actions">
-      <button class="hero-btn primary" onclick="Sound.click();WM.open('copilot')"><svg class="ic" width="16" height="16"><use href="#i-copilot"/></svg> Ask AI Assistant</button>
-      <button class="hero-btn secondary" onclick="Sound.click();WM.open('explorer')"><svg class="ic" width="16" height="16"><use href="#i-brief"/></svg> View Projects</button>
-    </div>
-
-    <!-- Quick App Launcher Grid on Mobile -->
-    <div class="mob-apps-grid">
-      <button class="mob-app-tile highlight" onclick="Sound.click();WM.open('copilot')">
-        <svg class="ic" width="22" height="22"><use href="#i-copilot"/></svg>
-        <span>AI Copilot</span>
-      </button>
-      <button class="mob-app-tile" onclick="Sound.click();WM.open('explorer')">
-        <svg class="ic" width="22" height="22"><use href="#i-folder"/></svg>
-        <span>Projects</span>
-      </button>
-      <button class="mob-app-tile" onclick="Sound.click();WM.open('resume')">
-        <svg class="ic" width="22" height="22"><use href="#i-doc"/></svg>
-        <span>Resume</span>
-      </button>
-      <button class="mob-app-tile" onclick="Sound.click();WM.open('about')">
-        <svg class="ic" width="22" height="22"><use href="#i-user"/></svg>
-        <span>About</span>
-      </button>
-      <button class="mob-app-tile" onclick="Sound.click();WM.open('skills')">
-        <svg class="ic" width="22" height="22"><use href="#i-chart"/></svg>
-        <span>Skills</span>
-      </button>
-      <button class="mob-app-tile" onclick="Sound.click();WM.open('experience')">
-        <svg class="ic" width="22" height="22"><use href="#i-brief"/></svg>
-        <span>Experience</span>
-      </button>
-      <button class="mob-app-tile" onclick="Sound.click();WM.open('terminal')">
-        <svg class="ic" width="22" height="22"><use href="#i-term"/></svg>
-        <span>Terminal</span>
-      </button>
-      <button class="mob-app-tile" onclick="Sound.click();WM.open('contact')">
-        <svg class="ic" width="22" height="22"><use href="#i-mail"/></svg>
-        <span>Contact</span>
-      </button>
-    </div>
-
-    <a href="https://mokashkumar.vercel.app" class="mob-classic-btn" onclick="Sound.click()">
-      <span style="font-size:14px;color:#4cc2ff">&larr;</span>
-      <span>Classic Portfolio (Standard View)</span>
-    </a>
-  </div>
-
-  <div id="icons" style="display:none"></div>
+  <div id="phone"></div>
+  <div id="icons"></div>
   <div id="marquee"></div>
   <div id="snap-preview"></div>
   <div id="windows"></div>
@@ -1028,6 +670,7 @@ input[type=range]::-moz-range-thumb{width:10px;height:10px;border-radius:50%;bac
 <div id="lock" hidden></div>
 <div id="shutdown" hidden></div>
 <div id="boot"></div>
+<noscript><p style="position:relative;z-index:2000;padding:40px;color:#fff">Mokash Kumar, Computer Systems Engineering student. This portfolio needs JavaScript. See the <a style="color:#ffb454" href="https://mokashkumar.vercel.app">classic portfolio</a>.</p></noscript>
 
 <script>
 "use strict";
@@ -1041,7 +684,7 @@ const ic=(n,s=16)=>`<svg class="ic" width="${s}" height="${s}" aria-hidden="true
 const clamp=(v,a,b)=>Math.max(a,Math.min(b,v));
 const isTouch=matchMedia("(pointer:coarse)").matches;
 const isSmall=()=>innerWidth<780;
-const TB=48;
+const TB=64;
 let BOOT_T=Date.now();
 /* declared early — setTheme references these on first run */
 let syncThemeTiles=null,syncQS=null;
@@ -1108,17 +751,17 @@ const DATA={
     {
       id:"ai-portfolio",
       name:"AI-Powered Interactive Portfolio",
-      tag:"Conversational AI / LLM Knowledge System & Windows 11 Desktop UI",
+      tag:"Conversational AI / LLM Knowledge System & Desktop-Style Interface",
       live:"https://mokash-ai.vercel.app/",
       github:"https://github.com/mokashkumar1/Ai-Portfolio",
       desc:[
         "A portfolio designed to be talked to rather than simply read, allowing recruiters to ask natural-language questions about skills, projects, education, and resume background.",
-        "Engineering Highlights: Combines a full Windows 11 desktop GUI in vanilla JavaScript with a FastAPI serverless backend. Uses strict anti-hallucination grounding prompts, Pydantic structured profile models, Server-Sent Events (SSE) streaming responses, and pre-cached metadata for instant zero-latency responses on Vercel."
+        "Engineering Highlights: Combines a full desktop-style interface in vanilla JavaScript with a FastAPI serverless backend. Uses strict anti-hallucination grounding prompts, Pydantic structured profile models, Server-Sent Events (SSE) streaming responses, and pre-cached metadata for instant zero-latency responses on Vercel."
       ],
       hi:[
         "Strict anti-hallucination prompt architecture keeping answers strictly grounded in verified profile data",
         "Real-time token streaming with Server-Sent Events (SSE) and low-latency Groq inference",
-        "Complete Windows 11 desktop UI with window manager, File Explorer, Terminal, and VS Code simulation",
+        "Complete desktop-style interface with window manager, file explorer, terminal and code viewer",
         "Serverless deployment on Vercel with structured Pydantic caching for sub-second startup times"
       ],
       stack:["Python","FastAPI","Groq LLM","Pydantic","Vanilla JS","SSE Streaming","Vercel"]
@@ -1161,68 +804,28 @@ const DATA={
 };
 
 /* ================================================================
-   wallpapers (Official Windows 11 Bloom & Procedural SVGs)
+   wallpapers (original, procedural SVG)
 ================================================================ */
-const PETAL="M0 -290 C 150 -250 205 -75 92 42 C 55 88 18 132 0 175 C -18 132 -55 88 -92 42 C -205 -75 -150 -250 0 -290 Z";
+const ridge=(y,a,p,k)=>{let d=`M0 1080V${y}`;for(let x=0;x<=1920;x+=60)d+=`L${x} ${(y+Math.sin(x/k+p)*a+Math.sin(x/(k*.43)+p*2.1)*a*.35).toFixed(1)}`;return d+"V1080Z"};
 const WALLS={
-  bloom:{name:"Windows 11 Dark Bloom",img:"assets/wallpaper-dark.png"},
-  bloomSvg:{name:"Bloom SVG",fn:dark=>{
-    const d=dark;
-    const petals=[1,.66,1.12,.8,.94,.7].map((s,i)=>
-      `<use href="#ptl" transform="rotate(${i*60}) scale(${s})" fill="url(#pg)" opacity="${d?.55:.5}"/>`+
-      `<use href="#ptl" transform="rotate(${i*60+30}) scale(${s*.55})" fill="url(#pg)" opacity="${d?.34:.3}"/>`).join("");
-    return `<svg viewBox="0 0 1920 1080" preserveAspectRatio="xMidYMid slice">
-      <defs>
-        <radialGradient id="wbg" cx="50%" cy="44%" r="80%"><stop offset="0" stop-color="${d?"#0e2148":"#dce9fa"}"/><stop offset=".55" stop-color="${d?"#060d1f":"#b7d1ee"}"/><stop offset="1" stop-color="${d?"#02060f":"#9cc0e6"}"/></radialGradient>
-        <linearGradient id="pg" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="${d?"#8fd8ff":"#6da9ec"}"/><stop offset=".55" stop-color="${d?"#2b62c9":"#3f7fd6"}"/><stop offset="1" stop-color="${d?"#0a1f52":"#8fbcee"}" stop-opacity="${d?".12":".35"}"/></linearGradient>
-        <linearGradient id="pg2" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="${d?"#eaf7ff":"#ffffff"}" stop-opacity=".95"/><stop offset="1" stop-color="#2b62c9" stop-opacity="0"/></linearGradient>
-        <radialGradient id="core"><stop offset="0" stop-color="${d?"#bfe9ff":"#ffffff"}" stop-opacity=".9"/><stop offset="1" stop-color="#2b62c9" stop-opacity="0"/></radialGradient>
-        <filter id="bl1" x="-40%" y="-40%" width="180%" height="180%"><feGaussianBlur stdDeviation="2"/></filter>
-        <filter id="bl2" x="-60%" y="-60%" width="220%" height="220%"><feGaussianBlur stdDeviation="28"/></filter>
-        <path id="ptl" d="${PETAL}"/>
-      </defs>
-      <rect width="1920" height="1080" fill="url(#wbg)"/>
-      <g filter="url(#bl2)" opacity="${d?.5:.6}">
-        <circle cx="300" cy="210" r="110" fill="${d?"#1c4a9e":"#ffffff"}" opacity=".35"/>
-        <circle cx="1690" cy="820" r="140" fill="${d?"#123a86":"#ffffff"}" opacity=".3"/>
-        <circle cx="1500" cy="170" r="80" fill="${d?"#2b62c9":"#ffffff"}" opacity=".25"/>
-      </g>
-      <g transform="translate(960 545)">
-        <circle r="150" fill="url(#core)" filter="url(#bl2)"/>
-        <g style="mix-blend-mode:${d?"screen":"multiply"}"><animateTransform attributeName="transform" type="rotate" from="0" to="360" dur="200s" repeatCount="indefinite"/>${petals}</g>
-        <use href="#ptl" transform="scale(.34)" fill="url(#pg2)" filter="url(#bl1)" style="mix-blend-mode:${d?"screen":"normal"}"/>
-        <circle r="58" fill="url(#core)"/>
-      </g></svg>`}},
-  flow:{name:"Flow",fn:()=>`<svg viewBox="0 0 1920 1080" preserveAspectRatio="xMidYMid slice">
-      <defs><linearGradient id="fbg" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#04141c"/><stop offset="1" stop-color="#010608"/></linearGradient>
-      ${[0,1,2,3,4].map(i=>`<linearGradient id="wv${i}" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#0e5f6b" stop-opacity="0"/><stop offset=".5" stop-color="#17a3a0" stop-opacity="${.32-i*.05}"/><stop offset="1" stop-color="#0e5f6b" stop-opacity="0"/></linearGradient>`).join("")}</defs>
-      <rect width="1920" height="1080" fill="url(#fbg)"/>
-      ${[0,1,2,3,4].map(i=>`<path d="M-100 ${520+i*130} C 400 ${430+i*130}, 800 ${640+i*130}, 1300 ${520+i*130} S 2000 ${470+i*130}, 2100 ${560+i*130} V 1200 H -100 Z" fill="url(#wv${i})"/>`).join("")}
-      <circle cx="1450" cy="240" r="180" fill="#0d3a4a" opacity=".55" style="filter:blur(60px)"/></svg>`},
-  slate:{name:"Slate",fn:()=>`<svg viewBox="0 0 1920 1080" preserveAspectRatio="xMidYMid slice">
-      <defs><radialGradient id="sg" cx="50%" cy="40%" r="90%"><stop offset="0" stop-color="#23262c"/><stop offset="1" stop-color="#101216"/></radialGradient></defs>
-      <rect width="1920" height="1080" fill="url(#sg)"/>
-      <path d="M-50 830 C 500 760, 900 900, 1450 810 S 2000 860, 2100 800" fill="none" stroke="#4cc2ff" stroke-width="1.5" opacity=".35"/>
-      <path d="M-50 860 C 500 790, 900 930, 1450 840 S 2000 890, 2100 830" fill="none" stroke="#4cc2ff" stroke-width="1" opacity=".15"/></svg>`}
+  indus:{name:"Indus Dusk",fn:d=>{
+    const sky=d?["#0c1d27","#1f4550","#c9774f"]:["#a9cfd0","#dfe6d6","#f6cf9b"];
+    const hills=d?["#7b4a4a","#4a3c47","#28373f","#172a32","#0e1d24"]:["#e2a679","#c58d74","#7f9a94","#4f7d7b","#2f5f62"];
+    return `<svg viewBox="0 0 1920 1080" preserveAspectRatio="xMidYMid slice"><defs><linearGradient id="isk" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="${sky[0]}"/><stop offset=".42" stop-color="${sky[1]}"/><stop offset=".68" stop-color="${sky[2]}"/></linearGradient>
+      <linearGradient id="irv" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="${d?"#ffb454":"#fff3dc"}"/><stop offset="1" stop-color="${d?"#b5623f":"#f0c48e"}"/></linearGradient></defs>
+      <rect width="1920" height="1080" fill="url(#isk)"/><circle cx="1330" cy="560" r="118" fill="${d?"#ffc67d":"#fff6e3"}"/>
+      ${hills.map((c,i)=>(i===3?`<path d="M1290 772C1150 800 1500 838 1310 876S820 926 1010 1000 760 1060 700 1080H1330C1290 1040 1480 1010 1450 960S1690 890 1600 846 1400 800 1330 772Z" fill="url(#irv)" opacity=".85"/>`:"")+`<path d="${ridge([640,705,770,900,985][i],[46,40,30,34,26][i],[.4,2.1,4,1.2,3.3][i],[250,210,300,230,270][i])}" fill="${c}"/>`).join("")}</svg>`}},
+  contours:{name:"Contours",fn:d=>`<svg viewBox="0 0 1920 1080" preserveAspectRatio="xMidYMid slice"><rect width="1920" height="1080" fill="${d?"#10222a":"#efe7d8"}"/>
+      ${Array.from({length:17},(_,i)=>{const r=60+i*68;let p="";for(let a=0;a<=360;a+=6){const t=a*Math.PI/180,q=r*(1+.16*Math.sin(3*t+i*.17)+.08*Math.cos(5*t-i*.2));p+=(a?"L":"M")+(1260+q*1.25*Math.cos(t)).toFixed(0)+" "+(470+q*Math.sin(t)).toFixed(0)}return `<path d="${p}Z" fill="none" stroke="${i%5===0?(d?"#ffb454":"#b25c08"):(d?"#58b3a8":"#2c7a78")}" stroke-width="${i%5===0?2:1.3}" opacity="${i%5===0?.55:.3}"/>`}).join("")}</svg>`},
+  plain:{name:"Plain",fn:d=>`<svg viewBox="0 0 1920 1080" preserveAspectRatio="none"><rect width="1920" height="1080" fill="${d?"#152a32":"#cfddd9"}"/></svg>`}
 };
-let curWall=store.get("mk-wall")||"bloom";
+let curWall=WALLS[store.get("mk-wall")]?store.get("mk-wall"):"indus";
 function setWall(id){
   curWall=id; store.set("mk-wall",id);
-  const w=WALLS[id]||WALLS.bloom;
-  const wallEl=$("#wall");
-  if(w.img){
-    wallEl.innerHTML="";
-    wallEl.style.backgroundImage=`url('${w.img}')`;
-    wallEl.style.backgroundSize="cover";
-    wallEl.style.backgroundPosition="center";
-    wallEl.style.backgroundRepeat="no-repeat";
-  } else {
-    wallEl.style.backgroundImage="none";
-    wallEl.innerHTML=w.fn(document.body.dataset.theme!=="light");
-  }
+  $("#wall").innerHTML=(WALLS[id]||WALLS.indus).fn(document.body.dataset.theme!=="light");
 }
 function setTheme(t){ document.body.dataset.theme=t; store.set("mk-theme",t);
-  if(curWall==="bloomSvg")setWall("bloomSvg"); if(syncThemeTiles)syncThemeTiles() }
+  setWall(curWall); if(syncThemeTiles)syncThemeTiles() }
 setTheme(store.get("mk-theme")||"dark"); setWall(curWall);
 
 /* ================================================================
@@ -1274,21 +877,20 @@ const WM={wins:new Map(),z:20,n:0,focused:null,
     if(isSmall()){X=6;Y=6;W=innerWidth-12;H=innerHeight-TB-12}
     else{
       if(id==="copilot"){
-        // Docked on the right side taking full vertical height as in reference (Image 1)
+        /* docked on the right, full height */
         W=clamp(450, 360, Math.floor(innerWidth*0.35));
         H=innerHeight-TB-24;
         X=innerWidth-W-14;
         Y=12;
+      } else if(id==="welcome"){
+        X=Math.max(8,(innerWidth-W)/2+(innerWidth<1300?50:0));X=Math.min(X,innerWidth-W-8);Y=Math.max(8,(innerHeight-TB-H)/2);
       } else {
         const off=(this.n++%6)*28;
         X=clamp((innerWidth-W)/2-70+off,8,Math.max(8,innerWidth-W-8));
         Y=clamp((innerHeight-TB-H)/2-50+off,6,Math.max(6,innerHeight-TB-H-6));
       }
     }
-    const titleHtml = id === "copilot"
-      ? `AI Assistant <span style="font-size:11px;color:#4cc2ff;margin-left:8px;font-weight:500;opacity:0.9">• Always here to help</span>`
-      : app.t;
-    w.innerHTML=`<div class="tbar"><span class="t-ic">${ic(app.i,16)}</span><span class="t-title">${titleHtml}</span>
+    w.innerHTML=`<div class="tbar"><span class="t-ic">${ic(app.i,16)}</span><span class="t-title">${app.t}</span>
       <div class="caps"><button class="cap" data-a="min" title="Minimize">${ic("min",10)}</button>
       <button class="cap" data-a="max" title="Maximize">${ic("max",10)}</button>
       <button class="cap cls" data-a="close" title="Close">${ic("x",10)}</button></div></div>
@@ -1386,7 +988,7 @@ const WM={wins:new Map(),z:20,n:0,focused:null,
     h.addEventListener("pointerdown",e=>{ if(isSmall())return; e.stopPropagation();
       const d=h.dataset.d,sx=e.clientX,sy=e.clientY,r=this.rectOf(rec);
       h.setPointerCapture(e.pointerId);
-      const mv=ev=>{const dx=ev.clientX-sx,dy=ev.clientY-sy;let{l,t,w,hh}=r;
+      const mv=ev=>{const dx=ev.clientX-sx,dy=ev.clientY-sy;let{l,t,w,h:hh}=r;
         if(d.includes("e"))w=Math.max(rec.minW,r.w+dx);
         if(d.includes("s"))hh=Math.max(rec.minH,r.h+dy);
         if(d.includes("w")){w=Math.max(rec.minW,r.w-dx);l=r.l+(r.w-w)}
@@ -1416,11 +1018,29 @@ addEventListener("keydown",e=>{
    app registry + renderers
 ================================================================ */
 const APPS={};
+/* open the assistant and send it a question */
+function askAI(q){ WM.open("copilot"); setTimeout(()=>{const i=$("#ch-i");if(i&&q){i.value=q;i.form.requestSubmit()}},350) }
+
+/* ---- Welcome ---- */
+APPS.welcome={t:"Welcome",i:"hello",w:860,h:560,min:[620,420],render(body){
+  const blurb={"resume-analyzer":"Scores a resume against a job description and explains the gaps.","ai-portfolio":"This site: a portfolio you can talk to, with answers grounded in real data.",snapstitch:"Combines code screenshots side by side, straight to the clipboard."};
+  body.innerHTML=`<div class="wl"><div class="wl-me">
+      <div class="about-av">MK</div><h1>${DATA.name}</h1><div class="wl-role">Software Development &amp; Applied AI</div>
+      <p>Computer Systems Engineering student at MUET, building practical web applications and applied AI tools in Python and JavaScript. Open to internships.</p>
+      <div class="wl-act"><button class="btn" data-o="resume">View resume</button><button class="btn ghost" data-o="contact">Contact me</button></div>
+      <div class="wl-link"><a href="${DATA.github.url}" target="_blank" rel="noopener">GitHub</a><a href="${DATA.linkedin.url}" target="_blank" rel="noopener">LinkedIn</a><a href="https://mokashkumar.vercel.app">Classic portfolio</a></div></div>
+    <div class="wl-pj"><h2>Selected projects</h2>
+      ${DATA.projects.map(p=>`<button class="wl-p" data-pj="${p.id}">${ic("folder",34)}<span><b>${p.name}</b><small>${blurb[p.id]||p.tag}</small><em>${p.stack.slice(0,4).join(", ")}</em></span></button>`).join("")}
+      <button class="wl-ask" data-o="copilot">${ic("ai",26)}<span>Have a question? Ask my AI assistant</span></button></div></div>`;
+  body.querySelectorAll("[data-o]").forEach(b=>b.onclick=()=>{Sound.click();WM.open(b.dataset.o)});
+  body.querySelectorAll("[data-pj]").forEach(b=>b.onclick=()=>{Sound.click();openProject(b.dataset.pj)})}};
+let exNav=null;
+function openProject(id){ WM.open("explorer"); if(exNav)exNav(id) }
 
 /* ---- Copilot (AI Assistant) ---- */
 APPS.copilot={
   t:"AI Assistant",
-  i:"copilot",
+  i:"ai",
   w:440,
   h:620,
   min:[340,420],
@@ -1482,66 +1102,70 @@ APPS.copilot={
 };
 
 /* ---- File Explorer ---- */
-APPS.explorer={t:"File Explorer — Projects",i:"folder",w:880,h:560,min:[560,380],render(body){
+APPS.explorer={t:"File Explorer",i:"folder",w:920,h:580,min:[560,380],render(body){
   body.innerHTML=`<div class="app-ex">
     <div class="ex-top">
       <button class="cbtn" data-n="back" title="Back">${ic("chevl",16)}</button>
       <button class="cbtn" data-n="fwd" title="Forward">${ic("chevr",16)}</button>
       <button class="cbtn" data-n="up" title="Up">${ic("up",15)}</button>
-      <div class="crumbs sel-text" id="ex-cr"></div>
+      <div class="crumbs" id="ex-cr"></div>
+      <input class="ex-find" id="ex-f" placeholder="Search folder" aria-label="Search this folder">
     </div>
-    <div class="ex-main">
-      <div class="ex-side" id="ex-side"></div>
-      <div class="ex-view" id="ex-v"></div>
-    </div></div>`;
-  const v=body.querySelector("#ex-v"),cr=body.querySelector("#ex-cr"),side=body.querySelector("#ex-side");
-  const hist=["home"]; let hi=0;
-  const NAMES={home:"Home",projects:"Projects","resume-analyzer":"AI Resume Analyzer","ai-portfolio":"AI Interactive Portfolio",snapstitch:"SnapStitch"};
-  const PARENT={projects:"home","resume-analyzer":"projects","ai-portfolio":"projects",snapstitch:"projects"};
-  function sideRender(cur){ side.innerHTML=`<h5>Quick access</h5>
-    <button class="ex-n ${cur==="home"?"on":""}" data-g="home">${ic("folder",17)}Home</button>
-    <button class="ex-n ${["projects","resume-analyzer","ai-portfolio","snapstitch"].includes(cur)?"on":""}" data-g="projects">${ic("folder",17)}Projects</button>
-    <h5>This PC</h5>
-    <button class="ex-n" data-o="resume">${ic("doc",17)}Resume.docx</button>
-    <button class="ex-n" data-o="notepad">${ic("doc",17)}README.txt</button>`}
-  function crumbs(){ cr.innerHTML=hist.slice(0,hi+1).map((p,i)=>
-      `${i?'<span class="cs">›</span>':""}<button data-c="${p}">${NAMES[p]||p}</button>`).join("");
-    cr.querySelectorAll("[data-c]").forEach(b=>b.onclick=()=>{hi=hist.indexOf(b.dataset.c);go(hist[hi])})}
-  function item(icon,label,sub,act){ const d=el("button","ex-item",`${ic(icon,44)}<span>${label}</span>`);d.title=sub||label;d.onclick=act;return d}
+    <div class="ex-cmd">
+      <button class="ex-c" data-vw="icons">Icons</button><button class="ex-c" data-vw="details">Details</button>
+      <button class="ex-c" id="ex-ask" style="margin-left:auto">${ic("copilot",15)}Ask AI about this</button></div>
+    <div class="ex-main"><div class="ex-side" id="ex-side"></div><div class="ex-view" id="ex-v"></div></div>
+    <div class="ex-stat" id="ex-st"></div></div>`;
+  const q=x=>body.querySelector(x), v=q("#ex-v"),cr=q("#ex-cr"),side=q("#ex-side"),find=q("#ex-f");
+  const hist=["home"]; let hi=0, vw=store.get("mk-view")||"icons";
+  const proj=id=>DATA.projects.find(x=>x.id===id);
+  const name=p=>p==="home"?"Home":p==="projects"?"Projects":proj(p).name;
+  const parent=p=>p==="home"?null:p==="projects"?"home":"projects";
+  const entries=p=>p==="home"?[
+      {i:"folder",n:"Projects",ty:"Folder",d:`${DATA.projects.length} projects`,act:()=>nav("projects")},
+      {i:"doc",n:"Resume.docx",ty:"Document",d:"View or download",act:()=>WM.open("resume")},
+      {i:"note",n:"README.txt",ty:"Text file",d:"Tips for this desktop",act:()=>WM.open("notepad")}]
+    :DATA.projects.map(pr=>({i:"folder",n:pr.name,ty:"Project",d:pr.stack.slice(0,3).join(", "),act:()=>nav(pr.id)}));
+  function list(p){ const f=find.value.toLowerCase().trim(), es=entries(p).filter(e=>(e.n+e.d).toLowerCase().includes(f));
+    if(!es.length)v.innerHTML=`<div class="ex-none">Nothing here matches "${esc(find.value)}".</div>`;
+    else if(vw==="details")v.innerHTML=`<table class="ex-tab"><thead><tr><th>Name</th><th>Type</th><th>Details</th></tr></thead><tbody>${es.map((e,i)=>`<tr><td><button data-e="${i}">${ic(e.i,22)}${e.n}</button></td><td>${e.ty}</td><td>${e.d}</td></tr>`).join("")}</tbody></table>`;
+    else v.innerHTML=`<div class="ex-grid">${es.map((e,i)=>`<button class="ex-item" data-e="${i}" title="${esc(e.d)}">${ic(e.i,48)}<span>${e.n}</span></button>`).join("")}</div>`;
+    v.querySelectorAll("[data-e]").forEach(b=>b.onclick=()=>{Sound.click();es[+b.dataset.e].act()});
+    q("#ex-st").textContent=`${es.length} item${es.length===1?"":"s"}` }
   function go(p){
-    sideRender(p); crumbs();
-    body.querySelector("[data-n=back]").disabled=hi===0;
-    body.querySelector("[data-n=fwd]").disabled=hi>=hist.length-1;
-    body.querySelector("[data-n=up]").disabled=!PARENT[p];
-    if(p==="home"){ v.innerHTML=`<div class="ex-grid"></div>`;
-      const g=v.firstChild;
-      g.appendChild(item("folder","Projects","3 flagship items",()=>nav("projects")));
-      g.appendChild(item("doc","Resume.docx","Word document",()=>WM.open("resume")));
-      g.appendChild(item("doc","README.txt","Plain text",()=>WM.open("notepad")))}
-    else if(p==="projects"){ v.innerHTML=`<div class="ex-grid"></div>`; const g=v.firstChild;
-      DATA.projects.forEach(pr=>g.appendChild(item("folder",pr.name,pr.tag,()=>nav(pr.id))))}
-    else{ const pr=DATA.projects.find(x=>x.id===p);
-      v.innerHTML=`<div class="pj-view sel-text"><h2>${pr.name}</h2><div class="pj-tag">${pr.tag}</div>
-        ${pr.desc.map(d=>`<p>${d}</p>`).join("")}
-        <ul>${pr.hi.map(h=>`<li>${h}</li>`).join("")}</ul>
-        <div class="tagrow">${pr.stack.map(s=>`<span class="tag">${s}</span>`).join("")}</div>
-        <div style="display:flex;align-items:center;gap:10px;margin-top:16px;flex-wrap:wrap">
-          ${pr.live ? `<a class="btn primary" href="${pr.live}" target="_blank" rel="noopener" style="background:#0067c0;color:#fff;display:inline-flex;align-items:center;gap:7px;padding:8px 18px;font-weight:600">${ic("ext",15)}Live Demo (${pr.live.replace('https://','')})</a>` : ''}
-          <a class="btn" href="${pr.github}" target="_blank" rel="noopener" style="display:inline-flex;align-items:center;gap:7px;padding:8px 18px">${ic("github",15)}View Code</a>
-          <a class="btn ghost" href="${DATA.linkedin.url}" target="_blank" rel="noopener" style="padding:8px 18px">LinkedIn</a>
-        </div></div>`}}
-  function nav(p){ if(hist[hi]===p){go(p);return}
-    hist.length=hi+1; hist.push(p); hi=hist.length-1; go(p) }
-  body.querySelector("[data-n=back]").onclick=()=>{if(hi>0){hi--;go(hist[hi])}};
-  body.querySelector("[data-n=fwd]").onclick=()=>{if(hi<hist.length-1){hi++;go(hist[hi])}};
-  body.querySelector("[data-n=up]").onclick=()=>{const p=PARENT[hist[hi]];if(p)nav(p)};
+    const path=[];for(let x=p;x;x=parent(x))path.unshift(x);
+    cr.innerHTML=path.map((x,i)=>`${i?'<span class="cs">›</span>':""}<button data-c="${x}">${name(x)}</button>`).join("");
+    cr.querySelectorAll("[data-c]").forEach(b=>b.onclick=()=>nav(b.dataset.c));
+    const nb=(x,l)=>`<button class="ex-n ${p===x?"on":""}" data-g="${x}">${ic("folder",18)}${l}</button>`;
+    side.innerHTML=nb("home","Home")+nb("projects","Projects")+DATA.projects.map(x=>nb(x.id,x.name)).join("")
+      +`<button class="ex-n" data-o="resume">${ic("doc",18)}Resume.docx</button>`;
+    q("[data-n=back]").disabled=hi===0; q("[data-n=fwd]").disabled=hi>=hist.length-1; q("[data-n=up]").disabled=!parent(p);
+    const pr=proj(p); find.disabled=!!pr;
+    body.querySelectorAll("[data-vw]").forEach(b=>{b.classList.toggle("on",b.dataset.vw===vw);b.hidden=!!pr});
+    v.scrollTop=0;
+    if(!pr){list(p);return}
+    const rel=/\/releases\//.test(pr.live);
+    v.innerHTML=`<div class="pj-view sel-text"><h2>${pr.name}</h2><div class="pj-tag">${pr.tag}</div>
+      <div class="pj-act">${pr.live?`<a class="btn" href="${pr.live}" target="_blank" rel="noopener">${ic("ext",15)}${rel?"Download release":"Open live demo"}</a>`:""}
+        <a class="btn ghost" href="${pr.github}" target="_blank" rel="noopener">${ic("github",15)}View code</a></div>
+      ${pr.desc.map(d=>`<p>${d.replace(/^Engineering Highlights:\s*/,"")}</p>`).join("")}
+      <h3>Highlights</h3><ul>${pr.hi.map(h=>`<li>${h}</li>`).join("")}</ul>
+      <h3>Built with</h3><div class="tagrow">${pr.stack.map(x=>`<span class="tag">${x}</span>`).join("")}</div></div>`;
+    q("#ex-st").textContent=pr.stack.length+" technologies" }
+  function nav(p){ find.value=""; if(hist[hi]!==p){hist.length=hi+1;hist.push(p);hi=hist.length-1} go(p) }
+  q("[data-n=back]").onclick=()=>{if(hi>0){hi--;find.value="";go(hist[hi])}};
+  q("[data-n=fwd]").onclick=()=>{if(hi<hist.length-1){hi++;find.value="";go(hist[hi])}};
+  q("[data-n=up]").onclick=()=>{const p=parent(hist[hi]);if(p)nav(p)};
+  find.oninput=()=>list(hist[hi]);
+  body.querySelectorAll("[data-vw]").forEach(b=>b.onclick=()=>{Sound.click();vw=b.dataset.vw;store.set("mk-view",vw);go(hist[hi])});
+  q("#ex-ask").onclick=()=>{Sound.click();const pr=proj(hist[hi]);askAI(pr?`Explain ${pr.name}`:"What kind of projects has he built?")};
   side.addEventListener("click",e=>{const b=e.target.closest("[data-g],[data-o]");if(!b)return;Sound.click();
     if(b.dataset.g)nav(b.dataset.g);else WM.open(b.dataset.o)});
-  go("home");
+  exNav=nav; go("home");
 }};
 
 /* ---- README / Notepad ---- */
-APPS.notepad={t:"README.txt — Notepad",i:"doc",w:560,h:440,min:[380,280],render(body){
+APPS.notepad={t:"README.txt — Notes",i:"note",w:560,h:440,min:[380,280],render(body){
   body.innerHTML=`<div class="app-note"><textarea readonly spellcheck="false" class="sel-text">Welcome to Mokash's desktop!
 =================================
 
@@ -1550,32 +1174,30 @@ A few things worth trying:
   * Double-click any desktop icon (single tap on touch screens).
   * Right-click the desktop for a context menu.
   * Drag a window against the top edge to maximize it — or hover
-    the maximize button for Windows 11 snap layouts.
+    the maximize button for snap layouts.
   * Open the Terminal and type "help" (or "neofetch").
-  * Ask Copilot anything about Mokash. Say "open projects" and
+  * Ask the AI Assistant about Mokash. Say "open projects" and
     watch it launch an app for you.
 
 Everything here — the window manager, the taskbar, the AI
 assistant — is vanilla HTML, CSS and JavaScript. No heavy frameworks.</textarea></div>`}};
 
 /* ---- Skills ---- */
-APPS.skills={t:"Skills Matrix",i:"chart",w:680,h:540,min:[460,380],render(body){
+APPS.skills={t:"Skills",i:"chart",w:680,h:540,min:[460,380],render(body){
   body.innerHTML=`<div class="app-pad">
-    ${DATA.skills.map(c=>`<div class="sk-cat"><h3>${c.cat}</h3>
-      ${c.items.map(([n,p])=>`<div class="sk-row"><span>${n}</span><div class="sk-bar"><i data-p="${p}"></i></div><span class="sk-pct">${p}%</span></div>`).join("")}</div>`).join("")}
-    <div class="sk-note">Currently learning: Machine Learning fundamentals, Next.js App Router, and conversational AI assistants.</div></div>`;
-  requestAnimationFrame(()=>requestAnimationFrame(()=>
-    body.querySelectorAll(".sk-bar i").forEach(b=>b.style.width=b.dataset.p+"%")))}};
+    ${DATA.skills.map(c=>`<div class="sk-cat"><h3>${c.cat}</h3><div class="sk-chips">${c.items.map(([n])=>`<span>${n}</span>`).join("")}</div></div>`).join("")}
+    <div class="sk-cat"><h3>Certifications</h3>${DATA.certifications.map(c=>`<div class="about-li">${ic("check",15)}<span>${c}</span></div>`).join("")}</div>
+    <div class="sk-note">Currently learning: Machine Learning fundamentals, Next.js App Router, and conversational AI assistants.</div></div>`}};
 
 /* ---- Experience ---- */
-APPS.experience={t:"Experience & Timeline",i:"brief",w:640,h:560,min:[420,380],render(body){
+APPS.experience={t:"Experience",i:"brief",w:640,h:560,min:[420,380],render(body){
   body.innerHTML=`<div class="app-pad"><div class="tl">
     ${DATA.experience.map(x=>`<div class="tl-item"><div class="tl-when">${x.when}</div>
       <h3>${x.title}</h3><h4>${x.org}</h4><ul>${x.b.map(b=>`<li>${b}</li>`).join("")}</ul></div>`).join("")}
   </div></div>`}};
 
 /* ---- About Me ---- */
-APPS.about={t:"About Me — Mokash Kumar",i:"info",w:760,h:540,min:[480,400],render(body){
+APPS.about={t:"About Me",i:"me",w:760,h:540,min:[480,400],render(body){
   body.innerHTML=`<div class="app-pad sel-text">
     <div class="about-hero">
       <div class="about-av">MK</div>
@@ -1584,7 +1206,7 @@ APPS.about={t:"About Me — Mokash Kumar",i:"info",w:760,h:540,min:[480,400],ren
     <div class="about-cols">
       <div><h3>Right now</h3>
         <div class="about-li">${ic("check",15)}<span><b>AI Resume Analyzer</b> — structured LLM job fit pipeline with Pydantic validation</span></div>
-        <div class="about-li">${ic("check",15)}<span><b>AI Interactive Portfolio</b> — conversational knowledge interface &amp; Windows 11 desktop</span></div>
+        <div class="about-li">${ic("check",15)}<span><b>AI Interactive Portfolio</b> — conversational knowledge interface and desktop</span></div>
         <div class="about-li">${ic("check",15)}<span><b>SnapStitch</b> — Windows desktop utility for automatic screenshot compositing</span></div>
         <h3 style="margin-top:20px">Explore</h3>
         <div style="display:flex;gap:10px;flex-wrap:wrap">
@@ -1620,13 +1242,13 @@ APPS.resume={t:"Resume — Mokash Kumar",i:"doc",w:800,h:640,min:[420,380],rende
         <span id="rz-v">100%</span>
         <button class="cbtn" id="rz-i" title="Zoom in">${ic("max",10)}</button>
       </div>
-      <button class="btn" style="margin-left:14px;padding:7px 16px;font-size:12px;background:#0067c0;color:#fff;border-radius:6px;font-weight:600" id="rz-dl">${ic("doc",13)}Download .docx</button>
+      <button class="btn" style="margin-left:14px;padding:7px 16px;font-size:12px;" id="rz-dl">${ic("doc",13)}Download .docx</button>
     </div>
     <div class="res-scroll">
       <div class="res-page sel-text">
         <h1 style="font-size:1.85em;font-weight:750;letter-spacing:-0.02em;margin-bottom:4px;color:#111">MOKASH KUMAR</h1>
-        <div style="font-size:0.95em;font-weight:600;color:#0067c0;margin-bottom:6px">Computer Systems Engineering Student | Software Development &amp; Applied AI</div>
-        <div class="r-ct" style="font-size:0.85em;color:#555;margin-bottom:18px">Hyderabad, Sindh, Pakistan &nbsp;|&nbsp; <a href="mailto:mokshkumar38@gmail.com" style="color:#0067c0;text-decoration:none">mokshkumar38@gmail.com</a> &nbsp;|&nbsp; <a href="https://www.linkedin.com/in/mokashkumar" target="_blank" style="color:#0067c0;text-decoration:none">LinkedIn</a> &nbsp;|&nbsp; <a href="https://github.com/mokashkumar1" target="_blank" style="color:#0067c0;text-decoration:none">GitHub</a> &nbsp;|&nbsp; <a href="https://mokash-ai.vercel.app" target="_blank" style="color:#0067c0;text-decoration:none">Portfolio</a></div>
+        <div style="font-size:0.95em;font-weight:600;color:#8a4b08;margin-bottom:6px">Computer Systems Engineering Student | Software Development &amp; Applied AI</div>
+        <div class="r-ct" style="font-size:0.85em;color:#555;margin-bottom:18px">Hyderabad, Sindh, Pakistan &nbsp;|&nbsp; <a href="mailto:mokshkumar38@gmail.com" style="color:#8a4b08;text-decoration:none">mokshkumar38@gmail.com</a> &nbsp;|&nbsp; <a href="https://www.linkedin.com/in/mokashkumar" target="_blank" style="color:#8a4b08;text-decoration:none">LinkedIn</a> &nbsp;|&nbsp; <a href="https://github.com/mokashkumar1" target="_blank" style="color:#8a4b08;text-decoration:none">GitHub</a> &nbsp;|&nbsp; <a href="https://mokash-ai.vercel.app" target="_blank" style="color:#8a4b08;text-decoration:none">Portfolio</a></div>
         
         <h2>SUMMARY</h2>
         <p style="font-size:0.92em;line-height:1.65;color:#333;margin-bottom:1.1em">Computer Systems Engineering student building practical web applications and applied AI/ML systems in Python and JavaScript. Shipped projects for AI resume assessment, conversational knowledge interfaces, and Windows desktop utilities with a focus on strict schema validation, thread safety, and testable system architecture. Seeking software engineering and AI/ML internships.</p>
@@ -1636,19 +1258,19 @@ APPS.resume={t:"Resume — Mokash Kumar",i:"doc",w:800,h:640,min:[420,380],rende
         <div class="r-tags" style="color:#555;font-weight:500;margin-bottom:1.1em">Mehran University of Engineering and Technology (MUET), Jamshoro</div>
         
         <h2>SELECTED PROJECTS</h2>
-        <h3>AI Resume Analyzer &nbsp;<span style="font-weight:400;color:#666">| Python, Flask, Groq API, Pydantic, pypdf, Render</span><span class="r-when"><a href="https://github.com/mokashkumar1/resume-analyzer" target="_blank" style="color:#0067c0;text-decoration:none;font-weight:600">Code</a> &nbsp;|&nbsp; <a href="https://ai-resume-analyzer-y4ns.onrender.com" target="_blank" style="color:#0067c0;text-decoration:none;font-weight:600">Live</a></span></h3>
+        <h3>AI Resume Analyzer &nbsp;<span style="font-weight:400;color:#666">| Python, Flask, Groq API, Pydantic, pypdf, Render</span><span class="r-when"><a href="https://github.com/mokashkumar1/resume-analyzer" target="_blank" style="color:#8a4b08;text-decoration:none;font-weight:600">Code</a> &nbsp;|&nbsp; <a href="https://ai-resume-analyzer-y4ns.onrender.com" target="_blank" style="color:#8a4b08;text-decoration:none;font-weight:600">Live</a></span></h3>
         <ul style="margin-bottom:1em">
           <li>Engineered an automated parsing &amp; evaluation pipeline extracting structured job fit scores and skill gaps from uploaded PDF/DOCX resumes.</li>
           <li>Implemented strict Pydantic v2 schemas preventing schema drift and isolated memory file buffers for secure post-request cleanup.</li>
         </ul>
 
-        <h3>AI-Powered Interactive Portfolio &nbsp;<span style="font-weight:400;color:#666">| Python, FastAPI, Groq LLM, Pydantic, SSE, Vercel</span><span class="r-when"><a href="https://github.com/mokashkumar1/Ai-Portfolio" target="_blank" style="color:#0067c0;text-decoration:none;font-weight:600">Code</a> &nbsp;|&nbsp; <a href="https://mokash-ai.vercel.app/" target="_blank" style="color:#0067c0;text-decoration:none;font-weight:600">Live</a></span></h3>
+        <h3>AI-Powered Interactive Portfolio &nbsp;<span style="font-weight:400;color:#666">| Python, FastAPI, Groq LLM, Pydantic, SSE, Vercel</span><span class="r-when"><a href="https://github.com/mokashkumar1/Ai-Portfolio" target="_blank" style="color:#8a4b08;text-decoration:none;font-weight:600">Code</a> &nbsp;|&nbsp; <a href="https://mokash-ai.vercel.app/" target="_blank" style="color:#8a4b08;text-decoration:none;font-weight:600">Live</a></span></h3>
         <ul style="margin-bottom:1em">
           <li>Architected a conversational knowledge interface over verified candidate profile data with strict anti-hallucination grounding prompts.</li>
           <li>Delivered real-time Server-Sent Events (SSE) token streaming alongside an interactive Windows 11 Desktop environment.</li>
         </ul>
 
-        <h3>SnapStitch (Lab Builder) &nbsp;<span style="font-weight:400;color:#666">| Python, PyQt6, Pillow, Win32 API, PyInstaller</span><span class="r-when"><a href="https://github.com/mokashkumar1/SnapStitch" target="_blank" style="color:#0067c0;text-decoration:none;font-weight:600">Code</a> &nbsp;|&nbsp; <a href="https://github.com/mokashkumar1/SnapStitch/releases/latest" target="_blank" style="color:#0067c0;text-decoration:none;font-weight:600">Release</a></span></h3>
+        <h3>SnapStitch (Lab Builder) &nbsp;<span style="font-weight:400;color:#666">| Python, PyQt6, Pillow, Win32 API, PyInstaller</span><span class="r-when"><a href="https://github.com/mokashkumar1/SnapStitch" target="_blank" style="color:#8a4b08;text-decoration:none;font-weight:600">Code</a> &nbsp;|&nbsp; <a href="https://github.com/mokashkumar1/SnapStitch/releases/latest" target="_blank" style="color:#8a4b08;text-decoration:none;font-weight:600">Release</a></span></h3>
         <ul style="margin-bottom:1.1em">
           <li>Built a background Windows utility automatically combining multi-part code screenshots horizontally onto the clipboard.</li>
           <li>Implemented Win32 clipboard monitoring, thread-safe buffers, and SHA-256 pixel deduplication preventing recursive capture loops.</li>
@@ -1693,10 +1315,10 @@ APPS.resume={t:"Resume — Mokash Kumar",i:"doc",w:800,h:640,min:[420,380],rende
 }};
 
 /* ---- Terminal ---- */
-APPS.terminal={t:"Windows Terminal — PowerShell",i:"term",w:780,h:480,min:[420,300],render(body){
+APPS.terminal={t:"Terminal",i:"term",w:780,h:480,min:[420,300],render(body){
   body.innerHTML=`<div class="app-term sel-text" id="tm"></div>`;
   const t=body.querySelector("#tm");
-  const PROMPT=`<b>PS C:\\Users\\Mokash></b>`;
+  const PROMPT=`<b>mokash@desktop ~ $</b>`;
   function line(html){const d=el("div","tline",html);t.appendChild(d);t.scrollTop=t.scrollHeight;return d}
   function print(html){const d=el("div","tline sel-text",html);t.appendChild(d);t.scrollTop=t.scrollHeight}
   const hist=[]; let hix=0;
@@ -1709,10 +1331,10 @@ APPS.terminal={t:"Windows Terminal — PowerShell",i:"term",w:780,h:480,min:[420
     }
   t.addEventListener("click",()=>{const i=t.querySelector("input:not(:disabled)");if(i)i.focus()});
   function neofetch(){ const up=Math.round((Date.now()-BOOT_T)/60000);
-    print(`<div class="nf"><pre>${["█▀▀█ █▀▀█","█░░█ █░░█","▀▀▀▀ ▀▀▀▀","","█▀▀█ █▀▀█","█░░█ █░░█","░░░░ ░░░░"].map(l=>`<span style="color:#4cc2ff">${l.split("").map(ch=>ch==="█"||ch==="▀"||ch==="░"?"█":" ").join("")}</span>`).join("\n")}</pre>
+    print(`<div class="nf"><pre>${["##      ##","###    ###","####  ####","## #### ##","##  ##  ##","##      ##"].join("\n")}</pre>
     <div class="nfi sel-text"><span class="acc">mokash</span>@<span class="acc">mokash-pc</span><br>------------------<br>
-    <b>OS</b>: Portfolio Windows 11 Pro (Browser Edition)<br><b>Host</b>: ${esc(navigator.platform||"Windows Desktop")}<br>
-    <b>Uptime</b>: ${up} min<br><b>Shell</b>: pwsh 7.4.1<br><b>WM</b>: VanillaJS Window Manager<br>
+    <b>OS</b>: MokashOS (browser edition)<br><b>Host</b>: ${esc(navigator.platform||"Windows Desktop")}<br>
+    <b>Uptime</b>: ${up} min<br><b>Shell</b>: msh<br><b>WM</b>: VanillaJS Window Manager<br>
     <b>Theme</b>: ${document.body.dataset.theme}<br><b>CPU</b>: Human Brain (8 cores) @ 4.2 GHz<br><b>Memory</b>: 512MiB / 32768MiB (curiosity)</div></div>`)}
   const cmds={
     help(){print(`Available commands:<br>
@@ -1754,14 +1376,14 @@ APPS.terminal={t:"Windows Terminal — PowerShell",i:"term",w:780,h:480,min:[420
       const map={projects:"explorer",explorer:"explorer",files:"explorer",skills:"skills",resume:"resume",cv:"resume",contact:"contact",mail:"contact",about:"about",terminal:"terminal",copilot:"copilot",ai:"copilot",code:"vscode",vscode:"vscode",settings:"settings"};
       const app=map[arg.toLowerCase()];
       if(app){print(`<span class="ok">Launching ${APPS[app].t}…</span>`);WM.open(app)}else print(`<span class="err">No such app:</span> ${esc(arg)}`)}
-    else print(`<span class="err">${esc(c)} : The term '${esc(c)}' is not recognized as a name of a cmdlet, function, or script file.</span>`);
+    else print(`<span class="err">${esc(c)} : command not found. Type help to see what works.</span>`);
     prompt()}
-  print(`<span class="dim2">PowerShell 7.4.1 · Portfolio edition — type <span class="acc">help</span> to get started.</span>`);
+  print(`<span class="dim2">MokashOS shell. Type <span class="acc">help</span> to get started.</span>`);
   prompt();
 }};
 
 /* ---- VS Code ---- */
-APPS.vscode={t:"profile.js — Visual Studio Code",i:"code",w:920,h:580,min:[560,380],render(body){
+APPS.vscode={t:"Code Studio",i:"code",w:920,h:580,min:[560,380],render(body){
   const files={
     "profile.js":`<span class="cm">// mokash.profile.js — single source of truth</span>
 <span class="kw">export const</span> <span class="pr">mokash</span> = {
@@ -1869,7 +1491,7 @@ APPS.contact={
   render(body){
     body.innerHTML=`<div class="app-mail">
       <div class="mail-side">
-        <h5 style="font-size:11px;color:var(--text-2);padding:6px 12px;text-transform:uppercase;letter-spacing:.05em">Reach Mokash</h5>
+        <h5 style="font-size:11px;color:var(--text-2);padding:6px 12px">Reach Mokash</h5>
         <a class="soc-i" href="${DATA.github.url}" target="_blank" rel="noopener">${ic("github",20)}<span><b>GitHub</b><small>${DATA.github.h}</small></span></a>
         <a class="soc-i" href="${DATA.linkedin.url}" target="_blank" rel="noopener">${ic("linkedin",20)}<span><b>LinkedIn</b><small>${DATA.linkedin.h}</small></span></a>
         <a class="soc-i" href="https://instagram.com/mokshkumarr" target="_blank" rel="noopener">${ic("insta",20)}<span><b>Instagram</b><small>${DATA.instagram.h}</small></span></a>
@@ -1893,7 +1515,7 @@ APPS.contact={
       if(!msg){ err.hidden = false; return; }
       err.hidden = true;
       const sub = encodeURIComponent(body.querySelector("#m-sub").value);
-      const bodyText = encodeURIComponent(msg + "\n\n— sent from your Windows 11 portfolio desktop");
+      const bodyText = encodeURIComponent(msg + "\n\n— sent from your portfolio desktop");
       location.href = "mailto:" + DATA.email + "?subject=" + sub + "&body=" + bodyText;
       toast("Mail","Opening your email client with the message pre-filled.","mail");
     };
@@ -1901,7 +1523,7 @@ APPS.contact={
 };
 
 /* ---- Settings ---- */
-APPS.settings={t:"Settings",i:"gear",w:860,h:560,min:[520,400],render(body){
+APPS.settings={t:"Settings",i:"set",w:860,h:560,min:[520,400],render(body){
   body.innerHTML=`<div class="app-set">
     <div class="set-nav">
       <button class="set-n on" data-p="pers">${ic("sun",16)}Personalization</button>
@@ -1918,13 +1540,7 @@ APPS.settings={t:"Settings",i:"gear",w:860,h:560,min:[520,400],render(body){
       <div class="wp-grid" id="wp-g"></div>`;
       const g=b.querySelector("#wp-g");
       Object.entries(WALLS).forEach(([id,w])=>{ const t=el("button","wp-th"+(curWall===id?" on":""),`<div></div><span>${w.name}</span>`);
-        if(w.img){
-          t.firstElementChild.style.backgroundImage=`url('${w.img}')`;
-          t.firstElementChild.style.backgroundSize="cover";
-          t.firstElementChild.style.backgroundPosition="center";
-        } else {
-          t.firstElementChild.innerHTML=w.fn(document.body.dataset.theme!=="light");
-        }
+        t.firstElementChild.innerHTML=w.fn(document.body.dataset.theme!=="light");
         t.onclick=()=>{Sound.click();setWall(id);pages.pers()}; g.appendChild(t)});
       b.querySelectorAll("[data-th]").forEach(t=>t.onclick=()=>{Sound.click();setTheme(t.dataset.th);pages.pers()});
       syncThemeTiles=()=>{if(WM.focused&&WM.focused.id==="settings")pages.pers()}},
@@ -1941,11 +1557,9 @@ APPS.settings={t:"Settings",i:"gear",w:860,h:560,min:[520,400],render(body){
     abt(){ b.innerHTML=`<h2>About</h2>
       <table class="spec sel-text">
         <tr><td>Device name</td><td>MOKASH-PC</td></tr>
-        <tr><td>Edition</td><td>Portfolio Windows 11 Pro — Browser Edition 25H2</td></tr>
+        <tr><td>Edition</td><td>MokashOS, browser edition</td></tr>
         <tr><td>Owner</td><td>${DATA.name} — ${DATA.role}</td></tr>
-        <tr><td>Processor</td><td>Human Brain (8 cores of curiosity) @ 4.2 GHz</td></tr>
-        <tr><td>RAM</td><td>32.0 GB (31.7 GB usable by ideas)</td></tr>
-        <tr><td>Framework count</td><td>0 — vanilla HTML, CSS &amp; JavaScript</td></tr>
+        <tr><td>Built with</td><td>HTML, CSS and JavaScript, no frameworks</td></tr>
         <tr><td>Contact</td><td><a href="mailto:${DATA.email}" style="color:var(--accent-txt)">${DATA.email}</a></td></tr>
       </table>`}};
   body.querySelectorAll(".set-n").forEach(n=>n.onclick=()=>{Sound.click();
@@ -1967,7 +1581,7 @@ function formatMarkdown(text) {
     .replace(/\*\*(.+?)\*\*/g, "<b>$1</b>")
     .replace(/\*(.+?)\*/g, "<i>$1</i>")
     .replace(/`([^`]+)`/g, "<code>$1</code>")
-    .replace(/\[([^\]]+)\]\((https?:\/\/[^\s)]+)\)/g, '<a href="$2" target="_blank" style="color:#4cc2ff;font-weight:600">$1</a>')
+    .replace(/\[([^\]]+)\]\((https?:\/\/[^\s)]+)\)/g, '<a href="$2" target="_blank" style="color:var(--accent-txt);font-weight:600">$1</a>')
     .replace(/\n\s*[-*•]\s*(.+)/g, "<br>• $1")
     .replace(/\n---+\n/g, '<hr style="border:0;border-top:1px solid rgba(255,255,255,0.12);margin:8px 0">')
     .replace(/\n/g, "<br>");
@@ -2003,12 +1617,12 @@ async function askBackend(q){
 }
 
 const KB=[
-  {k:["best project","top project","flagship project","favorite project","recommend a project","standout project","main project"],a:`<b>Mokash's flagship projects highlight full-stack AI and desktop engineering:</b><br><br>1. <b>AI Resume Analyzer</b> — End-to-end Flask &amp; Groq LLM pipeline with strict Pydantic validation parsing PDF/DOCX resumes and scoring job fit.<br>• 🌐 <b>Live Demo:</b> <a href="https://ai-resume-analyzer-y4ns.onrender.com" target="_blank" style="color:#4cc2ff;font-weight:600">ai-resume-analyzer-y4ns.onrender.com</a><br><br>2. <b>AI-Powered Interactive Portfolio</b> — Windows 11 Desktop UI with grounded conversational AI and SSE streaming on Vercel.<br>• 🌐 <b>Live Demo:</b> <a href="https://mokash-ai.vercel.app/" target="_blank" style="color:#4cc2ff;font-weight:600">mokash-ai.vercel.app</a><br><br>3. <b>SnapStitch</b> — Zero-friction Windows screenshot combiner with Win32 global hotkeys, thread-safe buffers, and SHA-256 deduplication.<br>• 📦 <b>Windows Release:</b> <a href="https://github.com/mokashkumar1/SnapStitch/releases/latest" target="_blank" style="color:#4cc2ff;font-weight:600">Download .exe</a>`},
-  {k:["resume analyzer","resume-analyzer","ai resume","job description","candidate fit","match score","resume matching"],a:`<b>AI Resume Analyzer</b> is Mokash's practical AI document processing application:<br><br>• <b>What it does:</b> Accepts candidate resumes (PDF/DOCX) and job descriptions, extracts structured requirements, benchmarks fit, highlights skill gaps, and returns verified match scores.<br>• <b>Architecture:</b> Built with Flask, Groq API (<code>openai/gpt-oss-120b</code>), Pydantic v2 schemas, and memory-safe parsers (<code>pypdf</code>, <code>python-docx</code>).<br>• <b>Production:</b> Deployed on Render with Gunicorn, <code>uv</code> package manager, and automated temporary file cleanup.<br><br>• 🌐 <b>Live Demo:</b> <a href="https://ai-resume-analyzer-y4ns.onrender.com" target="_blank" style="color:#4cc2ff;font-weight:600">ai-resume-analyzer-y4ns.onrender.com</a><br>• 💻 <b>GitHub:</b> <a href="https://github.com/mokashkumar1/resume-analyzer" target="_blank" style="color:#4cc2ff">github.com/mokashkumar1/resume-analyzer</a>`},
-  {k:["ai portfolio","interactive portfolio","portfolio bot","conversational portfolio","grounding","anti-hallucination"],a:`<b>AI-Powered Interactive Portfolio</b> is this very portfolio experience — designed to be spoken to rather than just scrolled:<br><br>• <b>Architecture:</b> Vanilla JS Windows 11 Desktop environment connected to a FastAPI serverless backend on Vercel.<br>• <b>Engineering Highlights:</b> Features strict anti-hallucination prompt grounding, Pydantic schema caching for instant cold-starts, and real-time Server-Sent Events (SSE) streaming.<br><br>• 🌐 <b>Live Demo:</b> <a href="https://mokash-ai.vercel.app/" target="_blank" style="color:#4cc2ff;font-weight:600">mokash-ai.vercel.app</a><br>• 💻 <b>GitHub:</b> <a href="https://github.com/mokashkumar1/Ai-Portfolio" target="_blank" style="color:#4cc2ff">github.com/mokashkumar1/Ai-Portfolio</a>`},
-  {k:["snapstitch","screenshot","stitch","lab builder","snippets","word report","hotkey","pyqt6"],a:`<b>SnapStitch</b> is a lightweight Windows utility solving vertical screenshot bloat in university lab reports and engineering documentation:<br><br>• <b>Zero Context Switching:</b> Press <code>Win + Shift + S</code> to snip snippets, then hit <code>Ctrl + Shift + G</code> to stitch them horizontally side-by-side directly to the clipboard.<br>• <b>Engineering Highlights:</b> Clean Architecture in PyQt6 and Pillow, Win32 clipboard monitoring, thread-safe memory buffers, and SHA-256 pixel hashing preventing recursive clipboard loopbacks.<br><br>• 📦 <b>Windows Release:</b> <a href="https://github.com/mokashkumar1/SnapStitch/releases/latest" target="_blank" style="color:#4cc2ff;font-weight:600">SnapStitch Releases</a><br>• 💻 <b>GitHub:</b> <a href="https://github.com/mokashkumar1/SnapStitch" target="_blank" style="color:#4cc2ff">github.com/mokashkumar1/SnapStitch</a>`},
+  {k:["best project","top project","flagship project","favorite project","recommend a project","standout project","main project"],a:`<b>Mokash's flagship projects highlight full-stack AI and desktop engineering:</b><br><br>1. <b>AI Resume Analyzer</b> — End-to-end Flask &amp; Groq LLM pipeline with strict Pydantic validation parsing PDF/DOCX resumes and scoring job fit.<br>• 🌐 <b>Live Demo:</b> <a href="https://ai-resume-analyzer-y4ns.onrender.com" target="_blank" style="color:var(--accent-txt);font-weight:600">ai-resume-analyzer-y4ns.onrender.com</a><br><br>2. <b>AI-Powered Interactive Portfolio</b> — Desktop-style UI with grounded conversational AI and SSE streaming on Vercel.<br>• 🌐 <b>Live Demo:</b> <a href="https://mokash-ai.vercel.app/" target="_blank" style="color:var(--accent-txt);font-weight:600">mokash-ai.vercel.app</a><br><br>3. <b>SnapStitch</b> — Zero-friction Windows screenshot combiner with Win32 global hotkeys, thread-safe buffers, and SHA-256 deduplication.<br>• 📦 <b>Windows Release:</b> <a href="https://github.com/mokashkumar1/SnapStitch/releases/latest" target="_blank" style="color:var(--accent-txt);font-weight:600">Download .exe</a>`},
+  {k:["resume analyzer","resume-analyzer","ai resume","job description","candidate fit","match score","resume matching"],a:`<b>AI Resume Analyzer</b> is Mokash's practical AI document processing application:<br><br>• <b>What it does:</b> Accepts candidate resumes (PDF/DOCX) and job descriptions, extracts structured requirements, benchmarks fit, highlights skill gaps, and returns verified match scores.<br>• <b>Architecture:</b> Built with Flask, Groq API (<code>openai/gpt-oss-120b</code>), Pydantic v2 schemas, and memory-safe parsers (<code>pypdf</code>, <code>python-docx</code>).<br>• <b>Production:</b> Deployed on Render with Gunicorn, <code>uv</code> package manager, and automated temporary file cleanup.<br><br>• 🌐 <b>Live Demo:</b> <a href="https://ai-resume-analyzer-y4ns.onrender.com" target="_blank" style="color:var(--accent-txt);font-weight:600">ai-resume-analyzer-y4ns.onrender.com</a><br>• 💻 <b>GitHub:</b> <a href="https://github.com/mokashkumar1/resume-analyzer" target="_blank" style="color:var(--accent-txt)">github.com/mokashkumar1/resume-analyzer</a>`},
+  {k:["ai portfolio","interactive portfolio","portfolio bot","conversational portfolio","grounding","anti-hallucination"],a:`<b>AI-Powered Interactive Portfolio</b> is this very portfolio experience — designed to be spoken to rather than just scrolled:<br><br>• <b>Architecture:</b> Vanilla JS desktop environment connected to a FastAPI serverless backend on Vercel.<br>• <b>Engineering Highlights:</b> Features strict anti-hallucination prompt grounding, Pydantic schema caching for instant cold-starts, and real-time Server-Sent Events (SSE) streaming.<br><br>• 🌐 <b>Live Demo:</b> <a href="https://mokash-ai.vercel.app/" target="_blank" style="color:var(--accent-txt);font-weight:600">mokash-ai.vercel.app</a><br>• 💻 <b>GitHub:</b> <a href="https://github.com/mokashkumar1/Ai-Portfolio" target="_blank" style="color:var(--accent-txt)">github.com/mokashkumar1/Ai-Portfolio</a>`},
+  {k:["snapstitch","screenshot","stitch","lab builder","snippets","word report","hotkey","pyqt6"],a:`<b>SnapStitch</b> is a lightweight Windows utility solving vertical screenshot bloat in university lab reports and engineering documentation:<br><br>• <b>Zero Context Switching:</b> Press <code>Win + Shift + S</code> to snip snippets, then hit <code>Ctrl + Shift + G</code> to stitch them horizontally side-by-side directly to the clipboard.<br>• <b>Engineering Highlights:</b> Clean Architecture in PyQt6 and Pillow, Win32 clipboard monitoring, thread-safe memory buffers, and SHA-256 pixel hashing preventing recursive clipboard loopbacks.<br><br>• 📦 <b>Windows Release:</b> <a href="https://github.com/mokashkumar1/SnapStitch/releases/latest" target="_blank" style="color:var(--accent-txt);font-weight:600">SnapStitch Releases</a><br>• 💻 <b>GitHub:</b> <a href="https://github.com/mokashkumar1/SnapStitch" target="_blank" style="color:var(--accent-txt)">github.com/mokashkumar1/SnapStitch</a>`},
   {k:["why hire","hire mokash","hire him","why should we hire","value"],a:`<b>Why Hire Mokash:</b><br><br>1. <b>End-to-End System Builder:</b> Ships complete applications with structured AI pipelines, desktop GUI architectures, and strict schema validation instead of stopping at basic API wrappers.<br>2. <b>Practical AI Leverage:</b> Builds production-ready LLM pipelines (Groq, Pydantic, document extraction, grounding) with zero-drift guarantees.<br>3. <b>Fast Learner & Strong Foundation:</b> Computer Systems Engineering student at MUET with Stanford/DeepLearning.AI and Google certifications.<br><br>Say <b>"open contact"</b> to reach him directly!`},
-  {k:["project","projects","portfolio","built","showcase","work sample"],a:`Mokash has three flagship deployed projects:<br><br>1. <b>AI Resume Analyzer</b> (Structured LLM Job Fit Assessment)<br>&nbsp;&nbsp;• 🌐 <a href="https://ai-resume-analyzer-y4ns.onrender.com" target="_blank" style="color:#4cc2ff;font-weight:600">Live Demo</a> &nbsp;|&nbsp; 💻 <a href="https://github.com/mokashkumar1/resume-analyzer" target="_blank" style="color:#4cc2ff">GitHub</a><br><br>2. <b>AI-Powered Interactive Portfolio</b> (Conversational LLM Knowledge Desktop)<br>&nbsp;&nbsp;• 🌐 <a href="https://mokash-ai.vercel.app/" target="_blank" style="color:#4cc2ff;font-weight:600">Live Demo</a> &nbsp;|&nbsp; 💻 <a href="https://github.com/mokashkumar1/Ai-Portfolio" target="_blank" style="color:#4cc2ff">GitHub</a><br><br>3. <b>SnapStitch</b> (Zero-Friction Code Screenshot Combiner for Windows)<br>&nbsp;&nbsp;• 📦 <a href="https://github.com/mokashkumar1/SnapStitch/releases/latest" target="_blank" style="color:#4cc2ff;font-weight:600">Windows Release</a> &nbsp;|&nbsp; 💻 <a href="https://github.com/mokashkumar1/SnapStitch" target="_blank" style="color:#4cc2ff">GitHub</a><br><br>Say <b>"open projects"</b> to explore them in File Explorer!`},
+  {k:["project","projects","portfolio","built","showcase","work sample"],a:`Mokash has three flagship deployed projects:<br><br>1. <b>AI Resume Analyzer</b> (Structured LLM Job Fit Assessment)<br>&nbsp;&nbsp;• 🌐 <a href="https://ai-resume-analyzer-y4ns.onrender.com" target="_blank" style="color:var(--accent-txt);font-weight:600">Live Demo</a> &nbsp;|&nbsp; 💻 <a href="https://github.com/mokashkumar1/resume-analyzer" target="_blank" style="color:var(--accent-txt)">GitHub</a><br><br>2. <b>AI-Powered Interactive Portfolio</b> (Conversational LLM Knowledge Desktop)<br>&nbsp;&nbsp;• 🌐 <a href="https://mokash-ai.vercel.app/" target="_blank" style="color:var(--accent-txt);font-weight:600">Live Demo</a> &nbsp;|&nbsp; 💻 <a href="https://github.com/mokashkumar1/Ai-Portfolio" target="_blank" style="color:var(--accent-txt)">GitHub</a><br><br>3. <b>SnapStitch</b> (Zero-Friction Code Screenshot Combiner for Windows)<br>&nbsp;&nbsp;• 📦 <a href="https://github.com/mokashkumar1/SnapStitch/releases/latest" target="_blank" style="color:var(--accent-txt);font-weight:600">Windows Release</a> &nbsp;|&nbsp; 💻 <a href="https://github.com/mokashkumar1/SnapStitch" target="_blank" style="color:var(--accent-txt)">GitHub</a><br><br>Say <b>"open projects"</b> to explore them in File Explorer!`},
   {k:["skill","skills","stack","tech stack","technologies","good at"],a:`Mokash's technical stack:<br><br>• <b>AI &amp; LLM:</b> Groq API, OpenAI API, Prompt Grounding, Structured Outputs, Pydantic v2, pypdf, python-docx<br>• <b>Backend &amp; Systems:</b> Python (FastAPI, Flask), Node.js, REST APIs, Gunicorn, PostgreSQL, Win32 API<br>• <b>Desktop &amp; GUI:</b> PyQt6, Pillow RGBA compositing, PyInstaller packaging, Clean Architecture<br>• <b>Frontend &amp; Tools:</b> JavaScript (ES6+), React, Tailwind CSS, Git/GitHub, uv, Vite, Vercel, Render<br><br>Say <b>"open skills"</b> for the interactive skills matrix.`},
   {k:["frontend","react","javascript","tailwind","css","ui"],a:`On the frontend, Mokash builds responsive, high-performance interfaces using modern <b>JavaScript</b>, <b>React</b>, and <b>Tailwind CSS</b>, with a focus on component state management and clean UX design.`},
   {k:["backend","fastapi","flask","python","node","postgres","database","api","server"],a:`On the backend, Mokash builds with <b>Python (FastAPI &amp; Flask)</b> and <b>Node.js</b>, emphasizing strict Pydantic validation schemas, clean REST API routing, and safe memory-buffered file pipelines.`},
@@ -2019,7 +1633,7 @@ const KB=[
   {k:["contact","email","reach","github","linkedin","instagram","social","hire","available"],a:`You can connect with Mokash directly:<br><br>• <b>Email:</b> ${DATA.email}<br>• <b>GitHub:</b> github.com/mokashkumar1<br>• <b>LinkedIn:</b> linkedin.com/in/mokashkumar<br>• <b>Instagram:</b> @mokshkumarr<br><br>He is <b>open to software engineering, AI/ML engineering, and full-stack internships</b>. Opening the Contact app for you.`},
   {k:["resume","cv","docx","doc"],a:`His resume covers education, experience, projects, skills, and certifications. I've opened the built-in <b>Resume.docx</b> viewer for you — you can view, zoom, and download the .docx file directly.`},
   {k:["who","about","mokash","himself","intro","yourself?","him?"],a:`<b>Mokash Kumar</b> is a Computer Systems Engineering student at MUET, Jamshoro, and an <b>AI &amp; Full-Stack Software Developer</b>. He builds structured LLM pipelines, high-performance desktop utilities, and web applications in Python and JavaScript.`},
-  {k:["this site","this website","portfolio site","desktop","windows","how does this","made this","how was this"],a:`You're browsing a <b>Windows 11 desktop experience built by Mokash</b> using vanilla HTML, CSS and JavaScript — featuring a window manager, drag-and-drop, snap layouts, taskbar, Start menu, terminal, and this AI Assistant.<br><br>Try right-clicking the desktop, dragging windows to the screen edge, or typing <b>neofetch</b> in the Terminal!`},
+  {k:["this site","this website","portfolio site","desktop","windows","how does this","made this","how was this"],a:`You're browsing <b>MokashOS, a desktop experience built by Mokash</b> using vanilla HTML, CSS and JavaScript — featuring a window manager, drag-and-drop, snap layouts, taskbar, Start menu, terminal, and this AI Assistant.<br><br>Try right-clicking the desktop, dragging windows to the screen edge, or typing <b>neofetch</b> in the Terminal!`},
   {k:["what can you","help","options","questions","capabilities","commands"],a:`I can answer questions about Mokash's <b>skills</b>, <b>projects</b> (AI Resume Analyzer, AI Portfolio, SnapStitch), <b>experience</b>, <b>education</b>, <b>resume</b> and <b>contact info</b> — and I can open apps: try <b>"open projects"</b>, <b>"open terminal"</b>, or <b>"show resume"</b>.`},
   {k:["summary","overview","tldr","pitch","brief"],a:`Quick Pitch: <b>Mokash Kumar</b> is a Computer Systems Engineering student at MUET specializing in practical AI applications (LLMs, Pydantic, document processing), desktop utilities (PyQt6, Win32), and full-stack web development. He has shipped 3 deployed projects and is actively seeking engineering internships.`}
 ];
@@ -2045,19 +1659,20 @@ function localAnswer(q){
 /* ================================================================
    desktop icons
 ================================================================ */
-const DESK_ICONS=["recycle","copilot","about","projects","skills","resume","experience","contact","terminal","vscode"];
+const DESK_ICONS=["projects","resume","copilot","about","skills","experience","contact","terminal","vscode","recycle"];
 function layoutIcons(){ const box=$("#icons"); box.innerHTML="";
-  const perCol=isSmall()?Math.max(3,Math.floor((innerHeight-TB-24)/100)):6;
+  const perCol=Math.max(3,Math.floor((innerHeight-TB-12)/98));
   const cols=Math.ceil(DESK_ICONS.length/perCol);
   const x0=isSmall()?Math.max(10,(innerWidth-cols*96)/2):14;
   DESK_ICONS.forEach((id,i)=>{ const aid=ALIAS[id]||id; const app=APPS[aid];
-    const lbl = id === "projects" ? "Projects" : id === "resume" ? "Resume.docx" : app.t.split(" — ")[0].replace("Copilot","AI Assistant");
+    const lbl = id === "projects" ? "Projects" : id === "resume" ? "Resume.docx" : app.t.split(" — ")[0];
     const d=el("button","dicon",`${ic(app.i,44)}<span class="lbl">${lbl}</span>`);
-    d.style.left=(x0+Math.floor(i/perCol)*96)+"px"; d.style.top=(10+(i%perCol)*100)+"px";
+    d.style.left=(x0+Math.floor(i/perCol)*96)+"px"; d.style.top=(12+(i%perCol)*98)+"px";
     d.addEventListener("click",e=>{ e.stopPropagation();
       if(isTouch){WM.open(id);return}
       $$(".dicon").forEach(x=>x.classList.remove("sel")); d.classList.add("sel")});
     d.addEventListener("dblclick",()=>WM.open(id));
+    d.addEventListener("keydown",e=>{if(e.key==="Enter"){e.preventDefault();WM.open(id)}});
     d.addEventListener("contextmenu",e=>{e.preventDefault();e.stopPropagation();
       showCtx(e.clientX,e.clientY,[{label:"Open",ic:"chevr",act:()=>WM.open(id)}])});
     box.appendChild(d);
@@ -2082,8 +1697,9 @@ function layoutIcons(){ const box=$("#icons"); box.innerHTML="";
 ================================================================ */
 const PINNED=["copilot","explorer","terminal","vscode","settings"];
 function buildTaskbar(){
+  const nm=[["#tb-chev","Tray"],["#tb-qs","Quick settings"],["#tb-weather","Weather and widgets"]];nm.forEach(([k,l])=>$(k).setAttribute("aria-label",l));
   const c=$("#tb-center");
-  const start=el("button","tbtn",ic("win",22)); start.title="Start"; start.id="tb-start"; start.style.color="var(--accent-txt)";
+  const start=el("button","tbtn",ic("win",20)); start.title="Start"; start.id="tb-start"; start.style.color="var(--accent-txt)";
   const search=el("button","tbtn",ic("search",19)); search.title="Search"; search.id="tb-search";
   c.append(start,search,el("div","tb-sep"));
   PINNED.forEach(id=>c.appendChild(taskBtn(id)));
@@ -2115,6 +1731,7 @@ function refreshTask(){ $$("#tb-center .tbtn[data-task]").forEach(b=>{ if(!PINNE
 /* clock */
 function tick(){ const d=new Date();
   $("#clock").innerHTML=`${d.toLocaleTimeString("en-US",{hour:"numeric",minute:"2-digit"})}<small>${d.toLocaleDateString("en-US",{month:"numeric",day:"numeric",year:"numeric"})}</small>`;
+  const pt=$("#ph-t"); if(pt)pt.textContent=d.toLocaleTimeString("en-US",{hour:"numeric",minute:"2-digit"});
   if(!$("#cal").hidden&&!calBuilt)buildCal()}
 setInterval(tick,1000);
 /* battery — graceful fallback when the API is unavailable */
@@ -2135,12 +1752,12 @@ function initBattery(){
 /* weather (keyless Open-Meteo; falls back gracefully) */
 (async()=>{ $("#tb-weather").innerHTML=`${ic("cloud",19)}<span><b>—°</b> <span class="wt">Jamshoro</span></span>`;
   let t="--",lab="Weather",icon="cloud";
-  try{const r=await fetch("https://api.open-meteo.com/v1/forecast?latitude=28.42&longitude=68.42&current=temperature_2m,weather_code");
+  try{const r=await fetch("https://api.open-meteo.com/v1/forecast?latitude=25.43&longitude=68.28&current=temperature_2m,weather_code");
     const d=await r.json(); t=Math.round(d.current.temperature_2m);
     const c=d.current.weather_code;
     lab=c===0?"Clear sky":c<4?"Partly cloudy":c<49?"Foggy":c<68?"Rain":c<78?"Snow":c<83?"Showers":"Thunderstorm";
     icon=c===0?"sun":"cloud";
-  }catch(e){t=31;lab="Clear sky";icon="sun"}
+  }catch(e){t="--";lab="Weather unavailable"}
   $("#tb-weather").innerHTML=`${ic(icon,19)}<span><b>${t}°C</b> <span class="wt">· ${lab} · Jamshoro</span></span>`;
   window._wx={t,lab,icon}})();
 /* flyouts */
@@ -2213,10 +1830,10 @@ function buildCal(){ calBuilt=true; const c=$("#cal");
 function buildWidgets(){ const w=window._wx||{t:"—",lab:"Weather",icon:"cloud"};
   $("#widgets").innerHTML=`
     <div class="wcard" style="cursor:default"><h4>Jamshoro · now</h4>
-      <div style="display:flex;align-items:center;gap:14px">${ic(w.icon,34)}<div><div class="w-temp">${w.t}°C</div><div class="w-sub">${w.lab} · feels like a good day to ship</div></div></div></div>
+      <div style="display:flex;align-items:center;gap:14px">${ic(w.icon,34)}<div><div class="w-temp">${w.t}°C</div><div class="w-sub">${w.lab}</div></div></div></div>
     <button class="wcard" id="wg-1"><h4>Featured project</h4><b style="font-size:14px">AI Resume Analyzer</b><div class="w-sub">Structured LLM job fit assessment — Flask, Groq API, Pydantic v2. Click to explore in File Explorer.</div></button>
-    <button class="wcard" id="wg-2"><h4>Ask the desktop</h4><div class="w-sub">AI Assistant knows everything about Mokash — skills, projects, experience. It runs 100% in your browser.</div></button>`;
-  $("#wg-1").onclick=()=>{closeFly();WM.open("explorer")};
+    <button class="wcard" id="wg-2"><h4>Ask the desktop</h4><div class="w-sub">AI Assistant knows everything about Mokash — skills, projects, experience.</div></button>`;
+  $("#wg-1").onclick=()=>{closeFly();openProject("resume-analyzer")};
   $("#wg-2").onclick=()=>{closeFly();WM.open("copilot")}}
 /* start menu */
 function buildStart(focusSearch){ const s=$("#start");
@@ -2224,16 +1841,15 @@ function buildStart(focusSearch){ const s=$("#start");
   s.innerHTML=`<div class="s-search">${ic("search",15)}<input id="s-i" placeholder="Search for apps, settings and answers" spellcheck="false"></div>
     <div class="s-sec"><span>Pinned</span><button id="s-all">All apps ${ic("chevr",11)}</button></div>
     <div id="s-grid"></div><div id="s-list" hidden></div>
-    <div class="s-sec" id="s-sec-r"><span>Recommended</span></div>
+    <div class="s-sec" id="s-sec-r"><span>Projects and links</span></div>
     <div id="s-rec"></div>
     <div class="s-foot"><button class="tbtn" id="s-user"><span class="s-av">MK</span><span>Mokash Kumar</span></button>
       <button class="tbtn" id="s-power" style="width:40px;justify-content:center">${ic("power",17)}</button></div>`;
   const grid=s.querySelector("#s-grid"),list=s.querySelector("#s-list"),rec=s.querySelector("#s-rec");
-  const START=["copilot","explorer","about","projects","skills","resume","experience","contact","terminal","vscode","notepad","settings"];
+  const START=["welcome","explorer","copilot","resume","about","skills","experience","contact","terminal","vscode","notepad","settings"];
   function def(){ grid.innerHTML=START.map(id=>`<button class="s-tile" data-a="${id}">${ic(APPS[ALIAS[id]||id].i,30)}<span>${APPS[ALIAS[id]||id].t.split(" — ")[0]}</span></button>`).join("");
-    rec.innerHTML=`<a class="s-rec-i" href="https://mokash-ai.vercel.app" style="text-decoration:none;color:inherit"><svg class="ic" width="22" height="22"><use href="#i-home"/></svg><span><b>← AI Interactive Portfolio</b><small>mokash-ai.vercel.app</small></span></a>
-      <button class="s-rec-i" data-a="resume">${ic("doc",22)}<span><b>Resume.docx</b><small>Microsoft Word Document · in-app viewer &amp; download</small></span></button>
-      <button class="s-rec-i" data-a="explorer">${ic("folder",22)}<span><b>AI Resume Analyzer — README</b><small>Open in File Explorer</small></span></button>`;
+    rec.innerHTML=DATA.projects.map(p=>`<button class="s-rec-i" data-pj="${p.id}">${ic("folder",24)}<span><b>${p.name}</b><small>${p.stack.slice(0,4).join(", ")}</small></span></button>`).join("")
+      +`<a class="s-rec-i" href="https://mokashkumar.vercel.app" style="text-decoration:none;color:inherit">${ic("home",22)}<span><b>Classic portfolio</b><small>Switch to the standard website</small></span></a>`;
     s.querySelector("#s-sec-r").hidden=false; wire()}
   function search(q){ s._q=q;
     const ql=q.toLowerCase().trim();
@@ -2242,11 +1858,11 @@ function buildStart(focusSearch){ const s=$("#start");
     let html=hits.map(id=>`<button class="s-tile" data-a="${id}">${ic(APPS[ALIAS[id]||id].i,26)}<span>${APPS[ALIAS[id]||id].t.split(" — ")[0]}</span></button>`).join("");
     if(ql.length>2)
       html+=`<button class="s-tile" data-ai="1" style="grid-column:1/-1;flex-direction:row;justify-content:flex-start;gap:14px;padding:10px">${ic("copilot",22)}<span style="text-align:left">Ask AI Assistant: "<b>${esc(q)}</b>"</span></button>`;
-    grid.innerHTML=html||`<div style="grid-column:1/-1;color:var(--text-2);padding:14px 6px;font-size:13px">No exact matches — try AI Assistant below.</div>`;
+    grid.innerHTML=html||`<div style="grid-column:1/-1;color:var(--text-2);padding:14px 6px;font-size:13px">No matching apps. Type a longer question to ask the AI Assistant.</div>`;
     rec.innerHTML=""; s.querySelector("#s-sec-r").hidden=true; wire()}
-  function wire(){ s.querySelectorAll("[data-a]").forEach(b=>b.onclick=()=>{Sound.click();closeFly();WM.open(b.dataset.a)});
-    s.querySelectorAll("[data-ai]").forEach(b=>b.onclick=()=>{Sound.click();closeFly();WM.open("copilot");
-      setTimeout(()=>{const i=$("#ch-i");if(i){i.value=s._q;i.form.requestSubmit()}},350)})}
+  function wire(){ s.querySelectorAll("[data-pj]").forEach(b=>b.onclick=()=>{Sound.click();closeFly();openProject(b.dataset.pj)});
+    s.querySelectorAll("[data-a]").forEach(b=>b.onclick=()=>{Sound.click();closeFly();WM.open(b.dataset.a)});
+    s.querySelectorAll("[data-ai]").forEach(b=>b.onclick=()=>{Sound.click();closeFly();askAI(s._q)})}
   s.querySelector("#s-all").onclick=()=>{Sound.click();s.classList.toggle("allapps");
     if(s.classList.contains("allapps")){ list.innerHTML=[...START].sort((a,b)=>APPS[ALIAS[a]||a].t.localeCompare(APPS[ALIAS[b]||b].t))
       .map(id=>`<button class="s-tile" data-a="${id}">${ic(APPS[ALIAS[id]||id].i,22)}<span>${APPS[ALIAS[id]||id].t.split(" — ")[0]}</span></button>`).join(""); list.hidden=false; grid.hidden=true; wire()}
@@ -2274,16 +1890,14 @@ function buildStart(focusSearch){ const s=$("#start");
 function spinner(){ return `<div class="spin">${Array.from({length:8},(_,i)=>`<i style="--i:${i};transform:rotate(${i*45}deg)"></i>`).join("")}</div>` }
 function boot(){ const b=$("#boot");
   b.hidden=false; b.classList.remove("bye");
-  b.innerHTML=`<svg width="96" height="96" viewBox="0 0 24 24" style="color:#4cc2ff"><use href="#i-win"/></svg>${spinner()}<div class="bname">Mokash Kumar · Portfolio</div>`;
+  b.innerHTML=`<svg width="84" height="84" style="color:#ffb454"><use href="#i-win"/></svg>${spinner()}<div class="bname">MokashOS</div>`;
   let done=false;
   const finish=()=>{ if(done)return; done=true;
     b.classList.add("bye"); Sound.boot(); BOOT_T=Date.now();
     setTimeout(()=>{b.hidden=true;
-      toast("Welcome to my desktop","Double-click the icons, right-click the desktop, and ask AI Assistant anything.","copilot");
-      // Auto open AI Assistant as in the reference!
-      setTimeout(()=>{ if(!isSmall())WM.open("copilot") }, 500);
+      if(!isSmall())WM.open("welcome");
     },600)};
-  const tm=setTimeout(finish,2700);
+  const tm=setTimeout(finish,1100);
   b.onclick=()=>{clearTimeout(tm);finish()}}
 function power(p){ Sound.click();
   if(p==="sleep"){ const l=$("#lock"); l.hidden=false;
@@ -2305,7 +1919,16 @@ function power(p){ Sound.click();
 /* ================================================================
    init
 ================================================================ */
-buildTaskbar(); layoutIcons(); tick(); initBattery(); boot();
+function buildPhone(){ const p=$("#phone");
+  const b=(id,l,z)=>`<button class="ph-app" data-a="${id}">${ic(APPS[id].i,z)}<span>${l}</span></button>`;
+  p.innerHTML=`<div class="ph-bar"><span id="ph-t"></span><span>${ic("wifi",15)}${ic("vol",15)}</span></div>
+    <div class="ph-card"><h1>${DATA.name}</h1><div class="ph-role">Software Development &amp; Applied AI</div>
+      <p>Computer Systems Engineering student building web applications and applied AI tools. Open to internships.</p>
+      <div class="ph-act"><button class="btn" data-a="explorer">View projects</button><a class="btn ghost" href="https://mokashkumar.vercel.app">Classic site</a></div></div>
+    <div class="ph-grid">${[["about","About"],["skills","Skills"],["experience","Experience"],["terminal","Terminal"],["vscode","Code"],["notepad","Notes"],["settings","Settings"],["recycle","Bin"]].map(([i,l])=>b(i,l,50)).join("")}</div>
+    <div class="ph-dock">${[["copilot","Ask AI"],["explorer","Projects"],["resume","Resume"],["contact","Contact"]].map(([i,l])=>b(i,l,48)).join("")}</div>`;
+  p.querySelectorAll("[data-a]").forEach(x=>x.onclick=()=>{Sound.click();WM.open(x.dataset.a)}) }
+buildTaskbar(); buildPhone(); layoutIcons(); tick(); initBattery(); boot();
 addEventListener("resize",()=>{ layoutIcons();
   WM.wins.forEach(rec=>{ if(rec.maxed||isSmall())WM.applyRect(rec,WM.fullRect());
     else WM.setRect(rec,{l:clamp(rec.el.offsetLeft,-40,innerWidth-80),t:clamp(rec.el.offsetTop,0,innerHeight-TB-60),

@@ -1661,7 +1661,8 @@ function formatMarkdown(text) {
     .replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;").replace(/"/g, "&quot;")
     .replace(/&lt;br\s*\/?&gt;/gi, "<br>")
     .replace(/`([^`]+)`/g, "<code>$1</code>")
-    .replace(/\[([^\]]+)\]\((https?:\/\/[^\s)]+)\)/g, '<a href="$2" target="_blank" rel="noopener">$1</a>')
+    .replace(/&lt;((?:https?:\/\/|mailto:)[^\s&]+)&gt;/g, (m, u) => `[${u.replace(/^mailto:/, "")}](${u})`)
+    .replace(/\[([^\]]+)\]\(((?:https?:\/\/|mailto:)[^\s)]+)\)/g, '<a href="$2" target="_blank" rel="noopener">$1</a>')
     .replace(/(^|[\s(])(https?:\/\/[^\s<)]+)/g, '$1<a href="$2" target="_blank" rel="noopener">$2</a>')
     .replace(/\*\*(.+?)\*\*/g, "<b>$1</b>")
     .replace(/(^|[^*\w])\*([^*\s][^*]*)\*(?!\w)/g, "$1<i>$2</i>");
@@ -1686,11 +1687,11 @@ function formatMarkdown(text) {
 }
 
 async function askBackend(q){
-  const endpoints = AI_BASES.flatMap(b => [b + "/chat", b + "/api/chat"]);
+  const endpoints = AI_BASES.map(b => b + "/chat");
   for (const url of endpoints) {
     try {
       const ctl = new AbortController();
-      const t = setTimeout(() => ctl.abort(), 14000);
+      const t = setTimeout(() => ctl.abort(), 28000);
       const r = await fetch(url, {
         method: "POST",
         headers: { "Content-Type": "application/json" },

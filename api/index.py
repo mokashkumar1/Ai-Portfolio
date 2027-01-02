@@ -387,6 +387,13 @@ def serve_resume():
             return FileResponse(p, media_type="application/vnd.openxmlformats-officedocument.wordprocessingml.document", filename="Mokash_Kumar_Resume.docx")
     return JSONResponse(status_code=404, content={"error": "Resume file not found"})
 
+@app.get("/Mokash_Kumar_CV.pdf")
+def serve_cv():
+    for p in (BASE_DIR / "Mokash_Kumar_CV.pdf", PROJECT_ROOT / "Mokash_Kumar_CV.pdf"):
+        if p.exists():
+            return FileResponse(p, media_type="application/pdf", filename="Mokash_Kumar_CV.pdf")
+    return JSONResponse(status_code=404, content={"error": "CV file not found"})
+
 @app.get("/assets/{file_path:path}")
 def serve_asset(file_path: str):
     possible_paths = [

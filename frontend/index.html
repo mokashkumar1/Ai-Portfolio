@@ -1303,8 +1303,8 @@ APPS.recycle={t:"Recycle Bin",i:"bin",w:420,h:300,render(body){
 /* ---- Resume ---- */
 APPS.resume={t:"Resume — Mokash Kumar",i:"doc",w:800,h:640,min:[420,380],render(body){
   const dlDocx=()=>{
-    const a=el("a"); a.href="resume.docx"; a.download="Mokash_Kumar_Resume.docx"; a.click();
-    toast("Resume","Download started — Mokash_Kumar_Resume.docx","doc");
+    const a=el("a"); a.href="Mokash_Kumar_CV.pdf"; a.download="Mokash_Kumar_CV.pdf"; a.click();
+    toast("Resume","Download started — Mokash_Kumar_CV.pdf","doc");
   };
   body.innerHTML=`<div class="app-res">
     <div class="res-top">
@@ -1318,7 +1318,7 @@ APPS.resume={t:"Resume — Mokash Kumar",i:"doc",w:800,h:640,min:[420,380],rende
         <span id="rz-v">100%</span>
         <button class="cbtn" id="rz-i" title="Zoom in">${ic("max",10)}</button>
       </div>
-      <button class="btn" style="margin-left:12px" id="rz-dl">${ic("doc",13)}Download .docx</button>
+      <button class="btn" style="margin-left:12px" id="rz-dl">${ic("doc",13)}Download CV (PDF)</button>
     </div>
     <div class="res-scroll">
       <div class="res-page sel-text">
@@ -1333,7 +1333,19 @@ APPS.resume={t:"Resume — Mokash Kumar",i:"doc",w:800,h:640,min:[420,380],rende
         <h3>Bachelor of Engineering in Computer Systems Engineering<span class="r-when">August 2024 &ndash; Present</span></h3>
         <div class="r-tags" style="color:#555;font-weight:500;margin-bottom:1.1em">Mehran University of Engineering and Technology (MUET), Jamshoro</div>
         
+        <h2>AWARDS</h2>
+        <h3>1st Place &ndash; DITE Hackathon &rsquo;26, Team LOOP<span class="r-when">October 2026</span></h3>
+        <ul style="margin-bottom:1.1em">
+          <li>Won among 150+ teams with ShifaAI, which turns handwritten prescriptions into clearer medication guidance.</li>
+        </ul>
+
         <h2>SELECTED PROJECTS</h2>
+        <h3>AI Course Revision Assistant &nbsp;<span style="font-weight:400;color:#666">| Python, FastAPI, Qdrant, SQLite BM25, Groq API</span><span class="r-when"><a href="https://github.com/mokashkumar1/ai-engineering-course-revision" target="_blank" style="color:#0067c0;text-decoration:none;font-weight:600">Code</a></span></h3>
+        <ul style="margin-bottom:1em">
+          <li>Built hybrid keyword and semantic search over 1,491 lecture passages (30+ hours), with timestamped citations.</li>
+          <li>Added server-side checks that reject invalid citations; automated tests run on GitHub Actions.</li>
+        </ul>
+
         <h3>AI Resume Analyzer &nbsp;<span style="font-weight:400;color:#666">| Python, Flask, Groq API, Pydantic, pypdf, Render</span><span class="r-when"><a href="https://github.com/mokashkumar1/resume-analyzer" target="_blank" style="color:#0067c0;text-decoration:none;font-weight:600">Code</a> &nbsp;|&nbsp; <a href="https://ai-resume-analyzer-y4ns.onrender.com" target="_blank" style="color:#0067c0;text-decoration:none;font-weight:600">Live</a></span></h3>
         <ul style="margin-bottom:1em">
           <li>Engineered an automated parsing &amp; evaluation pipeline extracting structured job fit scores and skill gaps from uploaded PDF/DOCX resumes.</li>
@@ -1380,6 +1392,7 @@ APPS.resume={t:"Resume — Mokash Kumar",i:"doc",w:800,h:640,min:[420,380],rende
         <div style="font-size:0.92em;line-height:1.7;color:#333">
           <div><b>Supervised Machine Learning: Regression and Classification</b> &ndash; DeepLearning.AI, Stanford University</div>
           <div><b>Google Data Analytics Professional Certificate</b> &ndash; Google</div>
+          <div><b>AI (Machine Learning / Deep Learning)</b> &ndash; NAVTTC</div>
         </div>
       </div>
     </div>
